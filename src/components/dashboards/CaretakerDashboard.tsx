@@ -1,186 +1,106 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
-import {
-  HeartPulse,
-  ClipboardCheck,
-  Pill,
-  Utensils,
-  CheckCircle2,
-  Clock,
-  Sparkles,
-  BedDouble,
-} from "lucide-react";
+import { HeartPulse, ClipboardCheck, Pill, AlertCircle, BookOpen } from "lucide-react";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-
-interface CareTask {
-  id: string;
-  title: string;
-  progress: string;
-  completed: boolean;
-}
+import { useAuth } from "@/context/AuthContext";
 
 export function CaretakerDashboard() {
-  const [tasks, setTasks] = useState<CareTask[]>([
-    { id: "1", title: "Morning medicine", progress: "(82/86)", completed: true },
-    { id: "2", title: "Breakfast served", progress: "(86/86)", completed: true },
-    { id: "3", title: "Vitals check", progress: "(0/86)", completed: false },
-    { id: "4", title: "Room cleanliness", progress: "(0/12)", completed: false },
-  ]);
+  const { user, activeOrgName } = useAuth();
+  const [dashboard, setDashboard] = useState<any>(null);
+  const [schedules, setSchedules] = useState<any[]>([]);
+  const [loading, setLoading] = useState(true);
 
-  const toggleTask = (id: string) => {
-    setTasks(
-      tasks.map((t) => (t.id === id ? { ...t, completed: !t.completed } : t))
-    );
-  };
+  useEffect(() => {
+    Promise.all([
+      fetch("/api/dashboard", { cache: "no-store" }).then((r) => (r.ok ? r.json() : null)),
+      fetch("/api/medicines?scheduleStatus=pending", { cache: "no-store" }).then((r) => (r.ok ? r.json() : null)),
+    ])
+      .then(([d, med]) => {
+        setDashboard(d);
+        setSchedules(med?.schedules || []);
+      })
+      .finally(() => setLoading(false));
+  }, []);
+
+  const stats = dashboard?.stats || {};
 
   return (
-    <div className="space-y-5">
-      {/* Header */}
+    <div className="space-y-4">
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-xl font-black text-[#17133A] dark:text-[#FAF8FF] flex items-center gap-1.5">
-            <span>Sunita Rao</span>
-            <span className="text-base">👩‍⚕️</span>
-          </h2>
-          <p className="text-xs text-[#686581] dark:text-[#9D99BA] mt-0.5">
-            Lead Caretaker / Nurse • Care & Support
-          </p>
+          <h2 className="text-xl font-black text-[#172B3A]">{user?.displayName || "Nurse / Caretaker"}</h2>
+          <p className="text-xs text-[#556B7A] mt-0.5">{activeOrgName || "Nursing Care"} • Daily Care &amp; Vitals</p>
         </div>
-        <span className="text-[10px] font-bold text-[#6D28D9] uppercase tracking-wider bg-[#F3E8FF] px-2.5 py-1 rounded-full">
-          Caretaker
+        <span className="text-[10px] font-bold text-[#123B4A] uppercase tracking-wider bg-[#E6F4F3] px-2.5 py-1 rounded-full">
+          Nurse
         </span>
       </div>
 
-      {/* 4 Daily Care Metric Cards matching Reference Image 1 */}
-      <div>
-        <h3 className="text-xs font-bold text-[#686581] uppercase tracking-wider mb-2.5">
-          Daily Care Overview
-        </h3>
-        <div className="grid grid-cols-2 gap-3">
-          <div className="p-4 rounded-2xl bg-[#DCFCE7]/60 border border-[#BBF7D0] flex items-center justify-between">
-            <div>
-              <span className="text-[11px] font-medium text-[#686581] block">Attendance</span>
-              <span className="text-2xl font-black text-[#17133A] mt-0.5 block">82/86</span>
-            </div>
-            <div className="h-9 w-9 rounded-xl bg-[#16A34A] text-white flex items-center justify-center">
-              <ClipboardCheck className="h-4 w-4" />
-            </div>
+      <div className="grid grid-cols-2 gap-3">
+        <Link href="/residents" className="p-4 rounded-2xl bg-[#DCFCE7]/60 border border-[#BBF7D0] flex items-center justify-between">
+          <div>
+            <span className="text-[11px] font-medium text-[#556B7A] block">Assigned Residents</span>
+            <span className="text-2xl font-black text-[#172B3A]">{loading ? "…" : stats.activeResidents ?? 0}</span>
           </div>
+          <HeartPulse className="h-5 w-5 text-[#16A34A]" />
+        </Link>
 
-          <div className="p-4 rounded-2xl bg-[#FFE4E6]/60 border border-[#FECDD3] flex items-center justify-between">
-            <div>
-              <span className="text-[11px] font-medium text-[#686581] block">Medicines</span>
-              <span className="text-2xl font-black text-[#17133A] mt-0.5 block">24 Due</span>
-            </div>
-            <div className="h-9 w-9 rounded-xl bg-[#E11D48] text-white flex items-center justify-center">
-              <Pill className="h-4 w-4" />
-            </div>
+        <Link href="/medicines" className="p-4 rounded-2xl bg-[#FFE4E6]/60 border border-[#FECDD3] flex items-center justify-between">
+          <div>
+            <span className="text-[11px] font-medium text-[#556B7A] block">Pending Medicines</span>
+            <span className="text-2xl font-black text-[#172B3A]">{loading ? "…" : stats.pendingMedications ?? 0}</span>
           </div>
+          <Pill className="h-5 w-5 text-[#E11D48]" />
+        </Link>
 
-          <div className="p-4 rounded-2xl bg-[#FEF3C7]/60 border border-[#FDE68A] flex items-center justify-between">
-            <div>
-              <span className="text-[11px] font-medium text-[#686581] block">Care Tasks</span>
-              <span className="text-2xl font-black text-[#17133A] mt-0.5 block">6</span>
-            </div>
-            <div className="h-9 w-9 rounded-xl bg-[#D97706] text-white flex items-center justify-center">
-              <HeartPulse className="h-4 w-4" />
-            </div>
+        <Link href="/tasks" className="p-4 rounded-2xl bg-[#FEF3C7]/60 border border-[#FDE68A] flex items-center justify-between">
+          <div>
+            <span className="text-[11px] font-medium text-[#556B7A] block">Open Care Tasks</span>
+            <span className="text-2xl font-black text-[#172B3A]">{loading ? "…" : stats.pendingTasks ?? 0}</span>
           </div>
+          <ClipboardCheck className="h-5 w-5 text-[#D97706]" />
+        </Link>
 
-          <div className="p-4 rounded-2xl bg-[#F3E8FF]/60 border border-[#E9D5FF] flex items-center justify-between">
-            <div>
-              <span className="text-[11px] font-medium text-[#686581] block">Meals</span>
-              <span className="text-2xl font-black text-[#17133A] mt-0.5 block">3 Served</span>
-            </div>
-            <div className="h-9 w-9 rounded-xl bg-[#6D28D9] text-white flex items-center justify-center">
-              <Utensils className="h-4 w-4" />
-            </div>
+        <Link href="/diary" className="p-4 rounded-2xl bg-[#E6F4F3]/60 border border-[#E9D5FF] flex items-center justify-between">
+          <div>
+            <span className="text-[11px] font-medium text-[#556B7A] block">Shift Handover</span>
+            <span className="text-sm font-black text-[#123B4A]">Open Diary →</span>
           </div>
-        </div>
+          <BookOpen className="h-5 w-5 text-[#123B4A]" />
+        </Link>
       </div>
 
-      {/* Today's Care Tasks Checklist matching Reference Image 1 */}
       <Card>
         <CardHeader className="pb-2">
-          <CardTitle className="text-xs font-bold text-[#686581] uppercase tracking-wider">
-            Today's Care Tasks
-          </CardTitle>
+          <div className="flex items-center justify-between">
+            <CardTitle className="text-xs font-bold text-[#556B7A] uppercase tracking-wider">
+              Due Medication Schedules
+            </CardTitle>
+            <Link href="/medicines" className="text-xs font-bold text-[#123B4A]">View All</Link>
+          </div>
         </CardHeader>
-        <CardContent className="space-y-2.5 pt-1">
-          {tasks.map((task) => (
-            <div
-              key={task.id}
-              onClick={() => toggleTask(task.id)}
-              className={`flex items-center justify-between p-3 rounded-2xl border transition-all cursor-pointer ${
-                task.completed
-                  ? "bg-[#FAF8FF] border-[#E8E1F5]"
-                  : "bg-white border-[#E8E1F5] hover:border-[#6D28D9]/40"
-              }`}
-            >
-              <div className="flex items-center gap-3">
-                <div
-                  className={`h-5 w-5 rounded-md flex items-center justify-center border transition-colors ${
-                    task.completed
-                      ? "bg-[#16A34A] border-[#16A34A] text-white"
-                      : "border-slate-300 dark:border-slate-700"
-                  }`}
-                >
-                  {task.completed && <CheckCircle2 className="h-4 w-4" />}
+        <CardContent className="space-y-2 text-xs">
+          {schedules.length === 0 ? (
+            <p className="text-[#556B7A]">All scheduled doses are up to date.</p>
+          ) : (
+            schedules.slice(0, 6).map((s) => (
+              <Link
+                key={s.id}
+                href={`/residents/${s.resident_id}`}
+                className="flex items-center justify-between p-3 rounded-2xl bg-[#F5F7FA] border border-[#DCE4EA]"
+              >
+                <div>
+                  <p className="font-bold text-[#172B3A]">{s.resident_name} — {s.medicine_name} ({s.dosage})</p>
+                  <p className="text-[11px] text-[#556B7A]">{new Date(s.scheduled_for).toLocaleString()}</p>
                 </div>
-                <span
-                  className={`text-xs font-bold ${
-                    task.completed
-                      ? "text-[#17133A] dark:text-[#FAF8FF]"
-                      : "text-[#686581]"
-                  }`}
-                >
-                  {task.title}
-                </span>
-              </div>
-              <span className="text-xs font-bold text-[#686581]">
-                {task.progress}
-              </span>
-            </div>
-          ))}
+                <AlertCircle className="h-4 w-4 text-[#D97706]" />
+              </Link>
+            ))
+          )}
         </CardContent>
       </Card>
-
-      {/* Quick Care Actions */}
-      <div>
-        <h3 className="text-xs font-bold text-[#686581] uppercase tracking-wider mb-2.5">
-          Care Actions
-        </h3>
-        <div className="grid grid-cols-2 gap-2.5">
-          <Link
-            href="/medicines"
-            className="p-3.5 rounded-2xl bg-white border border-[#E8E1F5] hover:border-[#6D28D9] flex items-center gap-3 shadow-card"
-          >
-            <div className="h-10 w-10 rounded-2xl bg-[#FFE4E6] text-[#E11D48] flex items-center justify-center shrink-0">
-              <Pill className="h-5 w-5" />
-            </div>
-            <div>
-              <span className="text-xs font-bold text-[#17133A] block">Give Medicines</span>
-              <span className="text-[10px] text-[#686581]">24 doses due today</span>
-            </div>
-          </Link>
-
-          <Link
-            href="/attendance"
-            className="p-3.5 rounded-2xl bg-white border border-[#E8E1F5] hover:border-[#6D28D9] flex items-center gap-3 shadow-card"
-          >
-            <div className="h-10 w-10 rounded-2xl bg-[#DCFCE7] text-[#16A34A] flex items-center justify-center shrink-0">
-              <ClipboardCheck className="h-5 w-5" />
-            </div>
-            <div>
-              <span className="text-xs font-bold text-[#17133A] block">Mark Attendance</span>
-              <span className="text-[10px] text-[#686581]">Daily room roll call</span>
-            </div>
-          </Link>
-        </div>
-      </div>
     </div>
   );
 }

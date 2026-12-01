@@ -42,12 +42,18 @@ export async function GET(req: NextRequest) {
       WHERE ts.status IN ('active', 'trial', 'grace_period');
     `);
 
-    // 3. Total Aggregated Residents & Branches across all NGOs
+    // 3. Total Aggregated Residents & Branches across all NGOs + Pending Applications
     const usageStats = await queryPlatform(session, `
       SELECT 
         COALESCE(SUM(metric_value) FILTER (WHERE metric_name = 'residents_count'), 0) as total_residents,
         COALESCE(SUM(metric_value) FILTER (WHERE metric_name = 'branches_count'), 0) as total_branches
       FROM usage_records;
+    `);
+    const appStats = await queryPlatform(session, `
+      SELECT
+        count(*) FILTER (WHERE status IN ('submitted', 'under_review', 'info_requested')) AS pending_applications,
+        count(*) FILTER (WHERE status = 'approved') AS approved_awaiting_setup
+      FROM ngo_applications;
     `);
 
     return NextResponse.json({
@@ -56,6 +62,10 @@ export async function GET(req: NextRequest) {
         active: parseInt(orgStats.rows[0].active, 10),
         trial: parseInt(orgStats.rows[0].trial, 10),
         suspended: parseInt(orgStats.rows[0].suspended, 10),
+      },
+      applications: {
+        pending: parseInt(appStats.rows[0]?.pending_applications || '0', 10),
+        approvedAwaitingSetup: parseInt(appStats.rows[0]?.approved_awaiting_setup || '0', 10),
       },
       revenue: {
         mrrInr: parseFloat(revStats.rows[0].mrr_inr),

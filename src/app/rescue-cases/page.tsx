@@ -100,18 +100,18 @@ export default function RescueCasesPage() {
           <div className="flex items-center gap-2">
             <Link
               href="/"
-              className="flex h-9 w-9 items-center justify-center rounded-xl bg-white border border-[#E8E1F5] text-[#17133A] shadow-2xs"
+              className="flex h-9 w-9 items-center justify-center rounded-xl bg-white border border-[#DCE4EA] text-[#172B3A] shadow-2xs"
             >
               <ArrowLeft className="h-4 w-4" />
             </Link>
             <div>
-              <h1 className="text-lg font-black text-[#17133A]">Rescue Cases</h1>
-              <p className="text-[11px] text-[#686581]">Field dispatch &amp; admission intake</p>
+              <h1 className="text-lg font-black text-[#172B3A]">Rescue Cases</h1>
+              <p className="text-[11px] text-[#556B7A]">Field dispatch &amp; admission intake</p>
             </div>
           </div>
           <Button
             onClick={() => setIsAddModalOpen(true)}
-            className="h-9 px-3 rounded-xl bg-[#6D28D9] text-white text-xs font-bold flex items-center gap-1.5"
+            className="h-9 px-3 rounded-xl bg-[#123B4A] text-white text-xs font-bold flex items-center gap-1.5"
           >
             <Plus className="h-3.5 w-3.5" />
             <span>New Rescue</span>
@@ -120,18 +120,18 @@ export default function RescueCasesPage() {
 
         <div className="flex gap-2">
           <div className="relative flex-1">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-[#686581]" />
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-[#556B7A]" />
             <Input
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search case, location, or person..."
-              className="h-10 pl-9 rounded-2xl border-[#E8E1F5] bg-white text-xs"
+              className="h-10 pl-9 rounded-2xl border-[#DCE4EA] bg-white text-xs"
             />
           </div>
           <select
             value={activeFilter}
             onChange={(e) => setActiveFilter(e.target.value)}
-            className="h-10 rounded-2xl border border-[#E8E1F5] bg-white px-3 text-xs font-semibold text-[#17133A]"
+            className="h-10 rounded-2xl border border-[#DCE4EA] bg-white px-3 text-xs font-semibold text-[#172B3A]"
           >
             <option value="all">All Status</option>
             <option value="new">New</option>
@@ -154,7 +154,7 @@ export default function RescueCasesPage() {
         )}
 
         {loading ? (
-          <div className="p-8 text-center text-xs text-[#686581]">Loading rescue cases...</div>
+          <div className="p-8 text-center text-xs text-[#556B7A]">Loading rescue cases...</div>
         ) : cases.length === 0 ? (
           <EmptyState
             icon={<Ambulance className="h-6 w-6" />}
@@ -166,12 +166,12 @@ export default function RescueCasesPage() {
             {cases.map((rc) => (
               <div
                 key={rc.id}
-                className="p-4 rounded-3xl bg-white border border-[#E8E1F5] shadow-card space-y-2.5"
+                className="p-4 rounded-3xl bg-white border border-[#DCE4EA] shadow-card space-y-2.5"
               >
                 <div className="flex items-start justify-between gap-2">
                   <div>
-                    <span className="text-[10px] font-bold text-[#6D28D9]">{rc.case_number}</span>
-                    <h3 className="text-sm font-black text-[#17133A]">{rc.person_identifier}</h3>
+                    <span className="text-[10px] font-bold text-[#123B4A]">{rc.case_number}</span>
+                    <h3 className="text-sm font-black text-[#172B3A]">{rc.person_identifier}</h3>
                   </div>
                   <div className="flex gap-1.5">
                     <Badge variant={rc.urgency_level === "critical" || rc.urgency_level === "high" ? "danger" : "purple"}>
@@ -180,14 +180,14 @@ export default function RescueCasesPage() {
                     <Badge variant="outline">{rc.status}</Badge>
                   </div>
                 </div>
-                <p className="text-xs text-[#686581] flex items-center gap-1.5">
-                  <MapPin className="h-3.5 w-3.5 text-[#6D28D9]" />
+                <p className="text-xs text-[#556B7A] flex items-center gap-1.5">
+                  <MapPin className="h-3.5 w-3.5 text-[#123B4A]" />
                   <span>{rc.rescue_location}</span>
                 </p>
                 {!rc.admitted_resident_id && rc.status !== "admitted" && (
                   <Button
                     onClick={() => handleConvert(rc.id)}
-                    className="w-full h-9 rounded-xl bg-[#F3E8FF] text-[#6D28D9] hover:bg-[#E8E1F5] text-xs font-bold"
+                    className="w-full h-9 rounded-xl bg-[#E6F4F3] text-[#123B4A] hover:bg-[#DCE4EA] text-xs font-bold"
                   >
                     Convert to Resident Admission
                   </Button>
@@ -215,7 +215,7 @@ export default function RescueCasesPage() {
               <select
                 value={gender}
                 onChange={(e) => setGender(e.target.value)}
-                className="h-10 rounded-xl border border-[#E8E1F5] px-3 text-xs"
+                className="h-10 rounded-xl border border-[#DCE4EA] px-3 text-xs"
               >
                 <option value="male">Male</option>
                 <option value="female">Female</option>
@@ -224,7 +224,7 @@ export default function RescueCasesPage() {
               <select
                 value={urgencyLevel}
                 onChange={(e) => setUrgencyLevel(e.target.value)}
-                className="h-10 rounded-xl border border-[#E8E1F5] px-3 text-xs"
+                className="h-10 rounded-xl border border-[#DCE4EA] px-3 text-xs"
               >
                 <option value="low">Low</option>
                 <option value="medium">Medium</option>
@@ -232,7 +232,7 @@ export default function RescueCasesPage() {
                 <option value="critical">Critical</option>
               </select>
             </div>
-            <Button type="submit" disabled={submitting} className="w-full bg-[#6D28D9] text-white rounded-xl h-10 text-xs font-bold">
+            <Button type="submit" disabled={submitting} className="w-full bg-[#123B4A] text-white rounded-xl h-10 text-xs font-bold">
               {submitting ? "Saving..." : "Submit Rescue Case"}
             </Button>
           </form>

@@ -1,170 +1,128 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
-import {
-  Stethoscope,
-  Calendar,
-  AlertCircle,
-  Clock,
-  Plus,
-  Pill,
-  ClipboardCheck,
-  ChevronRight,
-  FileText,
-} from "lucide-react";
+import { Stethoscope, Calendar, AlertCircle, Pill, ChevronRight } from "lucide-react";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
+import { useAuth } from "@/context/AuthContext";
 
 export function DoctorDashboard() {
+  const { user, activeOrgName } = useAuth();
+  const [dashboard, setDashboard] = useState<any>(null);
+  const [records, setRecords] = useState<any[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    Promise.all([
+      fetch("/api/dashboard", { cache: "no-store" }).then((r) => (r.ok ? r.json() : null)),
+      fetch("/api/medical/records", { cache: "no-store" }).then((r) => (r.ok ? r.json() : null)),
+    ])
+      .then(([d, rec]) => {
+        setDashboard(d);
+        setRecords(rec?.records || []);
+      })
+      .finally(() => setLoading(false));
+  }, []);
+
+  const stats = dashboard?.stats || {};
+  const alerts = dashboard?.clinicalAlerts || [];
+
   return (
-    <div className="space-y-5">
-      {/* Header */}
+    <div className="space-y-4">
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-xl font-black text-[#17133A] dark:text-[#FAF8FF] flex items-center gap-1.5">
-            <span>Dr. A. K. Sengupta</span>
-            <span className="text-base">👨‍⚕️</span>
-          </h2>
-          <p className="text-xs text-[#686581] dark:text-[#9D99BA] mt-0.5">
-            Chief Medical Officer • Medical Care
-          </p>
+          <h2 className="text-xl font-black text-[#172B3A]">{user?.displayName || "Medical Officer"}</h2>
+          <p className="text-xs text-[#556B7A] mt-0.5">{activeOrgName || "Medical Care"} • Doctor Workspace</p>
         </div>
-        <span className="text-[10px] font-bold text-[#6D28D9] uppercase tracking-wider bg-[#F3E8FF] px-2.5 py-1 rounded-full">
+        <span className="text-[10px] font-bold text-[#123B4A] uppercase tracking-wider bg-[#E6F4F3] px-2.5 py-1 rounded-full">
           Doctor
         </span>
       </div>
 
-      {/* 4 Metric Cards matching Reference Image 1 */}
-      <div>
-        <h3 className="text-xs font-bold text-[#686581] uppercase tracking-wider mb-2.5">
-          Medical Dashboard
-        </h3>
-        <div className="grid grid-cols-2 gap-3">
-          <div className="p-4 rounded-2xl bg-[#E0F2FE]/60 border border-[#BAE6FD] flex items-center justify-between">
-            <div>
-              <span className="text-[11px] font-medium text-[#686581] block">Total Patients</span>
-              <span className="text-2xl font-black text-[#17133A] mt-0.5 block">83</span>
-            </div>
-            <div className="h-9 w-9 rounded-xl bg-[#0284C7] text-white flex items-center justify-center">
-              <Stethoscope className="h-4 w-4" />
-            </div>
+      <div className="grid grid-cols-2 gap-3">
+        <Link href="/residents" className="p-4 rounded-2xl bg-[#E0F2FE]/60 border border-[#BAE6FD] flex items-center justify-between">
+          <div>
+            <span className="text-[11px] font-medium text-[#556B7A] block">Active Patients</span>
+            <span className="text-2xl font-black text-[#172B3A]">{loading ? "…" : stats.activeResidents ?? 0}</span>
           </div>
+          <Stethoscope className="h-5 w-5 text-[#0284C7]" />
+        </Link>
 
-          <div className="p-4 rounded-2xl bg-[#FFE4E6]/60 border border-[#FECDD3] flex items-center justify-between">
-            <div>
-              <span className="text-[11px] font-medium text-[#686581] block">Today's Appts</span>
-              <span className="text-2xl font-black text-[#17133A] mt-0.5 block">6</span>
-            </div>
-            <div className="h-9 w-9 rounded-xl bg-[#E11D48] text-white flex items-center justify-center">
-              <Calendar className="h-4 w-4" />
-            </div>
+        <Link href="/medicines" className="p-4 rounded-2xl bg-[#E6F4F3]/60 border border-[#E9D5FF] flex items-center justify-between">
+          <div>
+            <span className="text-[11px] font-medium text-[#556B7A] block">Pending Doses</span>
+            <span className="text-2xl font-black text-[#172B3A]">{loading ? "…" : stats.pendingMedications ?? 0}</span>
           </div>
+          <Pill className="h-5 w-5 text-[#123B4A]" />
+        </Link>
 
-          <div className="p-4 rounded-2xl bg-[#F3E8FF]/60 border border-[#E9D5FF] flex items-center justify-between">
-            <div>
-              <span className="text-[11px] font-medium text-[#686581] block">Follow-ups</span>
-              <span className="text-2xl font-black text-[#17133A] mt-0.5 block">9</span>
-            </div>
-            <div className="h-9 w-9 rounded-xl bg-[#6D28D9] text-white flex items-center justify-center">
-              <Clock className="h-4 w-4" />
-            </div>
+        <Link href="/tasks" className="p-4 rounded-2xl bg-[#FEF3C7]/60 border border-[#FDE68A] flex items-center justify-between">
+          <div>
+            <span className="text-[11px] font-medium text-[#556B7A] block">Clinical Alerts</span>
+            <span className="text-2xl font-black text-[#172B3A]">{loading ? "…" : alerts.length}</span>
           </div>
+          <AlertCircle className="h-5 w-5 text-[#D97706]" />
+        </Link>
 
-          <div className="p-4 rounded-2xl bg-[#FEF3C7]/60 border border-[#FDE68A] flex items-center justify-between">
-            <div>
-              <span className="text-[11px] font-medium text-[#686581] block">Critical Cases</span>
-              <span className="text-2xl font-black text-[#17133A] mt-0.5 block">2</span>
-            </div>
-            <div className="h-9 w-9 rounded-xl bg-[#D97706] text-white flex items-center justify-center">
-              <AlertCircle className="h-4 w-4" />
-            </div>
+        <Link href="/medical-records" className="p-4 rounded-2xl bg-[#FFE4E6]/60 border border-[#FECDD3] flex items-center justify-between">
+          <div>
+            <span className="text-[11px] font-medium text-[#556B7A] block">Consultations</span>
+            <span className="text-2xl font-black text-[#172B3A]">{loading ? "…" : records.length}</span>
           </div>
-        </div>
+          <Calendar className="h-5 w-5 text-[#E11D48]" />
+        </Link>
       </div>
 
-      {/* Today's Appointments matching Reference Image 1 */}
+      {alerts.length > 0 && (
+        <Card>
+          <CardHeader className="pb-2">
+            <CardTitle className="text-xs font-bold text-[#9F1239] uppercase tracking-wider">
+              Clinical Escalations &amp; Missed Doses
+            </CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-2 text-xs">
+            {alerts.map((a: any) => (
+              <Link
+                key={a.id}
+                href={a.resident_id ? `/residents/${a.resident_id}` : "/medicines"}
+                className="block p-3 rounded-2xl bg-[#FFE4E6]/40 border border-[#FECDD3]"
+              >
+                <p className="font-bold text-[#172B3A]">{a.title}</p>
+                <p className="text-[11px] text-[#556B7A]">{a.description}</p>
+              </Link>
+            ))}
+          </CardContent>
+        </Card>
+      )}
+
       <Card>
         <CardHeader className="pb-2">
           <div className="flex items-center justify-between">
-            <CardTitle className="text-xs font-bold text-[#686581] uppercase tracking-wider">
-              Today's Appointments
+            <CardTitle className="text-xs font-bold text-[#556B7A] uppercase tracking-wider">
+              Recent Medical Consultations
             </CardTitle>
-            <Link href="/events" className="text-xs font-bold text-[#6D28D9]">
-              View All &gt;
+            <Link href="/residents" className="text-xs font-bold text-[#123B4A] flex items-center">
+              Residents <ChevronRight className="h-3.5 w-3.5" />
             </Link>
           </div>
         </CardHeader>
-        <CardContent className="space-y-3 pt-1">
-          {/* Appt 1 */}
-          <div className="flex items-center justify-between p-3 rounded-2xl bg-[#FAF8FF] border border-[#E8E1F5] text-xs">
-            <div>
-              <div className="font-bold text-[#17133A]">Mr. Ram Prasad (72)</div>
-              <div className="text-[11px] text-[#686581]">General Checkup • Room 101</div>
-            </div>
-            <span className="font-bold text-[#6D28D9] bg-[#F3E8FF] px-2.5 py-1 rounded-full text-[11px]">
-              10:00 AM
-            </span>
-          </div>
-
-          {/* Appt 2 */}
-          <div className="flex items-center justify-between p-3 rounded-2xl bg-[#FAF8FF] border border-[#E8E1F5] text-xs">
-            <div>
-              <div className="font-bold text-[#17133A]">Smt. Shanti Devi (78)</div>
-              <div className="text-[11px] text-[#686581]">BP & Diabetes Review • Room 102</div>
-            </div>
-            <span className="font-bold text-[#6D28D9] bg-[#F3E8FF] px-2.5 py-1 rounded-full text-[11px]">
-              11:30 AM
-            </span>
-          </div>
-
-          {/* Appt 3 */}
-          <div className="flex items-center justify-between p-3 rounded-2xl bg-[#FAF8FF] border border-[#E8E1F5] text-xs">
-            <div>
-              <div className="font-bold text-[#17133A]">Mr. Mohan Lal (76)</div>
-              <div className="text-[11px] text-[#686581]">Follow-up Consultation • Room 104</div>
-            </div>
-            <span className="font-bold text-[#6D28D9] bg-[#F3E8FF] px-2.5 py-1 rounded-full text-[11px]">
-              04:00 PM
-            </span>
-          </div>
+        <CardContent className="space-y-2 text-xs">
+          {records.length === 0 ? (
+            <p className="text-[#556B7A]">No medical consultations recorded yet. Open a resident profile to record one.</p>
+          ) : (
+            records.slice(0, 5).map((r) => (
+              <Link
+                key={r.id}
+                href={`/residents/${r.resident_id}`}
+                className="block p-3 rounded-2xl bg-[#F5F7FA] border border-[#DCE4EA]"
+              >
+                <p className="font-bold text-[#172B3A]">{r.resident_name} — {r.diagnosis}</p>
+                <p className="text-[11px] text-[#556B7A]">{new Date(r.created_at).toLocaleString()}</p>
+              </Link>
+            ))
+          )}
         </CardContent>
       </Card>
-
-      {/* Quick Actions */}
-      <div>
-        <h3 className="text-xs font-bold text-[#686581] uppercase tracking-wider mb-2.5">
-          Doctor Quick Actions
-        </h3>
-        <div className="grid grid-cols-2 gap-2.5">
-          <Link
-            href="/medical-records"
-            className="p-3.5 rounded-2xl bg-white border border-[#E8E1F5] hover:border-[#6D28D9] flex items-center gap-3 shadow-card"
-          >
-            <div className="h-10 w-10 rounded-2xl bg-[#E0F2FE] text-[#0284C7] flex items-center justify-center shrink-0">
-              <Stethoscope className="h-5 w-5" />
-            </div>
-            <div>
-              <span className="text-xs font-bold text-[#17133A] block">Add Medical Record</span>
-              <span className="text-[10px] text-[#686581]">Diagnosis & clinical notes</span>
-            </div>
-          </Link>
-
-          <Link
-            href="/medicines"
-            className="p-3.5 rounded-2xl bg-white border border-[#E8E1F5] hover:border-[#6D28D9] flex items-center gap-3 shadow-card"
-          >
-            <div className="h-10 w-10 rounded-2xl bg-[#F3E8FF] text-[#6D28D9] flex items-center justify-center shrink-0">
-              <Pill className="h-5 w-5" />
-            </div>
-            <div>
-              <span className="text-xs font-bold text-[#17133A] block">Verify Prescription</span>
-              <span className="text-[10px] text-[#686581]">Dose & frequency review</span>
-            </div>
-          </Link>
-        </div>
-      </div>
     </div>
   );
 }

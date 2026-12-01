@@ -1,181 +1,125 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useState, useCallback } from "react";
 import Link from "next/link";
-import {
-  IndianRupee,
-  TrendingUp,
-  Receipt,
-  FileSpreadsheet,
-  Plus,
-  CreditCard,
-  Building,
-} from "lucide-react";
+import { IndianRupee, Receipt, FileSpreadsheet, Plus, CreditCard, RefreshCw, AlertCircle } from "lucide-react";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
+import { DashboardSkeleton } from "@/components/ui/skeleton";
+import { useAuth } from "@/context/AuthContext";
 import { formatCurrency } from "@/lib/utils";
 
 export function AccountantDashboard() {
+  const { user } = useAuth();
+  const [donations, setDonations] = useState<any[]>([]);
+  const [expSummary, setExpSummary] = useState<any>({ totalAmount: 0, currentMonthAmount: 0 });
+  const [expensesCount, setExpensesCount] = useState(0);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+
+  const loadFinance = useCallback(async () => {
+    setLoading(true);
+    setError(null);
+    try {
+      const [dRes, eRes] = await Promise.all([
+        fetch("/api/finance/donations"),
+        fetch("/api/finance/expenses"),
+      ]);
+      if (dRes.ok) {
+        const dj = await dRes.json();
+        setDonations(dj.donations || []);
+      }
+      if (eRes.ok) {
+        const ej = await eRes.json();
+        setExpSummary(ej.summary || { totalAmount: 0, currentMonthAmount: 0 });
+        setExpensesCount((ej.expenses || []).length);
+      }
+    } catch (err: any) {
+      setError(err.message || "Failed to load ledger summary");
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    void loadFinance();
+  }, [loadFinance]);
+
+  if (loading) return <DashboardSkeleton />;
+
+  const totalDonations = donations.reduce((acc, d) => acc + Number(d.amount || 0), 0);
+  const netBalance = totalDonations - Number(expSummary.totalAmount || 0);
+
   return (
     <div className="space-y-5">
-      {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-xl font-black text-[#17133A] dark:text-[#FAF8FF] flex items-center gap-1.5">
-            <span>Ramesh Gupta</span>
-            <span className="text-base">💼</span>
+          <h2 className="text-xl font-black text-[#172B3A] dark:text-[#F0F6F9]">
+            {user?.displayName || "Accountant Workspace"}
           </h2>
-          <p className="text-xs text-[#686581] dark:text-[#9D99BA] mt-0.5">
-            Finance & Accounts Head • Donations & Audit
+          <p className="text-xs text-[#516472] dark:text-[#9BB4C2] mt-0.5">
+            Live Donations, Expenses &amp; 80G Receipts
           </p>
         </div>
-        <span className="text-[10px] font-bold text-[#6D28D9] uppercase tracking-wider bg-[#F3E8FF] px-2.5 py-1 rounded-full">
+        <span className="text-[10px] font-bold text-[#123B4A] dark:text-[#89C9C3] uppercase tracking-wider bg-[#E6F4F3] dark:bg-[#17303C] px-2.5 py-1 rounded-full">
           Accountant
         </span>
       </div>
 
-      {/* 4 Financial Metric Cards matching Reference Image 1 */}
-      <div>
-        <h3 className="text-xs font-bold text-[#686581] uppercase tracking-wider mb-2.5">
-          Finance Overview
-        </h3>
-        <div className="grid grid-cols-2 gap-3">
-          <div className="p-4 rounded-2xl bg-[#DCFCE7]/60 border border-[#BBF7D0]">
-            <span className="text-[11px] font-semibold text-[#16A34A] block">
-              This Month Income
-            </span>
-            <span className="text-xl font-black text-[#17133A] block mt-1">
-              ₹ 3,85,000
-            </span>
-            <span className="text-[10px] font-bold text-[#16A34A] block mt-1">
-              ↑ +24% vs last month
-            </span>
-          </div>
-
-          <div className="p-4 rounded-2xl bg-[#FFE4E6]/60 border border-[#FECDD3]">
-            <span className="text-[11px] font-semibold text-[#E11D48] block">
-              This Month Expense
-            </span>
-            <span className="text-xl font-black text-[#17133A] block mt-1">
-              ₹ 2,40,000
-            </span>
-            <span className="text-[10px] font-semibold text-[#686581] block mt-1">
-              Kitchen & Medical
-            </span>
-          </div>
-
-          <div className="p-4 rounded-2xl bg-[#F3E8FF]/60 border border-[#E9D5FF]">
-            <span className="text-[11px] font-semibold text-[#6D28D9] block">
-              Donations (Month)
-            </span>
-            <span className="text-xl font-black text-[#17133A] block mt-1">
-              ₹ 1,85,000
-            </span>
-            <span className="text-[10px] font-bold text-[#6D28D9] block mt-1">
-              34 Receipts Issued
-            </span>
-          </div>
-
-          <div className="p-4 rounded-2xl bg-[#FEF3C7]/60 border border-[#FDE68A]">
-            <span className="text-[11px] font-semibold text-[#D97706] block">
-              Pending Bills
-            </span>
-            <span className="text-xl font-black text-[#17133A] block mt-1">
-              ₹ 65,000
-            </span>
-            <span className="text-[10px] font-semibold text-[#686581] block mt-1">
-              Electricity & Supplies
-            </span>
-          </div>
+      {error && (
+        <div className="p-3 rounded-2xl bg-rose-50 border border-rose-200 text-[#DC3545] text-xs flex items-center justify-between">
+          <span className="flex items-center gap-2"><AlertCircle className="h-4 w-4" />{error}</span>
+          <button type="button" onClick={loadFinance} className="font-bold underline flex items-center gap-1">
+            <RefreshCw className="h-3 w-3" /> Retry
+          </button>
         </div>
+      )}
+
+      <div className="grid grid-cols-2 gap-3">
+        <div className="p-4 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-900">
+          <span className="text-[11px] font-semibold text-[#15803D] dark:text-emerald-300 block">Total Donations</span>
+          <span className="text-xl font-black text-[#172B3A] dark:text-[#F0F6F9] block mt-1">{formatCurrency(totalDonations)}</span>
+          <span className="text-[10px] font-bold text-[#15803D] dark:text-emerald-300 block mt-1">{donations.length} Receipts Issued</span>
+        </div>
+
+        <div className="p-4 rounded-2xl bg-rose-50/70 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-900">
+          <span className="text-[11px] font-semibold text-[#DC3545] block">This Month Expense</span>
+          <span className="text-xl font-black text-[#172B3A] dark:text-[#F0F6F9] block mt-1">{formatCurrency(Number(expSummary.currentMonthAmount || 0))}</span>
+          <span className="text-[10px] font-semibold text-[#516472] dark:text-[#9BB4C2] block mt-1">All-time: {formatCurrency(Number(expSummary.totalAmount || 0))}</span>
+        </div>
+
+        <div className="p-4 rounded-2xl bg-[#E6F4F3]/70 dark:bg-[#17303C] border border-[#BBE0DD] dark:border-[#1F3946]">
+          <span className="text-[11px] font-semibold text-[#123B4A] dark:text-[#89C9C3] block">Net Ledger Balance</span>
+          <span className="text-xl font-black text-[#172B3A] dark:text-[#F0F6F9] block mt-1">{formatCurrency(netBalance)}</span>
+          <span className="text-[10px] font-semibold text-[#516472] dark:text-[#9BB4C2] block mt-1">{expensesCount} Expense Vouchers</span>
+        </div>
+
+        <Link href="/documents/intelligence" className="p-4 rounded-2xl bg-white dark:bg-[#12232D] border border-[#DCE4EA] dark:border-[#1F3946] flex flex-col justify-between hover:border-[#168C83]">
+          <span className="text-[11px] font-semibold text-[#516472] dark:text-[#9BB4C2]">Receipt OCR Drafts</span>
+          <span className="text-xs font-black text-[#168C83] mt-2">Open AI Review Center &rarr;</span>
+        </Link>
       </div>
 
-      {/* Monthly Income Bar Chart matching Reference Image 1 */}
       <Card>
         <CardHeader className="pb-2">
-          <CardTitle className="text-xs font-bold text-[#686581] uppercase tracking-wider">
-            Monthly Donation & Income Trends
+          <CardTitle className="text-xs font-bold uppercase tracking-wider text-[#516472] dark:text-[#9BB4C2]">
+            Finance Actions
           </CardTitle>
         </CardHeader>
-        <CardContent>
-          <div className="h-44 pt-3 flex items-end justify-between gap-3 text-xs">
-            {/* Aug */}
-            <div className="flex-1 flex flex-col items-center gap-1.5 h-full justify-end">
-              <span className="text-[10px] text-[#686581]">₹2.8L</span>
-              <div className="w-full bg-[#E9D5FF] rounded-t-xl" style={{ height: "55%" }} />
-              <span className="text-[10px] font-bold text-[#686581]">Aug</span>
-            </div>
-
-            {/* Sep */}
-            <div className="flex-1 flex flex-col items-center gap-1.5 h-full justify-end">
-              <span className="text-[10px] text-[#686581]">₹3.1L</span>
-              <div className="w-full bg-[#D8B4FE] rounded-t-xl" style={{ height: "65%" }} />
-              <span className="text-[10px] font-bold text-[#686581]">Sep</span>
-            </div>
-
-            {/* Oct */}
-            <div className="flex-1 flex flex-col items-center gap-1.5 h-full justify-end">
-              <span className="text-[10px] text-[#686581]">₹2.5L</span>
-              <div className="w-full bg-[#C084FC] rounded-t-xl" style={{ height: "45%" }} />
-              <span className="text-[10px] font-bold text-[#686581]">Oct</span>
-            </div>
-
-            {/* Nov */}
-            <div className="flex-1 flex flex-col items-center gap-1.5 h-full justify-end">
-              <span className="text-[10px] text-[#686581]">₹3.2L</span>
-              <div className="w-full bg-[#A855F7] rounded-t-xl" style={{ height: "70%" }} />
-              <span className="text-[10px] font-bold text-[#686581]">Nov</span>
-            </div>
-
-            {/* Jan (Peak) */}
-            <div className="flex-1 flex flex-col items-center gap-1.5 h-full justify-end">
-              <span className="text-[10px] font-bold text-[#6D28D9]">₹3.85L</span>
-              <div
-                className="w-full bg-gradient-to-t from-[#6D28D9] to-[#8B5CF6] rounded-t-xl shadow-soft"
-                style={{ height: "90%" }}
-              />
-              <span className="text-[10px] font-bold text-[#6D28D9]">Jan</span>
-            </div>
-          </div>
+        <CardContent className="grid grid-cols-2 gap-2.5 text-xs font-bold">
+          <Link href="/finance" className="p-3 rounded-xl bg-[#F5F7FA] dark:bg-[#17303C] flex items-center gap-2 hover:opacity-90">
+            <Plus className="h-4 w-4 text-[#168C83]" /> Add Donation / Expense
+          </Link>
+          <Link href="/reports" className="p-3 rounded-xl bg-[#F5F7FA] dark:bg-[#17303C] flex items-center gap-2 hover:opacity-90">
+            <FileSpreadsheet className="h-4 w-4 text-[#123B4A] dark:text-[#89C9C3]" /> View SQL Reports
+          </Link>
+          <Link href="/settings/billing" className="p-3 rounded-xl bg-[#F5F7FA] dark:bg-[#17303C] flex items-center gap-2 hover:opacity-90">
+            <CreditCard className="h-4 w-4 text-[#168C83]" /> SaaS Billing &amp; Invoices
+          </Link>
+          <Link href="/ai-assistant" className="p-3 rounded-xl bg-[#F5F7FA] dark:bg-[#17303C] flex items-center gap-2 hover:opacity-90">
+            <Receipt className="h-4 w-4 text-[#123B4A] dark:text-[#89C9C3]" /> Monthly AI Summary
+          </Link>
         </CardContent>
       </Card>
-
-      {/* Quick Financial Actions matching Reference Image 1 */}
-      <div>
-        <h3 className="text-xs font-bold text-[#686581] uppercase tracking-wider mb-2.5">
-          Quick Actions
-        </h3>
-        <div className="grid grid-cols-3 gap-2.5">
-          <Link
-            href="/finance"
-            className="p-3 rounded-2xl bg-white border border-[#E8E1F5] hover:border-[#6D28D9] flex flex-col items-center justify-center gap-1.5 text-center shadow-card"
-          >
-            <div className="h-9 w-9 rounded-xl bg-[#DCFCE7] text-[#16A34A] flex items-center justify-center">
-              <Plus className="h-4 w-4" />
-            </div>
-            <span className="text-[11px] font-bold text-[#17133A]">Add Donation</span>
-          </Link>
-
-          <Link
-            href="/finance"
-            className="p-3 rounded-2xl bg-white border border-[#E8E1F5] hover:border-[#6D28D9] flex flex-col items-center justify-center gap-1.5 text-center shadow-card"
-          >
-            <div className="h-9 w-9 rounded-xl bg-[#FFE4E6] text-[#E11D48] flex items-center justify-center">
-              <Receipt className="h-4 w-4" />
-            </div>
-            <span className="text-[11px] font-bold text-[#17133A]">Add Expense</span>
-          </Link>
-
-          <Link
-            href="/reports"
-            className="p-3 rounded-2xl bg-white border border-[#E8E1F5] hover:border-[#6D28D9] flex flex-col items-center justify-center gap-1.5 text-center shadow-card"
-          >
-            <div className="h-9 w-9 rounded-xl bg-[#F3E8FF] text-[#6D28D9] flex items-center justify-center">
-              <FileSpreadsheet className="h-4 w-4" />
-            </div>
-            <span className="text-[11px] font-bold text-[#17133A]">Generate Report</span>
-          </Link>
-        </div>
-      </div>
     </div>
   );
 }

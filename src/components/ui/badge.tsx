@@ -7,24 +7,15 @@ const badgeVariants = cva(
   {
     variants: {
       variant: {
-        default:
-          "border-transparent bg-[#6D28D9] text-white",
-        secondary:
-          "border-transparent bg-[#F3E8FF] text-[#6D28D9] dark:bg-purple-950/60 dark:text-purple-300",
-        outline:
-          "text-[#686581] border-[#E8E1F5] dark:text-[#9D99BA] dark:border-[#2C2554]",
-        success:
-          "border-transparent bg-[#DCFCE7] text-[#16A34A] dark:bg-green-950/70 dark:text-green-300",
-        warning:
-          "border-transparent bg-[#FEF3C7] text-[#D97706] dark:bg-amber-950/70 dark:text-amber-300",
-        danger:
-          "border-transparent bg-[#FFE4E6] text-[#E11D48] dark:bg-rose-950/70 dark:text-rose-300",
-        destructive:
-          "border-transparent bg-[#FFE4E6] text-[#E11D48] dark:bg-rose-950/70 dark:text-rose-300",
-        info:
-          "border-transparent bg-[#E0F2FE] text-[#0284C7] dark:bg-sky-950/70 dark:text-sky-300",
-        purple:
-          "border-transparent bg-[#F3E8FF] text-[#6D28D9]",
+        default: "border-transparent bg-[#123B4A] text-white dark:bg-[#168C83]",
+        secondary: "border-transparent bg-[#E6F4F3] text-[#123B4A] dark:bg-[#17303C] dark:text-[#89C9C3]",
+        outline: "text-[#516472] border-[#DCE4EA] dark:text-[#9BB4C2] dark:border-[#1F3946]",
+        success: "border-transparent bg-[#DCFCE7] text-[#15803D] dark:bg-emerald-950/70 dark:text-emerald-300",
+        warning: "border-transparent bg-[#FEF3C7] text-[#B45309] dark:bg-amber-950/70 dark:text-amber-300",
+        danger: "border-transparent bg-[#FEE2E2] text-[#DC3545] dark:bg-rose-950/70 dark:text-rose-300",
+        destructive: "border-transparent bg-[#FEE2E2] text-[#DC3545] dark:bg-rose-950/70 dark:text-rose-300",
+        info: "border-transparent bg-[#E0F2FE] text-[#0369A1] dark:bg-sky-950/70 dark:text-sky-300",
+        purple: "border-transparent bg-[#E6F4F3] text-[#123B4A] dark:bg-[#17303C] dark:text-[#89C9C3]",
       },
     },
     defaultVariants: {
@@ -35,7 +26,7 @@ const badgeVariants = cva(
 
 export interface BadgeProps
   extends React.HTMLAttributes<HTMLDivElement>,
-    VariantProps<typeof badgeVariants> {}
+  VariantProps<typeof badgeVariants> { }
 
 function Badge({ className, variant, ...props }: BadgeProps) {
   return (

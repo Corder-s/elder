@@ -3,6 +3,7 @@ import { withTenantContext } from '@/lib/db';
 import { requireTenantPermission, isFamilyRole, getFamilyResidentLinks } from '@/lib/rbac';
 import { logTenantAudit } from '@/lib/audit';
 import { getClientMetadata } from '@/lib/security';
+import { generateMedicationSchedulesForPrescriptionTx } from '@/lib/workflow-automation';
 
 export async function GET(req: NextRequest) {
   try {
@@ -177,13 +178,26 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: 'Forbidden: Platform Owners cannot prescribe medication' }, { status: 403 });
     }
 
-    const { residentId, medicineName, dosage, frequency, route = 'oral', startDate, endDate, instructions } = body;
+    const {
+      residentId,
+      medicineName,
+      dosage,
+      frequency,
+      route = 'oral',
+      startDate,
+      endDate,
+      instructions,
+      approvalStatus = 'approved',
+      scheduleDays = 3,
+    } = body;
     if (!residentId || !medicineName || !dosage || !frequency) {
       return NextResponse.json(
         { error: 'residentId, medicineName, dosage, and frequency are required' },
         { status: 400 }
       );
     }
+
+    const isApproved = approvalStatus !== 'draft';
 
     const created = await withTenantContext(session.activeOrgId!, async (client) => {
       const resCheck = await client.query('SELECT id FROM residents WHERE id = $1 AND is_deleted = false', [residentId]);
@@ -195,8 +209,9 @@ export async function POST(req: NextRequest) {
         `
         INSERT INTO prescriptions (
           organization_id, resident_id, prescribed_by, medicine_name, dosage,
-          frequency, route, start_date, end_date, instructions, is_active
-        ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, true)
+          frequency, route, start_date, end_date, instructions, is_active,
+          approval_status, approved_by, approved_at, revision_number
+        ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, 1)
         RETURNING *;
         `,
         [
@@ -210,13 +225,29 @@ export async function POST(req: NextRequest) {
           startDate || new Date().toISOString().split('T')[0],
           endDate || null,
           instructions || null,
+          isApproved,
+          isApproved ? 'approved' : 'draft',
+          isApproved ? session.userId : null,
+          isApproved ? new Date().toISOString() : null,
         ]
       );
 
-      await client.query(
-        `UPDATE residents SET active_medications_count = active_medications_count + 1 WHERE id = $1`,
-        [residentId]
-      );
+      let schedulesGenerated = 0;
+      if (isApproved) {
+        schedulesGenerated = await generateMedicationSchedulesForPrescriptionTx(client, {
+          organizationId: session.activeOrgId!,
+          prescriptionId: rxRes.rows[0].id,
+          residentId,
+          frequency: String(frequency).trim(),
+          startDate: startDate || new Date().toISOString().split('T')[0],
+          days: Number(scheduleDays) || 3,
+        });
+
+        await client.query(
+          `UPDATE residents SET active_medications_count = active_medications_count + 1 WHERE id = $1`,
+          [residentId]
+        );
+      }
 
       await logTenantAudit(client, {
         organizationId: session.activeOrgId!,
@@ -224,15 +255,18 @@ export async function POST(req: NextRequest) {
         action: 'prescription_created',
         entityName: 'prescriptions',
         entityId: rxRes.rows[0].id,
-        newData: { residentId, medicineName },
+        newData: { residentId, medicineName, isApproved, schedulesGenerated },
         ipAddress,
       });
 
-      return { status: 201, record: rxRes.rows[0] };
+      return { status: 201, record: rxRes.rows[0], schedulesGenerated };
     });
 
     if ('error' in created) return NextResponse.json({ error: created.error }, { status: created.status });
-    return NextResponse.json({ success: true, prescription: created.record }, { status: 201 });
+    return NextResponse.json(
+      { success: true, prescription: created.record, schedulesGenerated: created.schedulesGenerated },
+      { status: 201 }
+    );
   } catch (error: any) {
     return NextResponse.json({ error: error.message }, { status: 500 });
   }

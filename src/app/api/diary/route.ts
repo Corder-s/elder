@@ -5,6 +5,7 @@ import { logTenantAudit } from '@/lib/audit';
 import { getClientMetadata } from '@/lib/security';
 
 const VALID_SHIFTS = ['morning', 'afternoon', 'night'];
+const VALID_ENTRY_TYPES = new Set(['shift_note', 'handover', 'meal_activity', 'incident']);
 
 export async function GET(req: NextRequest) {
   try {
@@ -56,7 +57,7 @@ export async function POST(req: NextRequest) {
     if (!authz.authorized) return authz.errorResponse;
     const { session } = authz;
 
-    const { entryDate, shift = 'morning', content } = await req.json();
+    const { entryDate, shift = 'morning', content, residentId, entryType = 'shift_note' } = await req.json();
     if (!content || String(content).trim().length < 3) {
       return NextResponse.json({ error: 'Diary entry content is required' }, { status: 400 });
     }
@@ -64,22 +65,30 @@ export async function POST(req: NextRequest) {
     if (!VALID_SHIFTS.includes(cleanShift)) {
       return NextResponse.json({ error: 'Shift must be morning, afternoon, or night' }, { status: 400 });
     }
+    const cleanType = VALID_ENTRY_TYPES.has(String(entryType)) ? String(entryType) : 'shift_note';
 
     const { ipAddress } = getClientMetadata(req);
 
     const created = await withTenantContext(session.activeOrgId!, async (client) => {
+      if (residentId) {
+        const resCheck = await client.query('SELECT id FROM residents WHERE id = $1 AND is_deleted = false', [residentId]);
+        if (resCheck.rows.length === 0) return { error: 'Resident not found in this organization', status: 404 };
+      }
+
       const res = await client.query(
         `
-        INSERT INTO daily_diary (organization_id, branch_id, author_id, entry_date, shift, content)
-        VALUES ($1, $2, $3, $4, $5, $6)
+        INSERT INTO daily_diary (organization_id, branch_id, resident_id, author_id, entry_date, shift, entry_type, content)
+        VALUES ($1, $2, $3, $4, $5, $6, $7, $8)
         RETURNING *;
         `,
         [
           session.activeOrgId,
           session.branchId || null,
+          residentId || null,
           session.userId, // Author strictly derived from verified session
           entryDate || new Date().toISOString().split('T')[0],
           cleanShift,
+          cleanType,
           String(content).trim(),
         ]
       );
@@ -90,14 +99,15 @@ export async function POST(req: NextRequest) {
         action: 'diary_entry_created',
         entityName: 'daily_diary',
         entityId: res.rows[0].id,
-        newData: { shift: cleanShift, entryDate: res.rows[0].entry_date },
+        newData: { shift: cleanShift, entryType: cleanType, residentId: residentId || null },
         ipAddress,
       });
 
-      return res.rows[0];
+      return { entry: res.rows[0] };
     });
 
-    return NextResponse.json({ success: true, entry: created }, { status: 201 });
+    if ('error' in created) return NextResponse.json({ error: created.error }, { status: created.status });
+    return NextResponse.json({ success: true, entry: created.entry }, { status: 201 });
   } catch (error: any) {
     return NextResponse.json({ error: error.message }, { status: 500 });
   }

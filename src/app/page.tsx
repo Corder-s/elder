@@ -44,11 +44,11 @@ export default function HomePage() {
 
   if (isLoading || !isAuthenticated || isPlatformAdmin || !activeOrgId) {
     return (
-      <div className="min-h-screen bg-[#FAF8FF] flex items-center justify-center p-6">
+      <div className="min-h-screen bg-[#F5F7FA] flex items-center justify-center p-6">
         <div className="w-full max-w-md space-y-3 animate-pulse">
-          <div className="h-10 rounded-2xl bg-[#E8E1F5]" />
-          <div className="h-32 rounded-3xl bg-white border border-[#E8E1F5]" />
-          <div className="h-48 rounded-3xl bg-white border border-[#E8E1F5]" />
+          <div className="h-10 rounded-2xl bg-[#DCE4EA]" />
+          <div className="h-32 rounded-3xl bg-white border border-[#DCE4EA]" />
+          <div className="h-48 rounded-3xl bg-white border border-[#DCE4EA]" />
         </div>
       </div>
     );
@@ -77,24 +77,24 @@ export default function HomePage() {
   return (
     <AppShell>
       <div className="space-y-4">
-        <div className="flex items-center justify-between gap-2 px-3 py-2 rounded-2xl bg-white border border-[#E8E1F5] text-xs">
+        <div className="flex items-center justify-between gap-2 px-3 py-2 rounded-2xl bg-white border border-[#DCE4EA] text-xs">
           <div className="flex items-center gap-2 min-w-0">
-            <Shield className="h-3.5 w-3.5 text-[#6D28D9] shrink-0" />
-            <span className="font-bold text-[#17133A] truncate">
+            <Shield className="h-3.5 w-3.5 text-[#123B4A] shrink-0" />
+            <span className="font-bold text-[#172B3A] truncate">
               {activeOrgName || user?.displayName}
             </span>
-            <span className="px-2 py-0.5 rounded-full bg-[#F3E8FF] text-[#6D28D9] text-[10px] font-bold uppercase">
+            <span className="px-2 py-0.5 rounded-full bg-[#E6F4F3] text-[#123B4A] text-[10px] font-bold uppercase">
               {currentRole.replace("_", " ")}
             </span>
           </div>
 
           {memberships.length > 1 && (
             <div className="flex items-center gap-1.5">
-              <Building2 className="h-3.5 w-3.5 text-[#686581]" />
+              <Building2 className="h-3.5 w-3.5 text-[#556B7A]" />
               <select
                 value={activeOrgId}
                 onChange={(e) => switchWorkspace(e.target.value)}
-                className="text-[11px] font-bold text-[#6D28D9] bg-transparent focus:outline-none"
+                className="text-[11px] font-bold text-[#123B4A] bg-transparent focus:outline-none"
               >
                 {memberships.map((m) => (
                   <option key={m.organizationId} value={m.organizationId}>

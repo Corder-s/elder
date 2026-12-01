@@ -56,8 +56,8 @@ export default function PlatformSubscriptionsPage() {
                 }}
                 className={`px-3 py-1.5 rounded-xl text-xs font-bold capitalize ${
                   statusFilter === st
-                    ? "bg-purple-600 text-white"
-                    : "bg-[#181339] text-purple-200 border border-purple-900/40"
+                    ? "bg-teal-600 text-white"
+                    : "bg-[#181339] text-teal-200 border border-teal-900/40"
                 }`}
               >
                 {st ? st.replace("_", " ") : "All"}
@@ -67,13 +67,13 @@ export default function PlatformSubscriptionsPage() {
         </div>
 
         {msg && (
-          <div className="p-3 rounded-xl bg-purple-950/60 border border-purple-700/40 text-xs text-purple-100">
+          <div className="p-3 rounded-xl bg-teal-950/60 border border-teal-700/40 text-xs text-teal-100">
             {msg}
           </div>
         )}
 
         {loading ? (
-          <div className="p-6 rounded-2xl bg-[#181339] border border-purple-900/40 text-xs text-purple-300">
+          <div className="p-6 rounded-2xl bg-[#181339] border border-teal-900/40 text-xs text-teal-300">
             Loading subscriptions...
           </div>
         ) : (
@@ -81,16 +81,16 @@ export default function PlatformSubscriptionsPage() {
             {subs.map((s) => (
               <div
                 key={s.id}
-                className="p-4 rounded-2xl bg-[#181339] border border-purple-900/40 flex flex-col md:flex-row md:items-center justify-between gap-4"
+                className="p-4 rounded-2xl bg-[#181339] border border-teal-900/40 flex flex-col md:flex-row md:items-center justify-between gap-4"
               >
                 <div>
                   <div className="flex items-center gap-2">
                     <h3 className="text-sm font-bold text-white">{s.organization_name}</h3>
-                    <span className="px-2 py-0.5 rounded-full bg-purple-900/60 text-purple-200 text-[10px] font-bold uppercase">
+                    <span className="px-2 py-0.5 rounded-full bg-teal-900/60 text-teal-200 text-[10px] font-bold uppercase">
                       {s.status}
                     </span>
                   </div>
-                  <p className="text-xs text-purple-300/80">
+                  <p className="text-xs text-teal-300/80">
                     Plan: {s.plan_name} (₹{Number(s.price_monthly_inr).toLocaleString("en-IN")}/mo) •
                     Limits: {s.resident_limit} res / {s.staff_limit} staff / {s.branch_limit} branches
                   </p>
@@ -117,7 +117,7 @@ export default function PlatformSubscriptionsPage() {
                     size="sm"
                     variant="outline"
                     onClick={() => act(s.organization_id, "enter_grace_period")}
-                    className="border-purple-700/50 text-purple-200 text-xs"
+                    className="border-teal-700/50 text-teal-200 text-xs"
                   >
                     Grace Period
                   </Button>
@@ -125,7 +125,7 @@ export default function PlatformSubscriptionsPage() {
                     size="sm"
                     variant="outline"
                     onClick={() => act(s.organization_id, "mark_past_due")}
-                    className="border-purple-700/50 text-purple-200 text-xs"
+                    className="border-teal-700/50 text-teal-200 text-xs"
                   >
                     Past Due
                   </Button>

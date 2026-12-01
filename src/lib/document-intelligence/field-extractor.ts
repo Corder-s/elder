@@ -48,26 +48,26 @@ const FIELD_PATTERNS: Record<string, RegExp[]> = {
     /(?:^|\n)\s*(?:Name|Person Name|Full Name|Applicant Name|नाम)\s*[:\-]\s*([^\n\r]{2,120})/i,
   ],
   residentName: [
-    /(?:^|\n)\s*(?:Resident Name|Patient Name|Name of Resident)\s*[:\-]\s*([^\n\r]{2,120})/i,
-    /(?:^|\n)\s*(?:Name)\s*[:\-]\s*([^\n\r]{2,120})/i,
+    /(?:^|\n)\s*(?:Resident Name|Patient Name|Name of Resident|निवासी का नाम)\s*[:\-]\s*([^\n\r]{2,120})/i,
+    /(?:^|\n)\s*(?:Name|नाम)\s*[:\-]\s*([^\n\r]{2,120})/i,
   ],
   residentReference: [
-    /(?:^|\n)\s*(?:Resident|Patient Name|Patient|Resident Ref(?:erence)?)\s*[:\-]\s*([^\n\r]{2,120})/i,
+    /(?:^|\n)\s*(?:Resident|Patient Name|Patient|Resident Ref(?:erence)?|मरीज़)\s*[:\-]\s*([^\n\r]{2,120})/i,
   ],
   applicantName: [
-    /(?:^|\n)\s*(?:Applicant Name|Applicant)\s*[:\-]\s*([^\n\r]{2,120})/i,
+    /(?:^|\n)\s*(?:Applicant Name|Applicant|आवेदक)\s*[:\-]\s*([^\n\r]{2,120})/i,
   ],
   personIdentifier: [
-    /(?:^|\n)\s*(?:Person|Name|Identifier)\s*[:\-]\s*([^\n\r]{2,120})/i,
+    /(?:^|\n)\s*(?:Person|Name|Identifier|व्यक्ति)\s*[:\-]\s*([^\n\r]{2,120})/i,
   ],
   dateOfBirth: [
     /(?:^|\n)\s*(?:DOB|Date of Birth|Birth Date|जन्म तिथि)\s*[:\-]\s*([0-9]{1,4}[\/\-][0-9]{1,2}[\/\-][0-9]{2,4})/i,
   ],
   ageOrDob: [
-    /(?:^|\n)\s*(?:Age|DOB|Date of Birth)\s*[:\-]\s*([^\n\r]{1,40})/i,
+    /(?:^|\n)\s*(?:Age|DOB|Date of Birth|उम्र|आयु)\s*[:\-]\s*([^\n\r]{1,40})/i,
   ],
   approximateAge: [
-    /(?:^|\n)\s*(?:Approximate Age|Approx\.?\s*Age|Age)\s*[:\-]\s*([0-9]{1,3})/i,
+    /(?:^|\n)\s*(?:Approximate Age|Approx\.?\s*Age|Age|अनुमानित उम्र|उम्र)\s*[:\-]\s*([0-9]{1,3})/i,
   ],
   gender: [
     /(?:^|\n)\s*(?:Gender|Sex|लिंग)\s*[:\-]\s*(Male|Female|Other|पुरुष|महिला)/i,
@@ -131,10 +131,40 @@ const FIELD_PATTERNS: Record<string, RegExp[]> = {
     /(?:^|\n)\s*(?:Declaration|Signed|Consent)\s*[:\-]\s*(Yes|No|Signed|Agreed)/i,
   ],
   declaredAmount: [
-    /(?:^|\n)\s*(?:Amount|Income|Total)\s*[:\-]\s*([₹INR0-9,.\s]{2,40})/i,
+    /(?:^|\n)\s*(?:Amount|Total Amount|Grand Total|Income|Total|राशि|कुल राशि)\s*[:\-]\s*([₹INR0-9,.\s]{2,40})/i,
+  ],
+  vendorName: [
+    /(?:^|\n)\s*(?:Vendor|Paid To|Merchant|Supplier|Payee|विक्रेता)\s*[:\-]\s*([^\n\r]{2,140})/i,
+  ],
+  expenseCategory: [
+    /(?:^|\n)\s*(?:Expense Category|Category|Head|श्रेणी)\s*[:\-]\s*([^\n\r]{2,60})/i,
+  ],
+  receiptNumber: [
+    /(?:^|\n)\s*(?:Receipt No\.?|Invoice No\.?|Bill No\.?|रसीद संख्या)\s*[:\-]\s*([A-Z0-9\-\/]{2,50})/i,
+  ],
+  incurredDate: [
+    /(?:^|\n)\s*(?:Bill Date|Receipt Date|Incurred Date|Date|दिनांक)\s*[:\-]\s*([0-9]{1,4}[\/\-][0-9]{1,2}[\/\-][0-9]{2,4})/i,
+  ],
+  employeeName: [
+    /(?:^|\n)\s*(?:Employee Name|Candidate Name|Staff Name|Full Name|Name|कर्मचारी का नाम)\s*[:\-]\s*([^\n\r]{2,120})/i,
+  ],
+  roleApplied: [
+    /(?:^|\n)\s*(?:Role|Designation|Position|Post|पद)\s*[:\-]\s*([^\n\r]{2,80})/i,
+  ],
+  email: [
+    /(?:^|\n)\s*(?:Email|E-mail|Official Email)\s*[:\-]\s*([^\s\n\r]+@[^\s\n\r]+\.[^\s\n\r]+)/i,
+  ],
+  ngoName: [
+    /(?:^|\n)\s*(?:NGO Name|Trust Name|Society Name|Organization Name|संस्था का नाम)\s*[:\-]\s*([^\n\r]{2,160})/i,
+  ],
+  registrationNumber: [
+    /(?:^|\n)\s*(?:Registration No\.?|Reg\.?\s*No\.?|Trust Reg\.?|पंजीकरण संख्या)\s*[:\-]\s*([A-Z0-9\-\/]{3,60})/i,
+  ],
+  darpanId: [
+    /(?:^|\n)\s*(?:DARPAN ID|NITI Aayog ID)\s*[:\-]\s*([A-Z0-9\-\/]{4,40})/i,
   ],
   notes: [
-    /(?:^|\n)\s*(?:Notes|Summary|Remarks)\s*[:\-]\s*([^\n\r]{3,250})/i,
+    /(?:^|\n)\s*(?:Notes|Summary|Remarks|टिप्पणी)\s*[:\-]\s*([^\n\r]{3,250})/i,
   ],
 };
 

@@ -110,8 +110,13 @@ export async function POST(req: NextRequest) {
         [residentId, bedId]
       );
       await client.query(
-        `UPDATE residents SET room_number = $1, bed_code = $2 WHERE id = $3`,
-        [targetBed.room_number, targetBed.bed_code, residentId]
+        `UPDATE residents
+         SET room_number = $1,
+             bed_code = $2,
+             branch_id = COALESCE($3, branch_id),
+             updated_at = CURRENT_TIMESTAMP
+         WHERE id = $4`,
+        [targetBed.room_number, targetBed.bed_code, targetBed.branch_id || null, residentId]
       );
 
       await logTenantAudit(client, {

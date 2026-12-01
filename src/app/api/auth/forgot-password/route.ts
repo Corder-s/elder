@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getDbPool } from '@/lib/db';
 import {
+  canExposeDevToken,
   generateSecureToken,
   hashToken,
   getClientMetadata,
@@ -76,7 +77,7 @@ export async function POST(req: NextRequest) {
       );
 
       const emailResult = await sendPasswordResetEmail(user.email, user.full_name, rawToken);
-      if (emailResult.mode === 'dev_sink' && process.env.EMAIL_TEST_CAPTURE !== 'true') {
+      if (canExposeDevToken(emailResult.mode)) {
         devResetToken = rawToken;
       }
 

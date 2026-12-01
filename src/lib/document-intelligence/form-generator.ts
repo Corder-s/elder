@@ -7,7 +7,8 @@
 import type { PoolClient } from 'pg';
 import { withTenantContext } from '@/lib/db';
 import { logTenantAudit } from '@/lib/audit';
-import { enforceResidentQuotaTx } from '@/lib/billing/quota-service';
+import { generateSecureToken, hashToken } from '@/lib/security';
+import { enforceResidentQuotaTx, enforceStaffQuotaTx } from '@/lib/billing/quota-service';
 import { FORM_DEFINITIONS } from './schemas';
 import { MEDICAL_DOCUMENT_CATEGORIES, type DocumentCategory, type ExtractedFieldsMap, type FormType } from './types';
 
@@ -88,6 +89,30 @@ export function mapExtractionToFormData(
         medicationsListed: pickStr(fields, 'medicationsListed') || '',
         clinicianVerified: false,
       };
+    case 'expense_draft': {
+      const rawAmt = pickStr(fields, 'declaredAmount');
+      const numericAmt = rawAmt ? Number(rawAmt.replace(/[^0-9.]/g, '')) : null;
+      return {
+        title: pickStr(fields, 'vendorName') ? `Bill from ${pickStr(fields, 'vendorName')}` : 'Uploaded Receipt Draft',
+        vendorName: pickStr(fields, 'vendorName') || '',
+        category: (pickStr(fields, 'expenseCategory') || 'other').toLowerCase(),
+        amount: numericAmt && Number.isFinite(numericAmt) ? numericAmt : null,
+        incurredDate: pickStr(fields, 'incurredDate', 'reportDate') || '',
+        receiptNumber: pickStr(fields, 'receiptNumber') || '',
+        notes: pickStr(fields, 'notes') || '',
+      };
+    }
+    case 'employee_draft': {
+      const roleRaw = (pickStr(fields, 'roleApplied') || 'staff').toLowerCase();
+      const roleSlug = ['doctor', 'nurse', 'staff', 'accountant', 'volunteer'].find((r) => roleRaw.includes(r)) || 'staff';
+      return {
+        fullName: pickStr(fields, 'employeeName', 'personName') || '',
+        email: pickStr(fields, 'email') || '',
+        roleSlug,
+        contactPhone: pickStr(fields, 'contactPhone') || '',
+        documentNumberMasked: pickStr(fields, 'documentNumberMasked') || '',
+      };
+    }
   }
 }
 
@@ -193,6 +218,7 @@ export async function submitFormDraftToOperations(params: {
   draftId: string;
   actorUserId: string;
   roleSlug: string;
+  permissions?: string[];
   branchId?: string | null;
   ipAddress?: string;
 }) {
@@ -292,6 +318,76 @@ export async function submitFormDraftToOperations(params: {
       );
       targetEntityType = 'rescue_cases';
       targetEntityId = rcIns.rows[0].id;
+    } else if (formType === 'expense_draft') {
+      if (params.permissions && !params.permissions.includes('finance:expense:create') && params.roleSlug !== 'admin') {
+        return { status: 403, error: 'Forbidden: Missing finance:expense:create permission to submit expense draft' };
+      }
+      const amt = Number(formData.amount);
+      if (!Number.isFinite(amt) || amt <= 0) {
+        return { status: 400, error: 'Expense amount must be greater than zero' };
+      }
+      const expIns = await client.query(
+        `
+        INSERT INTO expenses (
+          organization_id, category, title, amount, incurred_date, paid_to, approved_by, notes,
+          source_draft_id, receipt_document_id
+        ) VALUES ($1, $2, $3, $4, COALESCE($5::date, CURRENT_DATE), $6, $7, $8, $9, $10)
+        RETURNING id;
+        `,
+        [
+          params.organizationId,
+          String(formData.category || 'other'),
+          String(formData.title).trim(),
+          amt,
+          formData.incurredDate || null,
+          formData.vendorName || null,
+          params.actorUserId,
+          formData.notes || null,
+          draft.id,
+          draft.source_document_id || null,
+        ]
+      );
+      targetEntityType = 'expenses';
+      targetEntityId = expIns.rows[0].id;
+    } else if (formType === 'employee_draft') {
+      if (params.permissions && !params.permissions.includes('org:member:invite') && params.roleSlug !== 'admin') {
+        return { status: 403, error: 'Forbidden: Missing org:member:invite permission to submit employee onboarding draft' };
+      }
+      const quota = await enforceStaffQuotaTx(client, params.organizationId);
+      if (!quota.allowed) {
+        return { status: 403, error: quota.errorMessage || 'Staff quota limit reached' };
+      }
+      const roleRes = await client.query(
+        `SELECT id FROM roles WHERE slug = $1 AND organization_id = $2 LIMIT 1`,
+        [String(formData.roleSlug || 'staff').toLowerCase(), params.organizationId]
+      );
+      if (roleRes.rows.length === 0) {
+        return { status: 400, error: `Role "${formData.roleSlug}" not found in organization` };
+      }
+      const rawToken = generateSecureToken(24);
+      const tokenHash = hashToken(rawToken);
+      const expiresAt = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000);
+      const invIns = await client.query(
+        `
+        INSERT INTO invitations (
+          organization_id, email, invitee_name, role_id, branch_id, token_hash,
+          invitation_type, message, invited_by, expires_at
+        ) VALUES ($1, $2, $3, $4, $5, $6, 'member_invite', 'Generated from verified employee onboarding draft', $7, $8)
+        RETURNING id;
+        `,
+        [
+          params.organizationId,
+          String(formData.email).toLowerCase().trim(),
+          String(formData.fullName).trim(),
+          roleRes.rows[0].id,
+          params.branchId || null,
+          tokenHash,
+          params.actorUserId,
+          expiresAt,
+        ]
+      );
+      targetEntityType = 'invitations';
+      targetEntityId = invIns.rows[0].id;
     }
 
     const upd = await client.query(

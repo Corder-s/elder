@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { withTenantContext } from '@/lib/db';
 import { requireTenantPermission } from '@/lib/rbac';
 import { logTenantAudit } from '@/lib/audit';
-import { generateSecureToken, getClientMetadata, hashToken } from '@/lib/security';
+import { canExposeDevToken, generateSecureToken, getClientMetadata, hashToken } from '@/lib/security';
 import { enforceStaffQuotaTx } from '@/lib/billing/quota-service';
 import { sendEmail } from '@/lib/email';
 
@@ -152,9 +152,7 @@ export async function POST(req: NextRequest) {
       {
         success: true,
         invitation: result.invitation,
-        ...(emailResult.mode === 'dev_sink' && process.env.EMAIL_TEST_CAPTURE !== 'true'
-          ? { devInvitationToken: rawToken }
-          : {}),
+        ...(canExposeDevToken(emailResult.mode) ? { devInvitationToken: rawToken } : {}),
       },
       { status: 201 }
     );

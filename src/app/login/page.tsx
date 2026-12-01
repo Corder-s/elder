@@ -44,14 +44,31 @@ export default function LoginPage() {
         return;
       }
       await refreshSession();
+      const rawRedirect =
+        typeof window !== "undefined"
+          ? new URLSearchParams(window.location.search).get("redirect") || ""
+          : "";
+      const safeRedirect =
+        rawRedirect.startsWith("/") && !rawRedirect.startsWith("//") && !rawRedirect.startsWith("/platform")
+          ? rawRedirect
+          : "";
+
       if (data.user?.isPlatformAdmin) {
         router.replace(data.mfaRequired || data.mfaSetupRequired ? "/platform/mfa" : "/platform/overview");
       } else if ((data.memberships || []).length > 1) {
         router.replace("/role-selection");
+      } else if (safeRedirect && (safeRedirect === "/ngo-application" || safeRedirect === "/application-status")) {
+        router.replace(safeRedirect);
       } else if (!data.session?.activeOrgId) {
-        router.replace("/pending-approval");
+        const appRes = await fetch("/api/ngo-applications", { cache: "no-store" });
+        const appData = appRes.ok ? await appRes.json() : null;
+        if ((appData?.applications || []).length > 0) {
+          router.replace("/application-status");
+        } else {
+          router.replace("/pending-approval");
+        }
       } else {
-        router.replace("/");
+        router.replace(safeRedirect || "/");
       }
     } catch {
       setError("Unable to reach authentication server.");
@@ -60,29 +77,21 @@ export default function LoginPage() {
     }
   };
 
-  const handleGoogleSignIn = () => {
-    setError("Google SSO is not enabled for this workspace. Please sign in with your email and password.");
-  };
-
-  const handleMicrosoftSignIn = () => {
-    setError("Microsoft SSO is not enabled for this workspace. Please sign in with your email and password.");
-  };
-
   return (
-    <div className="min-h-screen bg-[#FAF8FF] flex flex-col justify-between px-6 py-6 max-w-md mx-auto select-none relative overflow-hidden">
+    <div className="min-h-screen bg-[#F5F7FA] flex flex-col justify-between px-6 py-6 max-w-md mx-auto select-none relative overflow-hidden">
       {/* Background Soft Purple Wavy Accents matching Reference Screen 2 */}
-      <div className="absolute top-0 right-0 w-64 h-64 bg-gradient-to-bl from-[#F3E8FF] to-transparent rounded-full blur-3xl pointer-events-none -mr-20 -mt-20 opacity-70" />
-      <div className="absolute bottom-0 left-0 w-64 h-64 bg-gradient-to-tr from-[#F3E8FF] to-transparent rounded-full blur-3xl pointer-events-none -ml-20 -mb-20 opacity-70" />
+      <div className="absolute top-0 right-0 w-64 h-64 bg-gradient-to-bl from-[#E6F4F3] to-transparent rounded-full blur-3xl pointer-events-none -mr-20 -mt-20 opacity-70" />
+      <div className="absolute bottom-0 left-0 w-64 h-64 bg-gradient-to-tr from-[#E6F4F3] to-transparent rounded-full blur-3xl pointer-events-none -ml-20 -mb-20 opacity-70" />
 
       {/* Top Left Back Navigation Arrow matching Reference Screen 2 */}
       <div className="relative z-10 flex items-center justify-between">
         <Link
           href="/welcome"
-          className="flex h-10 w-10 items-center justify-center rounded-2xl bg-white border border-[#E8E1F5] text-[#17133A] hover:bg-[#F3E8FF] transition-colors shadow-2xs"
+          className="flex h-10 w-10 items-center justify-center rounded-2xl bg-white border border-[#DCE4EA] text-[#172B3A] hover:bg-[#E6F4F3] transition-colors shadow-2xs"
         >
           <ChevronLeft className="h-5 w-5" />
         </Link>
-        <span className="text-[11px] font-bold text-[#6D28D9] uppercase tracking-wider bg-[#F3E8FF] px-3 py-1 rounded-full">
+        <span className="text-[11px] font-bold text-[#123B4A] uppercase tracking-wider bg-[#E6F4F3] px-3 py-1 rounded-full">
           Secure Login
         </span>
       </div>
@@ -92,11 +101,11 @@ export default function LoginPage() {
         {/* Brand Header */}
         <div className="flex flex-col items-center text-center">
           <Logo size="lg" showText={true} className="mb-3" />
-          <h2 className="text-2xl font-black text-[#17133A] flex items-center gap-1.5">
+          <h2 className="text-2xl font-black text-[#172B3A] flex items-center gap-1.5">
             <span>Welcome Back</span>
             <span className="text-xl">👋</span>
           </h2>
-          <p className="text-xs text-[#686581] mt-1">
+          <p className="text-xs text-[#556B7A] mt-1">
             Sign in to continue to ElderCare OS
           </p>
         </div>
@@ -115,32 +124,32 @@ export default function LoginPage() {
           )}
           {/* Email */}
           <div className="relative flex items-center">
-            <Mail className="absolute left-3.5 h-4 w-4 text-[#686581] pointer-events-none" />
+            <Mail className="absolute left-3.5 h-4 w-4 text-[#556B7A] pointer-events-none" />
             <input
               type="email"
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="Enter your email"
-              className="w-full h-12 rounded-2xl border border-[#E8E1F5] bg-white pl-10 pr-4 text-xs font-medium text-[#17133A] placeholder:text-[#686581]/70 focus:outline-none focus:ring-2 focus:ring-[#6D28D9] focus:border-[#6D28D9] shadow-2xs"
+              className="w-full h-12 rounded-2xl border border-[#DCE4EA] bg-white pl-10 pr-4 text-xs font-medium text-[#172B3A] placeholder:text-[#556B7A]/70 focus:outline-none focus:ring-2 focus:ring-[#123B4A] focus:border-[#123B4A] shadow-2xs"
             />
           </div>
 
           {/* Password */}
           <div className="relative flex items-center">
-            <Lock className="absolute left-3.5 h-4 w-4 text-[#686581] pointer-events-none" />
+            <Lock className="absolute left-3.5 h-4 w-4 text-[#556B7A] pointer-events-none" />
             <input
               type={showPassword ? "text" : "password"}
               required
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="Enter your password"
-              className="w-full h-12 rounded-2xl border border-[#E8E1F5] bg-white pl-10 pr-11 text-xs font-medium text-[#17133A] placeholder:text-[#686581]/70 focus:outline-none focus:ring-2 focus:ring-[#6D28D9] focus:border-[#6D28D9] shadow-2xs"
+              className="w-full h-12 rounded-2xl border border-[#DCE4EA] bg-white pl-10 pr-11 text-xs font-medium text-[#172B3A] placeholder:text-[#556B7A]/70 focus:outline-none focus:ring-2 focus:ring-[#123B4A] focus:border-[#123B4A] shadow-2xs"
             />
             <button
               type="button"
               onClick={() => setShowPassword(!showPassword)}
-              className="absolute right-3.5 text-[#686581] hover:text-[#17133A]"
+              className="absolute right-3.5 text-[#556B7A] hover:text-[#172B3A]"
             >
               {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
             </button>
@@ -150,82 +159,64 @@ export default function LoginPage() {
           <div className="flex justify-end pt-0.5">
             <Link
               href="/forgot-password"
-              className="text-xs font-bold text-[#6D28D9] hover:underline"
+              className="text-xs font-bold text-[#123B4A] hover:underline"
             >
               Forgot Password?
             </Link>
           </div>
 
-          {/* Purple Sign In Button */}
+          {/* Healthcare Slate-Teal Sign In Button */}
           <Button
             type="submit"
             disabled={isLoading}
-            className="w-full h-12 bg-gradient-to-r from-[#6D28D9] to-[#8B5CF6] hover:opacity-95 text-white font-bold text-sm rounded-2xl shadow-soft transition-all"
+            className="w-full h-12 bg-gradient-to-r from-[#123B4A] to-[#168C83] hover:opacity-95 text-white font-bold text-sm rounded-2xl shadow-soft transition-all"
           >
             {isLoading ? "Signing In..." : "Sign In"}
           </Button>
         </form>
 
-        {/* Divider: or */}
+        {/* App-First Workspace Quick Actions */}
         <div className="relative flex items-center justify-center my-3">
-          <div className="border-t border-[#E8E1F5] w-full" />
-          <span className="bg-[#FAF8FF] px-3 text-xs font-semibold text-[#686581] relative">
-            or
+          <div className="border-t border-[#DCE4EA] w-full" />
+          <span className="bg-[#F5F7FA] px-3 text-xs font-semibold text-[#556B7A] relative">
+            or continue onboarding
           </span>
-          <div className="border-t border-[#E8E1F5] w-full" />
+          <div className="border-t border-[#DCE4EA] w-full" />
         </div>
 
-        {/* Social SSO Buttons matching Reference Screen 2 */}
-        <div className="space-y-2">
-          {/* Google SSO */}
-          <button
-            type="button"
-            onClick={handleGoogleSignIn}
-            className="w-full h-11 rounded-2xl border border-[#E8E1F5] bg-white hover:bg-[#FAF8FF] transition-all flex items-center justify-center gap-2 text-xs font-bold text-[#17133A] shadow-2xs"
+        <div className="grid grid-cols-2 gap-2">
+          <Link
+            href="/ngo-application"
+            className="h-11 rounded-2xl border border-[#DCE4EA] bg-white hover:bg-[#E6F4F3]/60 transition-all flex items-center justify-center text-xs font-bold text-[#123B4A] shadow-2xs"
           >
-            <svg className="h-4 w-4" viewBox="0 0 24 24">
-              <path
-                fill="#4285F4"
-                d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"
-              />
-              <path
-                fill="#34A853"
-                d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.1-6.72-4.93H1.25v3.15C3.26 21.36 7.34 24 12 24z"
-              />
-              <path
-                fill="#FBBC05"
-                d="M5.28 14.27c-.25-.72-.38-1.49-.38-2.27s.13-1.55.38-2.27V6.58H1.25C.45 8.18 0 9.98 0 12s.45 3.82 1.25 5.42l4.03-3.15z"
-              />
-              <path
-                fill="#EA4335"
-                d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.34 0 3.26 2.64 1.25 6.58l4.03 3.15c.95-2.83 3.6-4.98 6.72-4.98z"
-              />
-            </svg>
-            <span>Continue with Google</span>
-          </button>
-
-          {/* Microsoft SSO */}
-          <button
-            type="button"
-            onClick={handleMicrosoftSignIn}
-            className="w-full h-11 rounded-2xl border border-[#E8E1F5] bg-white hover:bg-[#FAF8FF] transition-all flex items-center justify-center gap-2 text-xs font-bold text-[#17133A] shadow-2xs"
+            Register Your NGO
+          </Link>
+          <Link
+            href="/accept-invitation"
+            className="h-11 rounded-2xl border border-[#DCE4EA] bg-white hover:bg-[#E6F4F3]/60 transition-all flex items-center justify-center text-xs font-bold text-[#123B4A] shadow-2xs"
           >
-            <svg className="h-4 w-4" viewBox="0 0 23 23">
-              <path fill="#f35325" d="M1 1h10v10H1z" />
-              <path fill="#81bc06" d="M12 1h10v10H12z" />
-              <path fill="#05a6f0" d="M1 12h10v10H1z" />
-              <path fill="#ffba08" d="M12 12h10v10H12z" />
-            </svg>
-            <span>Continue with Microsoft</span>
-          </button>
+            Join Existing NGO
+          </Link>
+          <Link
+            href="/application-status"
+            className="h-10 rounded-xl border border-[#DCE4EA] bg-white hover:bg-[#E6F4F3]/60 transition-all flex items-center justify-center text-[11px] font-semibold text-[#556B7A]"
+          >
+            Application Status
+          </Link>
+          <Link
+            href="/platform/login"
+            className="h-10 rounded-xl border border-[#DCE4EA] bg-white hover:bg-[#E6F4F3]/60 transition-all flex items-center justify-center text-[11px] font-semibold text-[#556B7A]"
+          >
+            Platform Owner
+          </Link>
         </div>
       </div>
 
       {/* Footer matching Reference Screen 2 */}
       <div className="relative z-10 text-center pt-4">
-        <p className="text-xs text-[#686581]">
+        <p className="text-xs text-[#556B7A]">
           Don't have an account?{" "}
-          <Link href="/register" className="font-bold text-[#6D28D9] hover:underline">
+          <Link href="/register" className="font-bold text-[#123B4A] hover:underline">
             Register Now
           </Link>
         </p>

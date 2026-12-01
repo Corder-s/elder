@@ -78,12 +78,12 @@ function extractPdfPagesBuiltIn(buffer: Buffer): { pageCount: number; pages: Ocr
   let match: RegExpExecArray | null;
   while ((match = streamRegex.exec(rawLatin)) !== null) {
     const rawStream = Buffer.from(match[1], 'latin1');
-    let decoded = match[1];
+    let decoded = rawStream.toString('utf8');
     try {
       const inflated = zlib.inflateSync(rawStream);
       decoded = inflated.toString('utf8');
     } catch {
-      // Not flate-compressed or raw text stream
+      // Not flate-compressed; decoded as UTF-8 text stream
     }
     const txt = extractTextFromPdfStream(decoded);
     if (txt) pageTexts.push(txt);

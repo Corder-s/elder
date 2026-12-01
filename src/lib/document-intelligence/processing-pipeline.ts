@@ -8,6 +8,7 @@ import { getDbPool, withTenantContext } from '@/lib/db';
 import { logTenantAudit } from '@/lib/audit';
 import { getStorageObjectBuffer } from '@/lib/storage/s3-client';
 import { evaluateHealthcareSafetyPolicy, type LifecycleStatus } from '@/lib/billing/entitlements';
+import { recordAiUsage, estimateTokens, PROMPT_VERSIONS } from '@/lib/ai/ai-service';
 import { runOcrExtraction } from './providers/ocr-provider';
 import { classifyDocument } from './document-classifier';
 import { extractStructuredFields } from './field-extractor';
@@ -126,6 +127,21 @@ export async function enqueueDocumentProcessingJob(params: {
 
 export async function processNextDocumentJobForOrg(organizationId: string) {
   const claimed = await withTenantContext(organizationId, async (client) => {
+    // Stale-lock recovery: reclaim orphaned processing jobs older than timeout/5m cleanly
+    await client.query(
+      `
+      UPDATE document_processing_jobs
+      SET status = CASE WHEN attempt_count >= max_attempts THEN 'failed' ELSE 'queued' END,
+          locked_at = NULL,
+          last_error = COALESCE(last_error, 'Recovered stale worker lock after crash or timeout'),
+          current_step = CASE WHEN attempt_count >= max_attempts THEN 'Failed after max retries' ELSE 'Re-queued after stale lock recovery' END
+      WHERE organization_id = $1
+        AND status = 'processing'
+        AND COALESCE(timeout_at, locked_at + INTERVAL '5 minutes') < CURRENT_TIMESTAMP
+      `,
+      [organizationId]
+    );
+
     const res = await client.query(
       `
       SELECT j.*, d.s3_key, d.mime_type, d.file_name
@@ -163,6 +179,7 @@ export async function processNextDocumentJobForOrg(organizationId: string) {
 
   if (!claimed) return null;
 
+  const startedAt = Date.now();
   try {
     const buffer = await getStorageObjectBuffer(claimed.s3_key);
     const ocr = await runOcrExtraction({
@@ -190,9 +207,11 @@ export async function processNextDocumentJobForOrg(organizationId: string) {
           organization_id, job_id, document_id, predicted_category,
           classification_confidence, alternative_categories, raw_text,
           pages_json, extracted_fields, field_confidence, validation_warnings,
-          prompt_injection_detected, requires_manual_review
+          prompt_injection_detected, requires_manual_review,
+          detected_language, prompt_version, uncertainty_flags
         ) VALUES (
-          $1, $2, $3, $4, $5, $6::jsonb, $7, $8::jsonb, $9::jsonb, $10::jsonb, $11::jsonb, $12, $13
+          $1, $2, $3, $4, $5, $6::jsonb, $7, $8::jsonb, $9::jsonb, $10::jsonb, $11::jsonb, $12, $13,
+          $14, $15, $16::jsonb
         )
         ON CONFLICT (job_id) DO UPDATE SET
           predicted_category = EXCLUDED.predicted_category,
@@ -204,7 +223,10 @@ export async function processNextDocumentJobForOrg(organizationId: string) {
           field_confidence = EXCLUDED.field_confidence,
           validation_warnings = EXCLUDED.validation_warnings,
           prompt_injection_detected = EXCLUDED.prompt_injection_detected,
-          requires_manual_review = EXCLUDED.requires_manual_review;
+          requires_manual_review = EXCLUDED.requires_manual_review,
+          detected_language = EXCLUDED.detected_language,
+          prompt_version = EXCLUDED.prompt_version,
+          uncertainty_flags = EXCLUDED.uncertainty_flags;
         `,
         [
           organizationId,
@@ -220,6 +242,9 @@ export async function processNextDocumentJobForOrg(organizationId: string) {
           JSON.stringify(validation.warnings),
           validation.promptInjectionDetected,
           validation.requiresManualReview,
+          ocr.detectedLanguage,
+          PROMPT_VERSIONS.extraction,
+          JSON.stringify(validation.uncertaintyFlags),
         ]
       );
 
@@ -250,6 +275,20 @@ export async function processNextDocumentJobForOrg(organizationId: string) {
       return upd.rows[0];
     });
 
+    await recordAiUsage({
+      organizationId,
+      userId: claimed.requested_by || null,
+      featureType: 'extraction',
+      providerName: ocr.providerName,
+      modelName: 'ocr-extractor-v2',
+      promptVersion: PROMPT_VERSIONS.extraction,
+      status: validation.promptInjectionDetected ? 'blocked' : 'success',
+      inputTokens: estimateTokens(ocr.fullText),
+      outputTokens: estimateTokens(JSON.stringify(fields)),
+      latencyMs: Date.now() - startedAt,
+      retryCount: Math.max(0, (claimed.attempt_count || 1) - 1),
+    });
+
     return saved;
   } catch (err: any) {
     const errMsg = err?.message || 'Document intelligence processing failed';
@@ -264,6 +303,20 @@ export async function processNextDocumentJobForOrg(organizationId: string) {
         `,
         [errMsg, claimed.id]
       );
+    });
+    await recordAiUsage({
+      organizationId,
+      userId: claimed.requested_by || null,
+      featureType: 'extraction',
+      providerName: 'builtin_deterministic',
+      modelName: 'ocr-extractor-v2',
+      promptVersion: PROMPT_VERSIONS.extraction,
+      status: 'failed',
+      inputTokens: 0,
+      outputTokens: 0,
+      latencyMs: Date.now() - startedAt,
+      retryCount: claimed.attempt_count || 0,
+      errorCode: 'OCR_EXTRACTION_FAILED',
     });
     return { id: claimed.id, status: 'failed', error: errMsg };
   }

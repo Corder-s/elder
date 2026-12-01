@@ -68,18 +68,18 @@ export default function EventsPage() {
           <div className="flex items-center gap-2">
             <Link
               href="/"
-              className="flex h-9 w-9 items-center justify-center rounded-xl bg-white border border-[#E8E1F5] text-[#17133A] shadow-2xs"
+              className="flex h-9 w-9 items-center justify-center rounded-xl bg-white border border-[#DCE4EA] text-[#172B3A] shadow-2xs"
             >
               <ArrowLeft className="h-4 w-4" />
             </Link>
             <div>
-              <h1 className="text-lg font-black text-[#17133A]">Events &amp; Calendar</h1>
-              <p className="text-[11px] text-[#686581]">Ashram activities &amp; health camps</p>
+              <h1 className="text-lg font-black text-[#172B3A]">Events &amp; Calendar</h1>
+              <p className="text-[11px] text-[#556B7A]">Ashram activities &amp; health camps</p>
             </div>
           </div>
           <Button
             onClick={() => setIsAddModalOpen(true)}
-            className="h-9 px-3 rounded-xl bg-[#6D28D9] text-white text-xs font-bold flex items-center gap-1.5"
+            className="h-9 px-3 rounded-xl bg-[#123B4A] text-white text-xs font-bold flex items-center gap-1.5"
           >
             <Plus className="h-3.5 w-3.5" />
             <span>Add Event</span>
@@ -92,7 +92,7 @@ export default function EventsPage() {
               key={tf}
               onClick={() => setTimeframe(tf)}
               className={`px-3 py-1.5 rounded-xl text-xs font-bold capitalize ${
-                timeframe === tf ? "bg-[#6D28D9] text-white" : "bg-white border border-[#E8E1F5] text-[#686581]"
+                timeframe === tf ? "bg-[#123B4A] text-white" : "bg-white border border-[#DCE4EA] text-[#556B7A]"
               }`}
             >
               {tf}
@@ -108,23 +108,23 @@ export default function EventsPage() {
         )}
 
         {loading ? (
-          <div className="p-8 text-center text-xs text-[#686581]">Loading calendar events...</div>
+          <div className="p-8 text-center text-xs text-[#556B7A]">Loading calendar events...</div>
         ) : events.length === 0 ? (
           <EmptyState icon={<Calendar className="h-6 w-6" />} title="No events scheduled" description="Create an event to populate the home calendar." />
         ) : (
           <div className="space-y-3">
             {events.map((ev) => (
-              <div key={ev.id} className="p-4 rounded-3xl bg-white border border-[#E8E1F5] shadow-card space-y-1.5">
+              <div key={ev.id} className="p-4 rounded-3xl bg-white border border-[#DCE4EA] shadow-card space-y-1.5">
                 <div className="flex items-center justify-between">
-                  <h3 className="text-sm font-black text-[#17133A]">{ev.title}</h3>
+                  <h3 className="text-sm font-black text-[#172B3A]">{ev.title}</h3>
                   <Badge variant="purple">{ev.status}</Badge>
                 </div>
-                <p className="text-xs text-[#686581]">
+                <p className="text-xs text-[#556B7A]">
                   {new Date(ev.start_time).toLocaleString()} • {ev.event_type}
                 </p>
                 {ev.location && (
-                  <p className="text-[11px] text-[#686581] flex items-center gap-1">
-                    <MapPin className="h-3 w-3 text-[#6D28D9]" />
+                  <p className="text-[11px] text-[#556B7A] flex items-center gap-1">
+                    <MapPin className="h-3 w-3 text-[#123B4A]" />
                     <span>{ev.location}</span>
                   </p>
                 )}
@@ -138,12 +138,12 @@ export default function EventsPage() {
             <Input required value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Event title" />
             <Input required type="datetime-local" value={startTime} onChange={(e) => setStartTime(e.target.value)} />
             <Input value={location} onChange={(e) => setLocation(e.target.value)} placeholder="Location" />
-            <select value={eventType} onChange={(e) => setEventType(e.target.value)} className="w-full h-10 rounded-xl border border-[#E8E1F5] px-3 text-xs">
+            <select value={eventType} onChange={(e) => setEventType(e.target.value)} className="w-full h-10 rounded-xl border border-[#DCE4EA] px-3 text-xs">
               <option value="celebration">Celebration</option>
               <option value="health_camp">Health Camp</option>
               <option value="volunteer_drive">Volunteer Drive</option>
             </select>
-            <Button type="submit" className="w-full bg-[#6D28D9] text-white rounded-xl h-10 text-xs font-bold">
+            <Button type="submit" className="w-full bg-[#123B4A] text-white rounded-xl h-10 text-xs font-bold">
               Create Event
             </Button>
           </form>

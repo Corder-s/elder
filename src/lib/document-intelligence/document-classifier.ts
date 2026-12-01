@@ -19,37 +19,37 @@ const RULES: CategoryRule[] = [
   },
   {
     category: 'medical_prescription',
-    patterns: [/\bprescription\b/i, /\brx\b/i, /\bdosage\b/i, /\btab\.?\b/i, /\bmg\b/i, /\bphysician\b/i],
+    patterns: [/\bprescription\b/i, /\brx\b/i, /\bdosage\b/i, /\btab\.?\b/i, /\bmg\b/i, /\bphysician\b/i, /दवाई|चिकित्सक|खुराक/],
     baseWeight: 0.3,
   },
   {
     category: 'discharge_summary',
-    patterns: [/\bdischarge summary\b/i, /\bdate of discharge\b/i, /\bward\b/i, /\badmission date\b/i],
+    patterns: [/\bdischarge summary\b/i, /\bdate of discharge\b/i, /\bward\b/i, /\badmission date\b/i, /छुट्टी सारांश/],
     baseWeight: 0.32,
   },
   {
     category: 'medical_report',
-    patterns: [/\bmedical report\b/i, /\bdiagnosis\b/i, /\bpathology\b/i, /\bvitals\b/i, /\bhospital\b/i, /\bclinic\b/i, /\bfollow[- ]?up\b/i],
+    patterns: [/\bmedical report\b/i, /\bdiagnosis\b/i, /\bpathology\b/i, /\bvitals\b/i, /\bhospital\b/i, /\bclinic\b/i, /\bfollow[- ]?up\b/i, /चिकित्सा रिपोर्ट|अस्पताल/],
     baseWeight: 0.25,
   },
   {
     category: 'admission_application',
-    patterns: [/\badmission application\b/i, /\badmission form\b/i, /\bapplicant\b/i, /\bemergency contact\b/i, /\badmission reason\b/i],
+    patterns: [/\badmission application\b/i, /\badmission form\b/i, /\bapplicant\b/i, /\bemergency contact\b/i, /\badmission reason\b/i, /प्रवेश आवेदन|प्रवेश फॉर्म|प्रवेश कारण/],
     baseWeight: 0.3,
   },
   {
     category: 'rescue_case_report',
-    patterns: [/\brescue\b/i, /\bcase\s*(?:ref|reference|number|#)\b/i, /\breported location\b/i, /\bcircumstances\b/i],
+    patterns: [/\brescue\b/i, /\bcase\s*(?:ref|reference|number|#)\b/i, /\breported location\b/i, /\bcircumstances\b/i, /बचाव|स्थान/],
     baseWeight: 0.3,
   },
   {
     category: 'guardian_info',
-    patterns: [/\bguardian\b/i, /\brelationship\b/i, /\bnext of kin\b/i, /\bfamily member\b/i],
+    patterns: [/\bguardian\b/i, /\brelationship\b/i, /\bnext of kin\b/i, /\bfamily member\b/i, /अभिभावक|संबंध/],
     baseWeight: 0.28,
   },
   {
     category: 'consent_form',
-    patterns: [/\bconsent\b/i, /\bdeclaration\b/i, /\bi hereby authorize\b/i, /\bsignature\b/i],
+    patterns: [/\bconsent\b/i, /\bdeclaration\b/i, /\bi hereby authorize\b/i, /\bsignature\b/i, /सहमति|हस्ताक्षर/],
     baseWeight: 0.28,
   },
   {
@@ -63,8 +63,23 @@ const RULES: CategoryRule[] = [
     baseWeight: 0.3,
   },
   {
+    category: 'expense_receipt',
+    patterns: [/\bexpense\b/i, /\breceipt\b/i, /\binvoice\b/i, /\bvendor\b/i, /\bgst\b/i, /\bpaid to\b/i, /\btotal amount\b/i, /रसीद|खर्च|बिल/],
+    baseWeight: 0.3,
+  },
+  {
+    category: 'employee_document',
+    patterns: [/\bemployee\b/i, /\bappointment letter\b/i, /\bnursing council\b/i, /\bmedical registration\b/i, /\bqualification\b/i, /\broles?\s*applied\b/i, /कर्मचारी|नियुक्ति/],
+    baseWeight: 0.3,
+  },
+  {
+    category: 'ngo_verification',
+    patterns: [/\bngo\b/i, /\btrust deed\b/i, /\bsociety registration\b/i, /\bdarpan\b/i, /\b80g\b/i, /\b12a\b/i, /\bfc\s*ra\b/i, /पंजीकरण प्रमाणपत्र/],
+    baseWeight: 0.32,
+  },
+  {
     category: 'financial_document',
-    patterns: [/\bincome\b/i, /\bpension\b/i, /\bbank statement\b/i, /\breceipt\b/i, /\b₹|inr\b/i],
+    patterns: [/\bincome\b/i, /\bpension\b/i, /\bbank statement\b/i, /\b₹|inr\b/i],
     baseWeight: 0.25,
   },
 ];

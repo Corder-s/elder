@@ -25,6 +25,7 @@ const PUBLIC_ROUTES = [
   '/api/auth/reset-password',
   '/api/auth/verify-email',
   '/api/auth/resend-verification',
+  '/api/health',
   '/api/invitations/accept',
   '/api/plans',
   '/api/webhooks/razorpay',
@@ -97,7 +98,9 @@ export async function middleware(req: NextRequest) {
     !session.isPlatformAdmin &&
     pathname !== '/pending-approval' &&
     pathname !== '/role-selection' &&
-    pathname !== '/accept-invitation'
+    pathname !== '/accept-invitation' &&
+    pathname !== '/ngo-application' &&
+    pathname !== '/application-status'
   ) {
     return NextResponse.redirect(new URL('/pending-approval', req.url));
   }

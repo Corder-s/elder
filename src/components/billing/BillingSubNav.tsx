@@ -22,16 +22,16 @@ export function BillingSubNav({ title, subtitle }: { title: string; subtitle: st
         <div className="flex items-center gap-2">
           <Link
             href="/settings"
-            className="flex h-9 w-9 items-center justify-center rounded-xl bg-white border border-[#E8E1F5] text-[#17133A] shadow-2xs"
+            className="flex h-9 w-9 items-center justify-center rounded-xl bg-white border border-[#DCE4EA] text-[#172B3A] shadow-2xs"
           >
             <ArrowLeft className="h-4 w-4" />
           </Link>
           <div>
-            <h1 className="text-lg font-black text-[#17133A]">{title}</h1>
-            <p className="text-[11px] text-[#686581]">{subtitle}</p>
+            <h1 className="text-lg font-black text-[#172B3A]">{title}</h1>
+            <p className="text-[11px] text-[#556B7A]">{subtitle}</p>
           </div>
         </div>
-        <span className="px-2.5 py-1 rounded-full bg-[#F3E8FF] text-[#6D28D9] text-[10px] font-bold uppercase tracking-wider">
+        <span className="px-2.5 py-1 rounded-full bg-[#E6F4F3] text-[#123B4A] text-[10px] font-bold uppercase tracking-wider">
           Razorpay Test Mode
         </span>
       </div>
@@ -46,8 +46,8 @@ export function BillingSubNav({ title, subtitle }: { title: string; subtitle: st
               href={tab.href}
               className={`flex items-center gap-1.5 px-3 py-2 rounded-2xl text-xs font-bold whitespace-nowrap transition-colors ${
                 active
-                  ? "bg-[#6D28D9] text-white shadow-soft"
-                  : "bg-white border border-[#E8E1F5] text-[#686581] hover:text-[#17133A]"
+                  ? "bg-[#123B4A] text-white shadow-soft"
+                  : "bg-white border border-[#DCE4EA] text-[#556B7A] hover:text-[#172B3A]"
               }`}
             >
               <Icon className="h-3.5 w-3.5" />

@@ -82,16 +82,16 @@ function EmailVerificationContent() {
   };
 
   return (
-    <div className="min-h-screen bg-[#FAF8FF] flex flex-col justify-between px-6 py-6 max-w-md mx-auto select-none">
+    <div className="min-h-screen bg-[#F5F7FA] flex flex-col justify-between px-6 py-6 max-w-md mx-auto select-none">
       {/* Header */}
       <div className="flex items-center justify-between">
         <Link
           href="/register"
-          className="flex h-10 w-10 items-center justify-center rounded-2xl bg-white border border-[#E8E1F5] text-[#17133A] hover:bg-[#F3E8FF] transition-colors shadow-2xs"
+          className="flex h-10 w-10 items-center justify-center rounded-2xl bg-white border border-[#DCE4EA] text-[#172B3A] hover:bg-[#E6F4F3] transition-colors shadow-2xs"
         >
           <ArrowLeft className="h-5 w-5" />
         </Link>
-        <span className="text-[11px] font-bold text-[#6D28D9] uppercase tracking-wider bg-[#F3E8FF] px-3 py-1 rounded-full">
+        <span className="text-[11px] font-bold text-[#123B4A] uppercase tracking-wider bg-[#E6F4F3] px-3 py-1 rounded-full">
           Verification
         </span>
       </div>
@@ -100,24 +100,24 @@ function EmailVerificationContent() {
       <div className="my-auto space-y-6 pt-2">
         <div className="flex flex-col items-center text-center">
           <Logo size="md" showText={false} className="mb-3" />
-          <h2 className="text-2xl font-black text-[#17133A]">
+          <h2 className="text-2xl font-black text-[#172B3A]">
             Verify Your Email
           </h2>
-          <p className="text-xs text-[#686581] mt-1.5 max-w-xs">
+          <p className="text-xs text-[#556B7A] mt-1.5 max-w-xs">
             Enter the one-time verification token sent to your organizational email.
           </p>
         </div>
 
         {isVerified ? (
-          <div className="p-6 rounded-3xl bg-white border border-[#E8E1F5] shadow-card text-center space-y-4">
+          <div className="p-6 rounded-3xl bg-white border border-[#DCE4EA] shadow-card text-center space-y-4">
             <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#DCFCE7] text-[#16A34A] shadow-soft">
               <CheckCircle2 className="h-7 w-7" />
             </div>
             <div>
-              <h3 className="text-base font-bold text-[#17133A]">
+              <h3 className="text-base font-bold text-[#172B3A]">
                 Email Verified Successfully!
               </h3>
-              <p className="text-xs text-[#686581] mt-1 leading-relaxed">
+              <p className="text-xs text-[#556B7A] mt-1 leading-relaxed">
                 Your email identity is confirmed. You can now sign in to your workspace.
               </p>
             </div>
@@ -125,14 +125,14 @@ function EmailVerificationContent() {
             <div className="pt-2">
               <Button
                 onClick={() => router.push("/login")}
-                className="w-full bg-gradient-to-r from-[#6D28D9] to-[#8B5CF6] hover:opacity-95 text-white h-11 rounded-2xl font-bold"
+                className="w-full bg-gradient-to-r from-[#123B4A] to-[#168C83] hover:opacity-95 text-white h-11 rounded-2xl font-bold"
               >
                 Sign In to Continue
               </Button>
             </div>
           </div>
         ) : (
-          <div className="p-6 rounded-3xl bg-white border border-[#E8E1F5] shadow-card space-y-4">
+          <div className="p-6 rounded-3xl bg-white border border-[#DCE4EA] shadow-card space-y-4">
             {error && (
               <div className="p-3 rounded-xl bg-[#FFE4E6] text-[#E11D48] text-xs font-semibold">
                 {error}
@@ -146,8 +146,8 @@ function EmailVerificationContent() {
 
             <form onSubmit={handleVerify} className="space-y-4">
               <div className="space-y-1.5">
-                <label className="text-xs font-bold text-[#17133A] flex items-center gap-1.5">
-                  <KeyRound className="h-3.5 w-3.5 text-[#6D28D9]" />
+                <label className="text-xs font-bold text-[#172B3A] flex items-center gap-1.5">
+                  <KeyRound className="h-3.5 w-3.5 text-[#123B4A]" />
                   <span>Verification Token</span>
                 </label>
                 <Input
@@ -156,14 +156,14 @@ function EmailVerificationContent() {
                   value={token}
                   onChange={(e) => setToken(e.target.value)}
                   placeholder="Paste verification token"
-                  className="h-11 rounded-2xl border-[#E8E1F5] bg-[#FAF8FF] text-xs focus:ring-[#6D28D9]"
+                  className="h-11 rounded-2xl border-[#DCE4EA] bg-[#F5F7FA] text-xs focus:ring-[#123B4A]"
                 />
               </div>
 
               <Button
                 type="submit"
                 disabled={isVerifying || !token}
-                className="w-full bg-gradient-to-r from-[#6D28D9] to-[#8B5CF6] hover:opacity-95 text-white h-11 rounded-2xl font-bold text-sm shadow-soft transition-all"
+                className="w-full bg-gradient-to-r from-[#123B4A] to-[#168C83] hover:opacity-95 text-white h-11 rounded-2xl font-bold text-sm shadow-soft transition-all"
               >
                 {isVerifying ? "Verifying Token..." : "Confirm & Verify"}
               </Button>
@@ -173,7 +173,7 @@ function EmailVerificationContent() {
               <button
                 type="button"
                 onClick={() => setShowResend(!showResend)}
-                className="text-xs font-bold text-[#6D28D9] inline-flex items-center gap-1.5 hover:underline"
+                className="text-xs font-bold text-[#123B4A] inline-flex items-center gap-1.5 hover:underline"
               >
                 <RotateCw className="h-3.5 w-3.5" />
                 <span>Resend Verification Email</span>
@@ -181,22 +181,22 @@ function EmailVerificationContent() {
             </div>
 
             {showResend && (
-              <form onSubmit={handleResend} className="pt-3 border-t border-[#E8E1F5] space-y-2.5">
+              <form onSubmit={handleResend} className="pt-3 border-t border-[#DCE4EA] space-y-2.5">
                 <div className="relative flex items-center">
-                  <Mail className="absolute left-3 h-3.5 w-3.5 text-[#686581]" />
+                  <Mail className="absolute left-3 h-3.5 w-3.5 text-[#556B7A]" />
                   <Input
                     type="email"
                     required
                     value={resendEmail}
                     onChange={(e) => setResendEmail(e.target.value)}
                     placeholder="Enter your registered email"
-                    className="h-10 pl-9 rounded-xl border-[#E8E1F5] bg-[#FAF8FF] text-xs"
+                    className="h-10 pl-9 rounded-xl border-[#DCE4EA] bg-[#F5F7FA] text-xs"
                   />
                 </div>
                 <Button
                   type="submit"
                   disabled={isResending || !resendEmail}
-                  className="w-full h-9 rounded-xl bg-[#F3E8FF] text-[#6D28D9] hover:bg-[#E8E1F5] text-xs font-bold"
+                  className="w-full h-9 rounded-xl bg-[#E6F4F3] text-[#123B4A] hover:bg-[#DCE4EA] text-xs font-bold"
                 >
                   {isResending ? "Sending..." : "Send Verification Link"}
                 </Button>
@@ -205,9 +205,9 @@ function EmailVerificationContent() {
           </div>
         )}
 
-        <div className="p-3.5 rounded-2xl bg-[#F3E8FF]/60 border border-[#E8E1F5] flex items-start gap-3">
-          <ShieldCheck className="h-4 w-4 text-[#6D28D9] shrink-0 mt-0.5" />
-          <p className="text-[11px] text-[#686581] leading-tight">
+        <div className="p-3.5 rounded-2xl bg-[#E6F4F3]/60 border border-[#DCE4EA] flex items-start gap-3">
+          <ShieldCheck className="h-4 w-4 text-[#123B4A] shrink-0 mt-0.5" />
+          <p className="text-[11px] text-[#556B7A] leading-tight">
             Security policy: Accounts must possess a verified email address to sign in to NGO operational roles.
           </p>
         </div>
@@ -215,7 +215,7 @@ function EmailVerificationContent() {
 
       {/* Footer */}
       <div className="text-center pt-4">
-        <Link href="/login" className="text-xs font-bold text-[#6D28D9] hover:underline">
+        <Link href="/login" className="text-xs font-bold text-[#123B4A] hover:underline">
           Return to Sign In
         </Link>
       </div>
@@ -225,7 +225,7 @@ function EmailVerificationContent() {
 
 export default function EmailVerificationPage() {
   return (
-    <Suspense fallback={<div className="min-h-screen bg-[#FAF8FF]" />}>
+    <Suspense fallback={<div className="min-h-screen bg-[#F5F7FA]" />}>
       <EmailVerificationContent />
     </Suspense>
   );

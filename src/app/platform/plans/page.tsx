@@ -65,73 +65,73 @@ export default function PlatformPlansPage() {
     <PlatformShell title="Subscription Plans" subtitle="Configure SaaS tiers, limits & feature flags">
       <div className="space-y-6">
         {msg && (
-          <div className="p-3 rounded-xl bg-purple-950/60 border border-purple-700/40 text-xs text-purple-100">
+          <div className="p-3 rounded-xl bg-teal-950/60 border border-teal-700/40 text-xs text-teal-100">
             {msg}
           </div>
         )}
 
         <form
           onSubmit={createPlan}
-          className="p-4 rounded-2xl bg-[#181339] border border-purple-900/40 grid grid-cols-1 md:grid-cols-5 gap-3 items-end"
+          className="p-4 rounded-2xl bg-[#181339] border border-teal-900/40 grid grid-cols-1 md:grid-cols-5 gap-3 items-end"
         >
           <div>
-            <label className="text-[11px] text-purple-300 block mb-1">Plan Name</label>
+            <label className="text-[11px] text-teal-300 block mb-1">Plan Name</label>
             <input
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="Growth"
-              className="w-full px-3 py-2 rounded-xl bg-[#0D0B1E] border border-purple-900/50 text-xs text-white"
+              className="w-full px-3 py-2 rounded-xl bg-[#0D0B1E] border border-teal-900/50 text-xs text-white"
               required
             />
           </div>
           <div>
-            <label className="text-[11px] text-purple-300 block mb-1">Slug</label>
+            <label className="text-[11px] text-teal-300 block mb-1">Slug</label>
             <input
               value={slug}
               onChange={(e) => setSlug(e.target.value)}
               placeholder="growth"
-              className="w-full px-3 py-2 rounded-xl bg-[#0D0B1E] border border-purple-900/50 text-xs text-white"
+              className="w-full px-3 py-2 rounded-xl bg-[#0D0B1E] border border-teal-900/50 text-xs text-white"
               required
             />
           </div>
           <div>
-            <label className="text-[11px] text-purple-300 block mb-1">Monthly (₹)</label>
+            <label className="text-[11px] text-teal-300 block mb-1">Monthly (₹)</label>
             <input
               type="number"
               value={priceMonthlyInr}
               onChange={(e) => setPriceMonthlyInr(e.target.value)}
-              className="w-full px-3 py-2 rounded-xl bg-[#0D0B1E] border border-purple-900/50 text-xs text-white"
+              className="w-full px-3 py-2 rounded-xl bg-[#0D0B1E] border border-teal-900/50 text-xs text-white"
             />
           </div>
           <div>
-            <label className="text-[11px] text-purple-300 block mb-1">Resident Limit</label>
+            <label className="text-[11px] text-teal-300 block mb-1">Resident Limit</label>
             <input
               type="number"
               value={residentLimit}
               onChange={(e) => setResidentLimit(e.target.value)}
-              className="w-full px-3 py-2 rounded-xl bg-[#0D0B1E] border border-purple-900/50 text-xs text-white"
+              className="w-full px-3 py-2 rounded-xl bg-[#0D0B1E] border border-teal-900/50 text-xs text-white"
             />
           </div>
-          <Button type="submit" className="bg-purple-600 hover:bg-purple-700 text-white text-xs font-bold">
+          <Button type="submit" className="bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold">
             Create Plan
           </Button>
         </form>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           {plans.map((p) => (
-            <div key={p.id} className="p-5 rounded-2xl bg-[#181339] border border-purple-900/40 space-y-3">
+            <div key={p.id} className="p-5 rounded-2xl bg-[#181339] border border-teal-900/40 space-y-3">
               <div className="flex items-start justify-between">
                 <div>
                   <h3 className="text-base font-bold text-white">{p.name}</h3>
-                  <p className="text-xs text-purple-300 font-mono">{p.slug}</p>
+                  <p className="text-xs text-teal-300 font-mono">{p.slug}</p>
                 </div>
-                <span className="text-xs font-bold text-purple-200">{p.activeTenants} NGOs</span>
+                <span className="text-xs font-bold text-teal-200">{p.activeTenants} NGOs</span>
               </div>
               <p className="text-xl font-black text-white">
                 ₹{Number(p.priceMonthlyInr).toLocaleString("en-IN")}
-                <span className="text-xs font-normal text-purple-300">/mo</span>
+                <span className="text-xs font-normal text-teal-300">/mo</span>
               </p>
-              <div className="text-xs text-purple-200/80 space-y-1">
+              <div className="text-xs text-teal-200/80 space-y-1">
                 <p>Residents: {p.residentLimit} • Staff: {p.staffLimit}</p>
                 <p>Branches: {p.branchLimit} • Storage: {p.storageLimitMb} MB</p>
               </div>
@@ -139,7 +139,7 @@ export default function PlatformPlansPage() {
                 size="sm"
                 variant="outline"
                 onClick={() => toggleActive(p)}
-                className="border-purple-700/50 text-purple-200 text-xs"
+                className="border-teal-700/50 text-teal-200 text-xs"
               >
                 {p.isActive ? "Deactivate Plan" : "Activate Plan"}
               </Button>

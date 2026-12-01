@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { withTenantContext } from '@/lib/db';
 import { requireTenantPermission, isFamilyRole } from '@/lib/rbac';
 import { checkFeatureEntitlement } from '@/lib/billing/entitlements';
+import { executeAiWithFallback, formatBilingualResponse } from '@/lib/ai/ai-service';
 
 export async function GET(req: NextRequest) {
   try {
@@ -19,6 +20,8 @@ export async function GET(req: NextRequest) {
     const { searchParams } = new URL(req.url);
     const startDate = searchParams.get('startDate');
     const endDate = searchParams.get('endDate');
+    const includeAiSummary = searchParams.get('includeAiSummary') === 'true';
+    const language: 'en' | 'hi' = searchParams.get('language') === 'hi' ? 'hi' : 'en';
 
     if (startDate && endDate && new Date(endDate) < new Date(startDate)) {
       return NextResponse.json({ error: 'endDate cannot be earlier than startDate' }, { status: 400 });
@@ -106,7 +109,19 @@ export async function GET(req: NextRequest) {
         };
       }
 
+      const dailyRes = await client.query(`
+        SELECT
+          (SELECT count(*)::int FROM daily_diary WHERE entry_date = CURRENT_DATE) AS today_diary_entries,
+          (SELECT count(*)::int FROM admissions WHERE DATE(admitted_at) = CURRENT_DATE) AS today_admissions,
+          (SELECT count(*)::int FROM visits WHERE DATE(checked_in_at) = CURRENT_DATE) AS today_visits,
+          (SELECT count(*)::int FROM daily_diary WHERE DATE_TRUNC('month', entry_date) = DATE_TRUNC('month', CURRENT_DATE)) AS monthly_diary_entries,
+          (SELECT count(*)::int FROM admissions WHERE DATE_TRUNC('month', admitted_at) = DATE_TRUNC('month', CURRENT_DATE)) AS monthly_admissions,
+          (SELECT count(*)::int FROM tasks WHERE status IN ('pending', 'in_progress')) AS pending_tasks,
+          (SELECT count(*)::int FROM tasks WHERE status IN ('pending', 'in_progress') AND due_date IS NOT NULL AND due_date < CURRENT_TIMESTAMP) AS overdue_tasks
+      `);
+
       const advEntitlement = await checkFeatureEntitlement(session.activeOrgId!, 'advanced_reports');
+      const d = dailyRes.rows[0];
 
       return {
         residents: {
@@ -133,8 +148,29 @@ export async function GET(req: NextRequest) {
           activeMembers: parseInt(staffRes.rows[0].active_members, 10),
           volunteers: parseInt(staffRes.rows[0].volunteers, 10),
         },
+        dailyOperations: {
+          todayDiaryEntries: d.today_diary_entries,
+          todayAdmissions: d.today_admissions,
+          todayVisits: d.today_visits,
+        },
+        monthlyActivities: {
+          monthlyDiaryEntries: d.monthly_diary_entries,
+          monthlyAdmissions: d.monthly_admissions,
+        },
+        tasks: {
+          pending: d.pending_tasks,
+          overdue: d.overdue_tasks,
+        },
         medical,
         finance,
+        generatedAt: new Date().toISOString(),
+        sourceReferences: [
+          'residents (PostgreSQL verified)',
+          'beds & rooms (PostgreSQL verified)',
+          'rescue_cases & admissions (PostgreSQL verified)',
+          'daily_diary & tasks (PostgreSQL verified)',
+          ...(finance ? ['donations & expenses (PostgreSQL verified)'] : []),
+        ],
         advancedAnalytics: {
           enabled: advEntitlement.allowed,
           reason: advEntitlement.reason,
@@ -143,7 +179,41 @@ export async function GET(req: NextRequest) {
       };
     });
 
-    return NextResponse.json({ report });
+    let aiNarrative: any = null;
+    if (includeAiSummary && !session.isPlatformAdmin && session.activeOrgId) {
+      const englishDraft = `Operational Snapshot (${new Date().toISOString().split('T')[0]}): ${report.residents.active} active residents across ${report.facilities.occupiedBeds}/${report.facilities.totalBeds} occupied beds (${report.facilities.availableBeds} available). Open rescue cases: ${report.rescue.open}. Pending tasks: ${report.tasks.pending} (${report.tasks.overdue} overdue). Today: ${report.dailyOperations.todayDiaryEntries} diary notes, ${report.dailyOperations.todayAdmissions} admissions, ${report.dailyOperations.todayVisits} visits.${report.finance ? ` Month/total donations: INR ${report.finance.totalDonations.toLocaleString('en-IN')}; expenses: INR ${report.finance.totalExpenses.toLocaleString('en-IN')}.` : ''}`;
+      const hindiDraft = `परिचालन सारांश (${new Date().toISOString().split('T')[0]}): ${report.residents.active} सक्रिय निवासी, ${report.facilities.occupiedBeds}/${report.facilities.totalBeds} बिस्तर उपयोग में (${report.facilities.availableBeds} उपलब्ध)। खुले बचाव मामले: ${report.rescue.open}। लंबित कार्य: ${report.tasks.pending} (${report.tasks.overdue} अतिदेय)। आज की डायरी प्रविष्टियाँ: ${report.dailyOperations.todayDiaryEntries}।`;
+
+      const aiRes = await executeAiWithFallback({
+        organizationId: session.activeOrgId,
+        userId: session.userId,
+        featureType: 'report_summary',
+        inputText: englishDraft,
+        promptBuilder: () => ({
+          system: 'Summarize verified operational report statistics faithfully. Never estimate or alter numbers.',
+          user: JSON.stringify({ metrics: report, englishDraft, language }),
+        }),
+        validateOutput: (raw: any) => (typeof raw?.summary === 'string' ? { summary: raw.summary } : null),
+        fallbackGenerator: () => ({ summary: englishDraft }),
+      });
+
+      const bio = formatBilingualResponse({
+        language,
+        englishTitle: 'Intelligent Operational Draft Report',
+        englishSummary: aiRes.result.summary,
+        hindiSummary: hindiDraft,
+      });
+
+      aiNarrative = {
+        ...bio,
+        provider: aiRes.providerName,
+        promptVersion: aiRes.promptVersion,
+        isDraft: true,
+        reviewNotice: 'Draft narrative generated strictly from SQL-computed figures. Review before official export.',
+      };
+    }
+
+    return NextResponse.json({ report, aiNarrative });
   } catch (error: any) {
     return NextResponse.json({ error: error.message }, { status: 500 });
   }

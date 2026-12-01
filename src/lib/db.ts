@@ -160,6 +160,32 @@ function assertPlatformAuthorization(session: EdgeSessionPayload | null): void {
 }
 
 /**
+ * Execute a user-scoped operation enforcing `app.current_user_id` RLS context.
+ */
+export async function withUserContext<T>(
+  userId: string,
+  operation: (client: PoolClient) => Promise<T>
+): Promise<T> {
+  if (!userId || !UUID_REGEX.test(userId.trim())) {
+    throw new TenantContextError('Invalid userId format');
+  }
+  const pool = getDbPool();
+  const client = await pool.connect();
+  try {
+    await client.query('BEGIN');
+    await client.query(`SELECT set_config('app.current_user_id', $1, true)`, [userId.trim()]);
+    const result = await operation(client);
+    await client.query('COMMIT');
+    return result;
+  } catch (error) {
+    await client.query('ROLLBACK');
+    throw error;
+  } finally {
+    client.release();
+  }
+}
+
+/**
  * Execute an operation in platform context with mandatory Platform Owner + MFA verification.
  */
 export async function withPlatformContext<T>(

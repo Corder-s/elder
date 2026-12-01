@@ -23,7 +23,7 @@ export async function POST(
 
     const { id } = await context.params;
     const body = await req.json().catch(() => ({}));
-    const { fullName, roomNumber, bedCode } = body;
+    const { fullName, roomNumber, bedCode, bedId } = body;
     const { ipAddress } = getClientMetadata(req);
 
     const result = await withTenantContext(session.activeOrgId!, async (client) => {
@@ -51,6 +51,19 @@ export async function POST(
       );
       const residentNumber = `RES-${String(resNumQuery.rows[0].next_num).padStart(3, '0')}`;
 
+      let assignedRoom = roomNumber || null;
+      let assignedBedCode = bedCode || null;
+      if (bedId) {
+        const bedCheck = await client.query(
+          `SELECT bd.*, rm.room_number FROM beds bd JOIN rooms rm ON bd.room_id = rm.id WHERE bd.id = $1 FOR UPDATE OF bd`,
+          [bedId]
+        );
+        if (bedCheck.rows.length === 0) return { status: 404, error: 'Selected bed not found' };
+        if (bedCheck.rows[0].current_resident_id) return { status: 409, error: 'Selected bed is already occupied' };
+        assignedRoom = bedCheck.rows[0].room_number;
+        assignedBedCode = bedCheck.rows[0].bed_code;
+      }
+
       const residentRes = await client.query(
         `
         INSERT INTO residents (
@@ -66,12 +79,19 @@ export async function POST(
           (fullName || rc.person_identifier).trim(),
           rc.approximate_age || null,
           rc.gender,
-          roomNumber || null,
-          bedCode || null,
+          assignedRoom,
+          assignedBedCode,
           rc.current_health_status || null,
         ]
       );
       const resident = residentRes.rows[0];
+
+      if (bedId) {
+        await client.query(`UPDATE beds SET current_resident_id = $1, status = 'occupied' WHERE id = $2`, [
+          resident.id,
+          bedId,
+        ]);
+      }
 
       const admNumQuery = await client.query(
         `SELECT COALESCE(MAX(SUBSTRING(admission_number FROM '[0-9]+')::integer), 0) + 1 AS next_num FROM admissions`
@@ -82,8 +102,9 @@ export async function POST(
         `
         INSERT INTO admissions (
           organization_id, branch_id, resident_id, admission_number, admission_type,
+          approval_status, approved_by, approved_at, rescue_case_id, bed_id,
           admitted_by, room_number, bed_code, initial_condition_notes
-        ) VALUES ($1, $2, $3, $4, 'rescue_conversion', $5, $6, $7, $8)
+        ) VALUES ($1, $2, $3, $4, 'rescue_conversion', 'approved', $5, CURRENT_TIMESTAMP, $6, $7, $5, $8, $9, $10)
         RETURNING *;
         `,
         [
@@ -92,10 +113,18 @@ export async function POST(
           resident.id,
           admissionNumber,
           session.userId,
-          roomNumber || null,
-          bedCode || null,
+          id,
+          bedId || null,
+          assignedRoom,
+          assignedBedCode,
           rc.current_health_status || rc.notes || null,
         ]
+      );
+
+      await client.query(
+        `INSERT INTO resident_lifecycle_events (organization_id, resident_id, previous_status, new_status, reason, changed_by)
+         VALUES ($1, $2, NULL, 'active', 'Rescue conversion admission', $3)`,
+        [session.activeOrgId, resident.id, session.userId]
       );
 
       await client.query(

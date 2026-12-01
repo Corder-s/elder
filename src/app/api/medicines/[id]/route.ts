@@ -3,6 +3,11 @@ import { withTenantContext } from '@/lib/db';
 import { requireTenantPermission } from '@/lib/rbac';
 import { logTenantAudit } from '@/lib/audit';
 import { getClientMetadata } from '@/lib/security';
+import {
+  cancelFuturePendingSchedulesTx,
+  createMissedMedicationAlertTx,
+  generateMedicationSchedulesForPrescriptionTx,
+} from '@/lib/workflow-automation';
 
 export async function PATCH(
   req: NextRequest,
@@ -65,6 +70,24 @@ export async function PATCH(
           ipAddress,
         });
 
+        if (status === 'missed' || status === 'refused') {
+          const rxMeta = await client.query('SELECT medicine_name FROM prescriptions WHERE id = $1', [
+            res.rows[0].prescription_id,
+          ]);
+          const resMeta = await client.query('SELECT branch_id FROM residents WHERE id = $1', [
+            res.rows[0].resident_id,
+          ]);
+          await createMissedMedicationAlertTx(client, {
+            organizationId: session.activeOrgId!,
+            branchId: resMeta.rows[0]?.branch_id || null,
+            residentId: res.rows[0].resident_id,
+            scheduleId: id,
+            status: status as 'missed' | 'refused',
+            medicineName: rxMeta.rows[0]?.medicine_name || null,
+            recordedBy: session.userId,
+          });
+        }
+
         return { status: 200, schedule: res.rows[0] };
       });
 
@@ -84,6 +107,64 @@ export async function PATCH(
     const result = await withTenantContext(session.activeOrgId!, async (client) => {
       const existing = await client.query('SELECT * FROM prescriptions WHERE id = $1 FOR UPDATE', [id]);
       if (existing.rows.length === 0) return { status: 404, error: 'Prescription not found' };
+      const oldRx = existing.rows[0];
+
+      // Immutable revision workflow: supersede old prescription, cancel ONLY future pending schedules, preserve historical records
+      if (actionType === 'revise_prescription') {
+        await client.query(
+          `UPDATE prescriptions SET is_active = false, approval_status = 'discontinued', updated_at = CURRENT_TIMESTAMP WHERE id = $1`,
+          [id]
+        );
+        const cancelled = await cancelFuturePendingSchedulesTx(client, id);
+
+        const nextDosage = dosage || oldRx.dosage;
+        const nextFreq = frequency || oldRx.frequency;
+        const revIns = await client.query(
+          `
+          INSERT INTO prescriptions (
+            organization_id, resident_id, prescribed_by, medicine_name, dosage,
+            frequency, route, start_date, end_date, instructions, is_active,
+            approval_status, approved_by, approved_at, revision_number, previous_prescription_id
+          )
+          VALUES ($1, $2, $3, $4, $5, $6, $7, CURRENT_DATE, $8, $9, true, 'approved', $3, CURRENT_TIMESTAMP, $10, $11)
+          RETURNING *;
+          `,
+          [
+            session.activeOrgId,
+            oldRx.resident_id,
+            session.userId,
+            oldRx.medicine_name,
+            nextDosage,
+            nextFreq,
+            oldRx.route,
+            oldRx.end_date,
+            instructions ?? oldRx.instructions,
+            Number(oldRx.revision_number || 1) + 1,
+            id,
+          ]
+        );
+        const createdCount = await generateMedicationSchedulesForPrescriptionTx(client, {
+          organizationId: session.activeOrgId!,
+          prescriptionId: revIns.rows[0].id,
+          residentId: oldRx.resident_id,
+          frequency: nextFreq,
+          startDate: new Date().toISOString().split('T')[0],
+          days: 3,
+        });
+
+        await logTenantAudit(client, {
+          organizationId: session.activeOrgId!,
+          actorId: session.userId,
+          action: 'prescription_revised',
+          entityName: 'prescriptions',
+          entityId: revIns.rows[0].id,
+          oldData: { previousId: id, cancelledPendingSchedules: cancelled },
+          newData: { revisionNumber: revIns.rows[0].revision_number, schedulesGenerated: createdCount },
+          ipAddress,
+        });
+
+        return { status: 200, prescription: revIns.rows[0], schedulesGenerated: createdCount, cancelledPendingSchedules: cancelled };
+      }
 
       const res = await client.query(
         `
@@ -105,13 +186,17 @@ export async function PATCH(
         ]
       );
 
+      if (isActive === false) {
+        await cancelFuturePendingSchedulesTx(client, id);
+      }
+
       await logTenantAudit(client, {
         organizationId: session.activeOrgId!,
         actorId: session.userId,
         action: 'prescription_updated',
         entityName: 'prescriptions',
         entityId: id,
-        oldData: { isActive: existing.rows[0].is_active },
+        oldData: { isActive: oldRx.is_active },
         newData: { isActive: res.rows[0].is_active },
         ipAddress,
       });
@@ -120,7 +205,7 @@ export async function PATCH(
     });
 
     if ('error' in result) return NextResponse.json({ error: result.error }, { status: result.status });
-    return NextResponse.json({ success: true, prescription: result.prescription });
+    return NextResponse.json({ success: true, ...result });
   } catch (error: any) {
     return NextResponse.json({ error: error.message }, { status: 500 });
   }

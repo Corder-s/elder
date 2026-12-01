@@ -91,6 +91,21 @@ export async function listTenantExportJobs(organizationId: string, limit = 25) {
  */
 export async function processExportJobForOrg(organizationId: string, specificJobId?: string) {
   const claimed = await withTenantContext(organizationId, async (client) => {
+    // Stale-lock recovery for export jobs orphaned > 5 minutes
+    await client.query(
+      `
+      UPDATE tenant_export_jobs
+      SET status = CASE WHEN attempt_count >= max_attempts THEN 'failed' ELSE 'queued' END,
+          locked_at = NULL,
+          last_error = COALESCE(last_error, 'Recovered stale export worker lock'),
+          current_step = CASE WHEN attempt_count >= max_attempts THEN 'Failed after max retries' ELSE 'Re-queued after stale lock recovery' END
+      WHERE organization_id = $1
+        AND status = 'processing'
+        AND locked_at < CURRENT_TIMESTAMP - INTERVAL '5 minutes'
+      `,
+      [organizationId]
+    );
+
     const query = specificJobId
       ? `SELECT * FROM tenant_export_jobs WHERE id = $1 AND organization_id = $2 AND status = 'queued' AND attempt_count < max_attempts FOR UPDATE SKIP LOCKED`
       : `SELECT * FROM tenant_export_jobs WHERE organization_id = $1 AND status = 'queued' AND attempt_count < max_attempts ORDER BY created_at ASC LIMIT 1 FOR UPDATE SKIP LOCKED`;

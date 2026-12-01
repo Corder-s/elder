@@ -17,7 +17,7 @@ export default function PlatformPaymentsPage() {
   return (
     <PlatformShell title="Payments & Webhooks" subtitle="Razorpay test-mode transactions & webhook audit log">
       {loading ? (
-        <div className="p-6 rounded-2xl bg-[#181339] border border-purple-900/40 text-xs text-purple-300">
+        <div className="p-6 rounded-2xl bg-[#181339] border border-teal-900/40 text-xs text-teal-300">
           Loading payment records...
         </div>
       ) : (
@@ -25,16 +25,16 @@ export default function PlatformPaymentsPage() {
           <div className="space-y-3">
             <h2 className="text-sm font-bold text-white">Subscription Payments</h2>
             {(data.payments || []).map((p: any) => (
-              <div key={p.id} className="p-4 rounded-2xl bg-[#181339] border border-purple-900/40 flex justify-between items-center">
+              <div key={p.id} className="p-4 rounded-2xl bg-[#181339] border border-teal-900/40 flex justify-between items-center">
                 <div>
                   <p className="text-xs font-bold text-white">
                     {p.organization_name || "NGO"} — ₹{Number(p.amount).toLocaleString("en-IN")}
                   </p>
-                  <p className="text-[11px] text-purple-300 font-mono">
+                  <p className="text-[11px] text-teal-300 font-mono">
                     {p.razorpay_payment_id || p.razorpay_order_id || p.invoice_number}
                   </p>
                 </div>
-                <span className="px-2.5 py-1 rounded-full bg-purple-900/60 text-purple-200 text-[10px] font-bold uppercase">
+                <span className="px-2.5 py-1 rounded-full bg-teal-900/60 text-teal-200 text-[10px] font-bold uppercase">
                   {p.status}
                 </span>
               </div>
@@ -44,12 +44,12 @@ export default function PlatformPaymentsPage() {
           <div className="space-y-3">
             <h2 className="text-sm font-bold text-white">Webhook Events</h2>
             {(data.webhooks || []).map((w: any) => (
-              <div key={w.id} className="p-4 rounded-2xl bg-[#181339] border border-purple-900/40 flex justify-between items-center">
+              <div key={w.id} className="p-4 rounded-2xl bg-[#181339] border border-teal-900/40 flex justify-between items-center">
                 <div>
                   <p className="text-xs font-bold text-white">{w.event_type}</p>
-                  <p className="text-[11px] text-purple-300 font-mono">{w.event_id}</p>
+                  <p className="text-[11px] text-teal-300 font-mono">{w.event_id}</p>
                 </div>
-                <span className="px-2.5 py-1 rounded-full bg-purple-900/60 text-purple-200 text-[10px] font-bold uppercase">
+                <span className="px-2.5 py-1 rounded-full bg-teal-900/60 text-teal-200 text-[10px] font-bold uppercase">
                   {w.status}
                 </span>
               </div>

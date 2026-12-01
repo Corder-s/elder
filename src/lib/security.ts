@@ -171,6 +171,14 @@ export async function resetRateLimit(bucketKey: string): Promise<void> {
   await pool.query('DELETE FROM auth_rate_limits WHERE bucket_key = $1', [bucketKey]);
 }
 
+export function canExposeDevToken(emailMode?: string): boolean {
+  return (
+    process.env.NODE_ENV !== 'production' &&
+    emailMode === 'dev_sink' &&
+    process.env.EMAIL_TEST_CAPTURE !== 'true'
+  );
+}
+
 /**
  * Record an immutable security audit event in auth_security_events.
  * Never store passwords, plaintext tokens, or secrets in details.

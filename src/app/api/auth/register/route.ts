@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { getDbPool, withTenantContext } from '@/lib/db';
 import { hashPassword } from '@/lib/auth';
 import {
+  canExposeDevToken,
   generateSecureToken,
   hashToken,
   validatePasswordStrength,
@@ -149,9 +150,7 @@ export async function POST(req: NextRequest) {
       },
     });
 
-    const exposeLocalToken =
-      process.env.NODE_ENV !== 'production' ||
-      (emailResult.mode === 'dev_sink' && process.env.EMAIL_TEST_CAPTURE !== 'true');
+    const exposeLocalToken = canExposeDevToken(emailResult.mode);
 
     return NextResponse.json(
       {

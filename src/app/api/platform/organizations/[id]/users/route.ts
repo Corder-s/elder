@@ -4,6 +4,10 @@ import { withPlatformContext } from '@/lib/db';
 
 const UUID_REGEX = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 
+/**
+ * Platform Governance Summary for a provisioned customer workspace.
+ * Exposes ONLY aggregated telemetry and platform audit metadata — never NGO member PII or resident/medical records.
+ */
 export async function GET(
   req: NextRequest,
   context: { params: Promise<{ id: string }> }
@@ -21,57 +25,36 @@ export async function GET(
 
     const data = await withPlatformContext(session, async (client) => {
       const orgRes = await client.query(
-        'SELECT id, name, slug, status FROM organizations WHERE id = $1',
+        'SELECT id, name, slug, status, setup_completed, created_at FROM organizations WHERE id = $1',
         [id]
       );
       if (orgRes.rows.length === 0) return null;
 
-      const usersRes = await client.query(
+      const countsRes = await client.query(
         `
-        SELECT m.id AS membership_id, m.user_id, m.status AS membership_status, m.joined_at,
-               u.full_name, u.email, u.phone, u.email_verified_at,
-               r.name AS role_name, r.slug AS role_slug,
-               b.name AS branch_name
-        FROM organization_memberships m
-        JOIN users u ON m.user_id = u.id
-        JOIN roles r ON m.role_id = r.id
-        LEFT JOIN branches b ON m.branch_id = b.id
-        WHERE m.organization_id = $1
-        ORDER BY m.joined_at DESC;
+        SELECT
+          COALESCE((SELECT COUNT(*)::int FROM organization_memberships WHERE organization_id = $1 AND status = 'active'), 0) AS active_members,
+          COALESCE((SELECT COUNT(*)::int FROM branches WHERE organization_id = $1), 0) AS branches_count,
+          COALESCE((SELECT SUM(file_size_bytes)::bigint FROM documents WHERE organization_id = $1), 0) AS storage_bytes
         `,
         [id]
       );
 
-      const invitesRes = await client.query(
+      const auditRes = await client.query(
         `
-        SELECT i.id, i.email, i.invitee_name, i.invitation_type, i.expires_at, i.accepted_at, i.revoked_at, i.created_at,
-               r.name AS role_name, r.slug AS role_slug
-        FROM invitations i
-        JOIN roles r ON i.role_id = r.id
-        WHERE i.organization_id = $1
-        ORDER BY i.created_at DESC
-        LIMIT 25;
-        `,
-        [id]
-      );
-
-      // Non-medical activity metadata only (never expose medical record payloads)
-      const activityRes = await client.query(
-        `
-        SELECT id, actor_id, action, entity_name, entity_id, created_at
-        FROM tenant_audit_logs
-        WHERE organization_id = $1
+        SELECT id, action, resource_type, created_at
+        FROM platform_audit_logs
+        WHERE target_organization_id = $1
         ORDER BY created_at DESC
-        LIMIT 30;
+        LIMIT 20;
         `,
         [id]
       );
 
       return {
         organization: orgRes.rows[0],
-        users: usersRes.rows,
-        invitations: invitesRes.rows,
-        activity: activityRes.rows,
+        summary: countsRes.rows[0],
+        platformAuditLogs: auditRes.rows,
       };
     });
 
@@ -81,6 +64,6 @@ export async function GET(
 
     return NextResponse.json(data);
   } catch (error: any) {
-    return NextResponse.json({ error: error.message || 'Failed to load organization users' }, { status: 500 });
+    return NextResponse.json({ error: error.message || 'Failed to load workspace telemetry' }, { status: 500 });
   }
 }

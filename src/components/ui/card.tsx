@@ -8,7 +8,7 @@ const Card = React.forwardRef<
   <div
     ref={ref}
     className={cn(
-      "rounded-2xl border border-[#E8E1F5] bg-white text-[#17133A] shadow-card transition-all dark:border-[#2C2554] dark:bg-[#1B1638] dark:text-[#FAF8FF]",
+      "rounded-2xl border border-[#DCE4EA] bg-white text-[#172B3A] shadow-card transition-all dark:border-[#1F3946] dark:bg-[#12232D] dark:text-[#F0F6F9]",
       className
     )}
     {...props}
@@ -20,11 +20,7 @@ const CardHeader = React.forwardRef<
   HTMLDivElement,
   React.HTMLAttributes<HTMLDivElement>
 >(({ className, ...props }, ref) => (
-  <div
-    ref={ref}
-    className={cn("flex flex-col space-y-1.5 p-5", className)}
-    {...props}
-  />
+  <div ref={ref} className={cn("flex flex-col space-y-1.5 p-5", className)} {...props} />
 ));
 CardHeader.displayName = "CardHeader";
 
@@ -34,10 +30,7 @@ const CardTitle = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <h3
     ref={ref}
-    className={cn(
-      "text-base font-bold leading-none tracking-tight text-[#17133A] dark:text-[#FAF8FF]",
-      className
-    )}
+    className={cn("text-base font-bold leading-none tracking-tight text-[#172B3A] dark:text-[#F0F6F9]", className)}
     {...props}
   />
 ));
@@ -47,11 +40,7 @@ const CardDescription = React.forwardRef<
   HTMLParagraphElement,
   React.HTMLAttributes<HTMLParagraphElement>
 >(({ className, ...props }, ref) => (
-  <p
-    ref={ref}
-    className={cn("text-xs text-[#686581] dark:text-[#9D99BA]", className)}
-    {...props}
-  />
+  <p ref={ref} className={cn("text-xs text-[#516472] dark:text-[#9BB4C2]", className)} {...props} />
 ));
 CardDescription.displayName = "CardDescription";
 
@@ -67,11 +56,7 @@ const CardFooter = React.forwardRef<
   HTMLDivElement,
   React.HTMLAttributes<HTMLDivElement>
 >(({ className, ...props }, ref) => (
-  <div
-    ref={ref}
-    className={cn("flex items-center p-5 pt-0", className)}
-    {...props}
-  />
+  <div ref={ref} className={cn("flex items-center p-5 pt-0", className)} {...props} />
 ));
 CardFooter.displayName = "CardFooter";
 

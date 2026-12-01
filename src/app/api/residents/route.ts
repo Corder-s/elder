@@ -13,6 +13,8 @@ export async function GET(req: NextRequest) {
     const { searchParams } = new URL(req.url);
     const search = searchParams.get('search') || '';
     const status = searchParams.get('status') || '';
+    const limit = Math.min(100, Math.max(1, parseInt(searchParams.get('limit') || '50', 10) || 50));
+    const offset = Math.max(0, parseInt(searchParams.get('offset') || '0', 10) || 0);
 
     const familyMode = isFamilyRole(session.roleSlug);
     let linkedIds: string[] | null = null;
@@ -68,13 +70,20 @@ export async function GET(req: NextRequest) {
         query += ` AND LOWER(resident_status) = $${params.length}`;
       }
 
-      query += ' ORDER BY created_at DESC';
+      const countRes = await client.query(`SELECT COUNT(*)::int AS total FROM (${query}) sub`, params);
+      const total = countRes.rows[0]?.total ?? 0;
+
+      params.push(limit, offset);
+      query += ` ORDER BY created_at DESC LIMIT $${params.length - 1} OFFSET $${params.length}`;
 
       const result = await client.query(query, params);
-      return result.rows;
+      return { rows: result.rows, total };
     });
 
-    return NextResponse.json({ residents });
+    return NextResponse.json({
+      residents: residents.rows,
+      pagination: { limit, offset, total: residents.total },
+    });
   } catch (error: any) {
     console.error('Fetch residents error:', error);
     return NextResponse.json({ error: error.message }, { status: 500 });

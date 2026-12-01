@@ -1,6 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { withTenantContext } from '@/lib/db';
 import { requireTenantPermission, isFamilyRole, getFamilyResidentLinks } from '@/lib/rbac';
+import { logTenantAudit } from '@/lib/audit';
+import { getClientMetadata } from '@/lib/security';
+import { createFollowUpReminderTx } from '@/lib/workflow-automation';
 
 export async function GET(req: NextRequest) {
   try {
@@ -104,7 +107,19 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: 'Resident ID and diagnosis are required' }, { status: 400 });
     }
 
+    const { ipAddress } = getClientMetadata(req);
+
     const newRecord = await withTenantContext(session.activeOrgId!, async (client) => {
+      const resCheck = await client.query(
+        'SELECT id, branch_id, full_name FROM residents WHERE id = $1 AND is_deleted = false',
+        [residentId]
+      );
+      if (resCheck.rows.length === 0) return { status: 404, error: 'Resident not found in this organization' };
+      const resident = resCheck.rows[0];
+      if (session.branchId && session.roleSlug !== 'admin' && resident.branch_id && resident.branch_id !== session.branchId) {
+        return { status: 403, error: 'Forbidden: Outside your assigned branch' };
+      }
+
       const res = await client.query(
         `
         INSERT INTO medical_records (
@@ -122,10 +137,37 @@ export async function POST(req: NextRequest) {
           recordType,
         ]
       );
-      return res.rows[0];
+
+      if (followUpDate) {
+        await createFollowUpReminderTx(client, {
+          organizationId: session.activeOrgId!,
+          branchId: resident.branch_id,
+          residentId,
+          residentName: resident.full_name,
+          medicalRecordId: res.rows[0].id,
+          diagnosis: diagnosis.trim(),
+          followUpDate,
+          createdBy: session.userId,
+        });
+      }
+
+      await logTenantAudit(client, {
+        organizationId: session.activeOrgId!,
+        actorId: session.userId,
+        action: 'medical_record_created',
+        entityName: 'medical_records',
+        entityId: res.rows[0].id,
+        newData: { residentId, recordType, hasFollowUp: Boolean(followUpDate) },
+        ipAddress,
+      });
+
+      return { status: 201, record: res.rows[0] };
     });
 
-    return NextResponse.json({ success: true, record: newRecord }, { status: 201 });
+    if ('error' in newRecord) {
+      return NextResponse.json({ error: newRecord.error }, { status: newRecord.status });
+    }
+    return NextResponse.json({ success: true, record: newRecord.record }, { status: 201 });
   } catch (error: any) {
     return NextResponse.json({ error: error.message }, { status: 500 });
   }

@@ -17,6 +17,9 @@ export type DocumentCategory =
   | 'rescue_case_report'
   | 'guardian_info'
   | 'financial_document'
+  | 'expense_receipt'
+  | 'employee_document'
+  | 'ngo_verification'
   | 'other';
 
 export const MEDICAL_DOCUMENT_CATEGORIES: DocumentCategory[] = [
@@ -41,7 +44,9 @@ export type FormType =
   | 'emergency_contact'
   | 'rescue_registration'
   | 'document_verification'
-  | 'medical_summary_review';
+  | 'medical_summary_review'
+  | 'expense_draft'
+  | 'employee_draft';
 
 export interface OcrPageResult {
   pageNumber: number;

@@ -19,6 +19,7 @@ export async function POST(
       draftId: id,
       actorUserId: session.userId,
       roleSlug: session.roleSlug || '',
+      permissions: session.permissions || [],
       branchId: session.branchId,
       ipAddress,
     });

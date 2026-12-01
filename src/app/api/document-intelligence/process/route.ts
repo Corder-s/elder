@@ -1,7 +1,10 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { requireTenantPermission } from '@/lib/rbac';
 import { getClientMetadata } from '@/lib/security';
-import { enqueueDocumentProcessingJob } from '@/lib/document-intelligence/processing-pipeline';
+import {
+  enqueueDocumentProcessingJob,
+  processNextDocumentJobForOrg,
+} from '@/lib/document-intelligence/processing-pipeline';
 
 export async function POST(req: NextRequest) {
   try {
@@ -10,7 +13,7 @@ export async function POST(req: NextRequest) {
     const { session } = authz;
 
     const body = await req.json();
-    const { documentId, forceReprocess = false } = body;
+    const { documentId, forceReprocess = false, runImmediately = false } = body;
 
     if (!documentId) {
       return NextResponse.json({ error: 'documentId is required' }, { status: 400 });
@@ -32,8 +35,16 @@ export async function POST(req: NextRequest) {
       );
     }
 
+    let finalJob = result.job;
+    if (runImmediately && finalJob?.status === 'queued') {
+      const processed = await processNextDocumentJobForOrg(session.activeOrgId!);
+      if (processed && processed.id === finalJob.id) {
+        finalJob = processed;
+      }
+    }
+
     return NextResponse.json(
-      { idempotent: result.idempotent, job: result.job },
+      { idempotent: result.idempotent, job: finalJob },
       { status: result.status }
     );
   } catch (error: any) {

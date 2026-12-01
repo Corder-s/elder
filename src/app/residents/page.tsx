@@ -1,315 +1,260 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
-import {
-  ArrowLeft,
-  Search,
-  Plus,
-  BedDouble,
-  Heart,
-  FileText,
-  Calendar,
-  CheckCircle2,
-  ChevronRight,
-  ChevronLeft,
-} from "lucide-react";
+import { ArrowLeft, Search, Plus, BedDouble, ChevronRight, Users, AlertTriangle } from "lucide-react";
 import { AppShell } from "@/components/layout/AppShell";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Card, CardContent } from "@/components/ui/card";
 import { Modal } from "@/components/ui/modal";
+import { useAuth } from "@/context/AuthContext";
 
-interface ResidentCardData {
-  id: string;
-  name: string;
-  age: number;
-  room: string;
-  bed: string;
-  residentId: string;
-  status: "Active" | "Hospital" | "Leave";
-  admissionDate: string;
-  bloodGroup: string;
-  condition: string;
-  photoUrl: string;
-}
-
-const RESIDENTS_DATA: ResidentCardData[] = [
-  {
-    id: "res-01",
-    name: "Mr. Ram Prasad",
-    age: 72,
-    room: "A-101",
-    bed: "Bed-1",
-    residentId: "RES-014",
-    status: "Active",
-    admissionDate: "12 Jan 2024",
-    bloodGroup: "B+",
-    condition: "Hypertension, Diabetes",
-    photoUrl: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=200&auto=format&fit=crop&q=80",
-  },
-  {
-    id: "res-02",
-    name: "Smt. Shanti Devi",
-    age: 78,
-    room: "A-102",
-    bed: "Bed-2",
-    residentId: "RES-015",
-    status: "Active",
-    admissionDate: "18 Feb 2024",
-    bloodGroup: "O+",
-    condition: "Type 2 Diabetes, Arthritis",
-    photoUrl: "https://images.unsplash.com/photo-1581579438747-1dc8d17bbce4?w=200&auto=format&fit=crop&q=80",
-  },
-  {
-    id: "res-03",
-    name: "Mr. Mohan Lal",
-    age: 76,
-    room: "B-201",
-    bed: "Bed-1",
-    residentId: "RES-016",
-    status: "Hospital",
-    admissionDate: "05 Mar 2024",
-    bloodGroup: "A+",
-    condition: "Cardiac Observation at AIIMS",
-    photoUrl: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&auto=format&fit=crop&q=80",
-  },
-  {
-    id: "res-04",
-    name: "Smt. Kamla Devi",
-    age: 82,
-    room: "A-103",
-    bed: "Bed-1",
-    residentId: "RES-017",
-    status: "Active",
-    admissionDate: "20 May 2024",
-    bloodGroup: "AB+",
-    condition: "Osteoarthritis, Mild Memory Loss",
-    photoUrl: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=200&auto=format&fit=crop&q=80",
-  },
+const STATUS_FILTERS = [
+  { id: "all", label: "All" },
+  { id: "active", label: "Active" },
+  { id: "admission_pending", label: "Pending" },
+  { id: "temporarily_hospitalized", label: "Hospitalized" },
+  { id: "discharged", label: "Discharged" },
+  { id: "transferred", label: "Transferred" },
 ];
 
 export default function ResidentsPage() {
+  const { hasPermission } = useAuth();
+  const [residents, setResidents] = useState<any[]>([]);
+  const [availableBeds, setAvailableBeds] = useState<any[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
   const [search, setSearch] = useState("");
-  const [selectedResident, setSelectedResident] = useState<ResidentCardData | null>(null);
-  const [profileTab, setProfileTab] = useState<"overview" | "medical" | "attendance" | "documents">("overview");
-  const [isAddModalOpen, setIsAddModalOpen] = useState(false);
+  const [statusFilter, setStatusFilter] = useState("all");
 
-  const filtered = RESIDENTS_DATA.filter((r) =>
-    r.name.toLowerCase().includes(search.toLowerCase()) ||
-    r.room.toLowerCase().includes(search.toLowerCase())
-  );
+  const [showAdd, setShowAdd] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [dupWarning, setDupWarning] = useState<any[] | null>(null);
+  const [form, setForm] = useState({
+    fullName: "",
+    gender: "Male",
+    ageEstimate: "",
+    identityStatus: "verified",
+    primaryDiagnosis: "",
+    emergencyContact: "",
+    bedId: "",
+  });
+
+  const canCreate = hasPermission("resident:create");
+
+  const loadResidents = useCallback(async () => {
+    setLoading(true);
+    setError(null);
+    try {
+      const qs = new URLSearchParams();
+      if (search.trim()) qs.set("search", search.trim());
+      if (statusFilter !== "all") qs.set("status", statusFilter);
+      const res = await fetch(`/api/residents?${qs.toString()}`, { cache: "no-store" });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || "Failed to load residents");
+      setResidents(data.residents || []);
+    } catch (e: any) {
+      setError(e.message);
+    } finally {
+      setLoading(false);
+    }
+  }, [search, statusFilter]);
+
+  useEffect(() => {
+    loadResidents();
+  }, [loadResidents]);
+
+  const openAddModal = async () => {
+    setDupWarning(null);
+    setError(null);
+    setShowAdd(true);
+    const facRes = await fetch("/api/facilities");
+    if (facRes.ok) {
+      const d = await facRes.json();
+      setAvailableBeds((d.beds || []).filter((b: any) => !b.current_resident_id && b.status === "available"));
+    }
+  };
+
+  const handleDirectAdmission = async (confirmDuplicate = false) => {
+    setError(null);
+    setSubmitting(true);
+    try {
+      const res = await fetch("/api/admissions", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          ...form,
+          approvalMode: "approved",
+          confirmDuplicate,
+          bedId: form.bedId || undefined,
+        }),
+      });
+      const data = await res.json();
+      if (res.status === 409 && data.potentialDuplicates) {
+        setDupWarning(data.potentialDuplicates);
+        return;
+      }
+      if (!res.ok) {
+        setError(data.error || "Unable to admit resident");
+        return;
+      }
+      setShowAdd(false);
+      setDupWarning(null);
+      setForm({
+        fullName: "",
+        gender: "Male",
+        ageEstimate: "",
+        identityStatus: "verified",
+        primaryDiagnosis: "",
+        emergencyContact: "",
+        bedId: "",
+      });
+      await loadResidents();
+    } finally {
+      setSubmitting(false);
+    }
+  };
 
   return (
     <AppShell>
       <div className="space-y-4">
-        {/* If viewing a single profile, render Screen 2 (Resident Profile) */}
-        {selectedResident ? (
-          <div className="space-y-4">
-            {/* Top Navigation */}
-            <div className="flex items-center justify-between">
-              <button
-                onClick={() => setSelectedResident(null)}
-                className="flex h-9 w-9 items-center justify-center rounded-xl bg-white border border-[#E8E1F5] text-[#17133A] hover:bg-[#F3E8FF]"
-              >
-                <ArrowLeft className="h-4 w-4" />
-              </button>
-              <h2 className="text-base font-bold text-[#17133A]">Resident Profile</h2>
-              <div className="w-9" />
+        <div className="flex items-center justify-between gap-2">
+          <div className="flex items-center gap-2">
+            <Link href="/" className="h-9 w-9 rounded-xl bg-white border border-[#DCE4EA] flex items-center justify-center">
+              <ArrowLeft className="h-4 w-4 text-[#172B3A]" />
+            </Link>
+            <div>
+              <h1 className="text-lg font-black text-[#172B3A]">Residents Directory</h1>
+              <p className="text-[11px] text-[#556B7A]">{residents.length} tenant-scoped records</p>
             </div>
-
-            {/* Profile Header Card matching Reference 1 Screen 2 */}
-            <div className="p-4 rounded-3xl bg-white border border-[#E8E1F5] shadow-card flex items-center justify-between">
-              <div className="flex items-center gap-3.5">
-                <div className="h-14 w-14 rounded-full overflow-hidden border-2 border-[#6D28D9] shadow-soft shrink-0">
-                  <img
-                    src={selectedResident.photoUrl}
-                    alt={selectedResident.name}
-                    className="w-full h-full object-cover"
-                  />
-                </div>
-                <div>
-                  <h3 className="text-base font-black text-[#17133A]">
-                    {selectedResident.name}
-                  </h3>
-                  <p className="text-xs text-[#686581] mt-0.5">
-                    Age: {selectedResident.age} Years • ID: {selectedResident.residentId}
-                  </p>
-                </div>
-              </div>
-
-              <span className="text-[10px] font-bold text-[#16A34A] bg-[#DCFCE7] px-2.5 py-1 rounded-full">
-                Admitted
-              </span>
-            </div>
-
-            {/* Profile Navigation Tabs */}
-            <div className="grid grid-cols-4 gap-1.5 p-1 rounded-2xl bg-white border border-[#E8E1F5]">
-              {(["overview", "medical", "attendance", "documents"] as const).map((tab) => (
-                <button
-                  key={tab}
-                  onClick={() => setProfileTab(tab)}
-                  className={`py-2 rounded-xl text-xs font-bold capitalize transition-all ${
-                    profileTab === tab
-                      ? "bg-[#6D28D9] text-white shadow-soft"
-                      : "text-[#686581] hover:text-[#17133A]"
-                  }`}
-                >
-                  {tab}
-                </button>
-              ))}
-            </div>
-
-            {/* Tab: Overview Details matching Reference 1 Screen 2 */}
-            {profileTab === "overview" && (
-              <Card>
-                <CardContent className="p-4 space-y-3.5 text-xs">
-                  <div className="flex items-center justify-between py-1 border-b border-[#E8E1F5]">
-                    <span className="text-[#686581] font-medium">Admission Date</span>
-                    <span className="font-bold text-[#17133A]">{selectedResident.admissionDate}</span>
-                  </div>
-
-                  <div className="flex items-center justify-between py-1 border-b border-[#E8E1F5]">
-                    <span className="text-[#686581] font-medium">Room / Bed</span>
-                    <span className="font-bold text-[#6D28D9]">
-                      {selectedResident.room} / {selectedResident.bed}
-                    </span>
-                  </div>
-
-                  <div className="flex items-center justify-between py-1 border-b border-[#E8E1F5]">
-                    <span className="text-[#686581] font-medium">Blood Group</span>
-                    <span className="font-bold text-[#17133A]">{selectedResident.bloodGroup}</span>
-                  </div>
-
-                  <div className="py-1">
-                    <span className="text-[#686581] font-medium block mb-1">Primary Condition</span>
-                    <span className="font-bold text-[#17133A] bg-[#FAF8FF] p-2.5 rounded-xl border border-[#E8E1F5] block">
-                      {selectedResident.condition}
-                    </span>
-                  </div>
-                </CardContent>
-              </Card>
-            )}
-
-            {/* Action Button */}
-            <Button size="lg" className="w-full rounded-2xl font-bold shadow-soft">
-              Edit Details
+          </div>
+          {canCreate && (
+            <Button onClick={openAddModal} size="sm" className="rounded-xl bg-[#123B4A] text-white text-xs font-bold">
+              <Plus className="h-3.5 w-3.5 mr-1" /> Admit
             </Button>
+          )}
+        </div>
+
+        <div className="relative">
+          <Search className="h-4 w-4 text-[#556B7A] absolute left-3.5 top-3.5" />
+          <input
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            placeholder="Search by resident name or RES number..."
+            className="w-full h-11 rounded-2xl border border-[#DCE4EA] bg-white pl-10 pr-4 text-xs"
+          />
+        </div>
+
+        <div className="flex gap-1.5 overflow-x-auto pb-1">
+          {STATUS_FILTERS.map((s) => (
+            <button
+              key={s.id}
+              onClick={() => setStatusFilter(s.id)}
+              className={`px-3 py-1.5 rounded-full text-[11px] font-bold whitespace-nowrap ${
+                statusFilter === s.id ? "bg-[#123B4A] text-white" : "bg-white border border-[#DCE4EA] text-[#556B7A]"
+              }`}
+            >
+              {s.label}
+            </button>
+          ))}
+        </div>
+
+        {error && <div className="p-3 rounded-2xl bg-[#FFE4E6] text-[#E11D48] text-xs font-semibold">{error}</div>}
+
+        {loading ? (
+          <div className="p-6 rounded-3xl bg-white border border-[#DCE4EA] text-center text-xs text-[#556B7A]">
+            Loading residents...
+          </div>
+        ) : residents.length === 0 ? (
+          <div className="p-8 rounded-3xl bg-white border border-[#DCE4EA] text-center space-y-2">
+            <Users className="h-8 w-8 text-[#123B4A] mx-auto opacity-60" />
+            <p className="text-xs font-bold text-[#172B3A]">No residents found</p>
+            <p className="text-[11px] text-[#556B7A]">Admit a resident directly or convert an approved rescue case.</p>
           </div>
         ) : (
-          /* Resident Listing Screen matching Reference 1 Screen 1 */
-          <div className="space-y-4">
-            {/* Header */}
-            <div className="flex items-center justify-between">
-              <h2 className="text-xl font-black text-[#17133A]">Residents</h2>
-              <span className="text-xs font-bold text-[#6D28D9] bg-[#F3E8FF] px-2.5 py-1 rounded-full">
-                {RESIDENTS_DATA.length} Total
-              </span>
-            </div>
-
-            {/* Search Input */}
-            <div className="relative flex items-center">
-              <Search className="absolute left-3.5 h-4 w-4 text-[#686581] pointer-events-none" />
-              <input
-                type="text"
-                placeholder="Search resident by name, room..."
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
-                className="w-full h-11 rounded-2xl border border-[#E8E1F5] bg-white pl-10 pr-4 text-xs font-medium text-[#17133A] placeholder:text-[#686581]/70 focus:outline-none focus:ring-2 focus:ring-[#6D28D9] shadow-2xs"
-              />
-            </div>
-
-            {/* Residents Cards List matching Reference 1 Screen 1 */}
-            <div className="space-y-3">
-              {filtered.map((resident) => (
-                <div
-                  key={resident.id}
-                  onClick={() => setSelectedResident(resident)}
-                  className="p-3.5 rounded-2xl bg-white border border-[#E8E1F5] hover:border-[#6D28D9]/40 shadow-card flex items-center justify-between cursor-pointer transition-all active:scale-[0.99]"
-                >
-                  <div className="flex items-center gap-3">
-                    <div className="h-11 w-11 rounded-full overflow-hidden border border-[#E8E1F5] shadow-2xs shrink-0">
-                      <img
-                        src={resident.photoUrl}
-                        alt={resident.name}
-                        className="w-full h-full object-cover"
-                      />
+          <div className="space-y-2.5">
+            {residents.map((r) => (
+              <Link
+                key={r.id}
+                href={`/residents/${r.id}`}
+                className="block p-4 rounded-3xl bg-white border border-[#DCE4EA] shadow-card hover:border-[#123B4A] transition-colors"
+              >
+                <div className="flex items-center justify-between gap-3">
+                  <div className="flex items-center gap-3 min-w-0">
+                    <div className="h-11 w-11 rounded-2xl bg-[#E6F4F3] text-[#123B4A] flex items-center justify-center font-black shrink-0">
+                      {(r.full_name || "R").charAt(0).toUpperCase()}
                     </div>
-                    <div>
-                      <h4 className="text-xs font-bold text-[#17133A]">
-                        {resident.name}
-                      </h4>
-                      <p className="text-[11px] text-[#686581] mt-0.5">
-                        Age: {resident.age} • Room: {resident.room}
+                    <div className="min-w-0">
+                      <p className="text-sm font-black text-[#172B3A] truncate">{r.full_name}</p>
+                      <p className="text-[11px] text-[#556B7A]">
+                        {r.resident_number} • {r.gender}
+                        {r.age_estimate ? ` • ${r.age_estimate}y` : ""}
+                      </p>
+                      <p className="text-[10px] text-[#556B7A] flex items-center gap-1 mt-0.5">
+                        <BedDouble className="h-3 w-3 text-[#123B4A]" />
+                        {r.room_number ? `Room ${r.room_number} • Bed ${r.bed_code || "-"}` : "Bed Unassigned"}
                       </p>
                     </div>
                   </div>
-
-                  <span
-                    className={`text-[10px] font-bold px-2.5 py-0.5 rounded-full ${
-                      resident.status === "Active"
-                        ? "bg-[#DCFCE7] text-[#16A34A]"
-                        : "bg-[#FFE4E6] text-[#E11D48]"
-                    }`}
-                  >
-                    {resident.status}
-                  </span>
+                  <div className="flex items-center gap-2 shrink-0">
+                    <Badge variant="purple" className="text-[10px] uppercase">
+                      {(r.resident_status || "active").replace(/_/g, " ")}
+                    </Badge>
+                    <ChevronRight className="h-4 w-4 text-[#556B7A]" />
+                  </div>
                 </div>
-              ))}
-            </div>
-
-            {/* Bottom Add Resident Button matching Reference 1 Screen 1 */}
-            <div className="pt-2">
-              <Button
-                onClick={() => setIsAddModalOpen(true)}
-                size="lg"
-                className="w-full rounded-2xl font-bold shadow-soft flex items-center justify-center gap-2"
-              >
-                <Plus className="h-4 w-4" />
-                <span>Add Resident</span>
-              </Button>
-            </div>
+              </Link>
+            ))}
           </div>
         )}
-      </div>
 
-      {/* Add Resident Modal */}
-      <Modal
-        isOpen={isAddModalOpen}
-        onClose={() => setIsAddModalOpen(false)}
-        title="Add New Resident"
-        description="Register an elderly senior into Sri Seva Old Age Home."
-      >
-        <div className="space-y-3 text-xs">
-          <input
-            placeholder="Full Name"
-            className="w-full h-10 rounded-xl border border-[#E8E1F5] px-3 font-medium"
-          />
-          <div className="grid grid-cols-2 gap-2">
-            <input
-              type="number"
-              placeholder="Age"
-              className="w-full h-10 rounded-xl border border-[#E8E1F5] px-3 font-medium"
-            />
-            <input
-              placeholder="Room Number (e.g. A-104)"
-              className="w-full h-10 rounded-xl border border-[#E8E1F5] px-3 font-medium"
-            />
-          </div>
-          <input
-            placeholder="Primary Medical Condition"
-            className="w-full h-10 rounded-xl border border-[#E8E1F5] px-3 font-medium"
-          />
-          <div className="flex justify-end gap-2 pt-2">
-            <Button variant="outline" size="sm" onClick={() => setIsAddModalOpen(false)}>
-              Cancel
+        <Modal isOpen={showAdd} onClose={() => setShowAdd(false)} title="Direct Resident Admission">
+          <div className="space-y-3 text-xs">
+            {dupWarning && (
+              <div className="p-3 rounded-2xl bg-[#FEF3C7] border border-[#FDE68A] text-[#92400E] space-y-2">
+                <p className="font-bold flex items-center gap-1.5">
+                  <AlertTriangle className="h-4 w-4" /> Potential Duplicate Resident Found
+                </p>
+                {dupWarning.map((d) => (
+                  <p key={d.id} className="text-[11px]">
+                    {d.full_name} ({d.resident_number}) — {d.resident_status}
+                  </p>
+                ))}
+                <Button size="sm" onClick={() => handleDirectAdmission(true)} className="rounded-xl bg-[#D97706] text-white text-xs font-bold">
+                  Confirm New Separate Record
+                </Button>
+              </div>
+            )}
+            <input required placeholder="Resident Full Name (or Unknown Identifier) *" value={form.fullName} onChange={(e) => setForm({ ...form, fullName: e.target.value })} className="w-full h-10 rounded-xl border border-[#DCE4EA] bg-[#F5F7FA] px-3" />
+            <div className="grid grid-cols-2 gap-2">
+              <select value={form.gender} onChange={(e) => setForm({ ...form, gender: e.target.value })} className="h-10 rounded-xl border border-[#DCE4EA] bg-[#F5F7FA] px-2.5">
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+                <option value="Other">Other</option>
+              </select>
+              <input type="number" placeholder="Approx. Age" value={form.ageEstimate} onChange={(e) => setForm({ ...form, ageEstimate: e.target.value })} className="h-10 rounded-xl border border-[#DCE4EA] bg-[#F5F7FA] px-3" />
+            </div>
+            <select value={form.identityStatus} onChange={(e) => setForm({ ...form, identityStatus: e.target.value })} className="w-full h-10 rounded-xl border border-[#DCE4EA] bg-[#F5F7FA] px-2.5">
+              <option value="verified">Verified Identity</option>
+              <option value="approximate">Approximate Identity</option>
+              <option value="unknown">Incomplete / Unknown Identity</option>
+            </select>
+            <select value={form.bedId} onChange={(e) => setForm({ ...form, bedId: e.target.value })} className="w-full h-10 rounded-xl border border-[#DCE4EA] bg-[#F5F7FA] px-2.5">
+              <option value="">Assign Bed Later</option>
+              {availableBeds.map((b) => (
+                <option key={b.id} value={b.id}>
+                  Room {b.room_number} • Bed {b.bed_code}
+                </option>
+              ))}
+            </select>
+            <input placeholder="Initial Condition / Diagnosis" value={form.primaryDiagnosis} onChange={(e) => setForm({ ...form, primaryDiagnosis: e.target.value })} className="w-full h-10 rounded-xl border border-[#DCE4EA] bg-[#F5F7FA] px-3" />
+            <input placeholder="Emergency Contact (optional)" value={form.emergencyContact} onChange={(e) => setForm({ ...form, emergencyContact: e.target.value })} className="w-full h-10 rounded-xl border border-[#DCE4EA] bg-[#F5F7FA] px-3" />
+            <Button onClick={() => handleDirectAdmission(false)} disabled={submitting || !form.fullName.trim()} className="w-full rounded-xl bg-[#123B4A] text-white font-bold text-xs">
+              {submitting ? "Admitting..." : "Complete Direct Admission"}
             </Button>
-            <Button size="sm" onClick={() => setIsAddModalOpen(false)}>
-              Save Record
-            </Button>
           </div>
-        </div>
-      </Modal>
+        </Modal>
+      </div>
     </AppShell>
   );
 }

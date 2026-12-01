@@ -17,20 +17,20 @@ export default function PlatformAuditLogsPage() {
   return (
     <PlatformShell title="Platform Audit Logs" subtitle="Administrative & billing governance actions">
       {loading ? (
-        <div className="p-6 rounded-2xl bg-[#181339] border border-purple-900/40 text-xs text-purple-300">
+        <div className="p-6 rounded-2xl bg-[#181339] border border-teal-900/40 text-xs text-teal-300">
           Loading audit logs...
         </div>
       ) : (
         <div className="space-y-2.5">
           {logs.map((log) => (
-            <div key={log.id} className="p-4 rounded-2xl bg-[#181339] border border-purple-900/40 flex justify-between items-center gap-4">
+            <div key={log.id} className="p-4 rounded-2xl bg-[#181339] border border-teal-900/40 flex justify-between items-center gap-4">
               <div>
                 <p className="text-xs font-bold text-white">{log.action}</p>
-                <p className="text-[11px] text-purple-300">
+                <p className="text-[11px] text-teal-300">
                   {log.actor_email || "System"} • {log.resource_type}
                 </p>
               </div>
-              <span className="text-[11px] text-purple-300/70">
+              <span className="text-[11px] text-teal-300/70">
                 {new Date(log.created_at).toLocaleString()}
               </span>
             </div>

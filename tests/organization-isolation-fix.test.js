@@ -242,14 +242,13 @@ async function api(route, opts = {}) {
     }
     console.log('  ✅ Passed');
 
-    // TEST 2: Platform Owner with MFA creates organization atomically + initial admin must accept invitation
-    console.log('Test 2: Platform Owner MFA-verified creates organization atomically with initial admin invitation...');
+    // TEST 2: Stage 4 Governance (manual PO NGO creation disabled -> hybrid approved-application auto-provisioning)
+    console.log('Test 2: Manual PO NGO creation disabled; approved NGO application auto-provisions isolated workspace...');
     const poLogin = await loginAs(ePo);
-    // Without MFA -> 403
     const noMfaCreate = await api('/api/platform/organizations', {
       method: 'POST',
       cookie: poLogin.cookie,
-      body: { name: 'Iso Prov Org', slug: slugProv, primaryEmail: 'prov@iso.org', adminName: 'Init Admin', adminEmail: eInitAdmin },
+      body: { name: 'Iso Prov Org', slug: slugProv },
     });
     assert.strictEqual(noMfaCreate.status, 403);
 
@@ -262,65 +261,53 @@ async function api(route, opts = {}) {
     });
     assert.strictEqual(verifyMfa.status, 200, `MFA verify failed: ${verifyMfa.status} ${JSON.stringify(verifyMfa.data)}`);
 
-    const poCreate = await api('/api/platform/organizations', {
+    // Even MFA-verified Platform Owner cannot manually create NGOs in Stage 4
+    const poManualBlocked = await api('/api/platform/organizations', {
       method: 'POST',
       cookie: verifyMfa.cookie,
+      body: { name: 'Iso Prov Org', slug: slugProv, primaryEmail: 'prov@iso.org' },
+    });
+    assert.strictEqual(poManualBlocked.status, 403);
+
+    // Representative applies & verifies -> PO approves -> auto-provision isolated workspace
+    await createUser(eInitAdmin, false);
+    const initLoginPre = await loginAs(eInitAdmin);
+    const appRes = await api('/api/ngo-applications', {
+      method: 'POST',
+      cookie: initLoginPre.cookie,
       body: {
-        name: 'Iso Prov Org',
-        slug: slugProv,
-        primaryEmail: 'prov@iso.org',
+        ngoName: 'Iso Prov Org',
+        ngoSlug: slugProv,
+        registrationNumber: `REG-ISO-${runId}`,
+        officialEmail: eInitAdmin,
+        officialPhone: '+919876543210',
+        addressLine1: '10 Trust Lane',
         city: 'Delhi',
-        planSlug: 'starter',
-        branchName: 'Delhi HQ',
-        adminName: 'Init Admin',
-        adminEmail: eInitAdmin,
+        state: 'Delhi',
+        representativeName: 'Init Admin',
       },
     });
-    assert.strictEqual(poCreate.status, 201, `Create org failed: ${poCreate.status} ${JSON.stringify(poCreate.data)}`);
-    assert.ok(poCreate.data.devInvitationToken, 'Initial admin invitation token must be generated');
-    assert.ok(poCreate.data.invitationStatus, 'Invitation status must be returned');
-
-    // Platform Owner cannot be assigned as initial NGO Admin
-    const poAsAdminErr = await api('/api/platform/organizations', {
-      method: 'POST',
+    assert.strictEqual(appRes.status, 201);
+    const approveRes = await api('/api/platform/applications', {
+      method: 'PATCH',
       cookie: verifyMfa.cookie,
-      body: {
-        name: 'Bad Admin Org',
-        slug: `bad-admin-${runId}`,
-        primaryEmail: 'bad@iso.org',
-        adminName: 'PO',
-        adminEmail: ePo,
-      },
+      body: { applicationId: appRes.data.application.id, action: 'approve' },
     });
-    assert.strictEqual(poAsAdminErr.status, 400);
+    assert.strictEqual(approveRes.status, 200);
 
-    // Initial admin cannot log in before accepting invitation & verifying
-    const preAcceptLogin = await api('/api/auth/login', {
+    const provRes = await api(`/api/ngo-applications/${appRes.data.application.id}/provision`, {
       method: 'POST',
-      body: { email: eInitAdmin, password: 'StrongPass!123' },
+      cookie: initLoginPre.cookie,
+      body: { planSlug: 'starter' },
     });
-    assert.strictEqual(preAcceptLogin.status, 401);
-
-    // Accept invitation, set password, and verify account
-    const acceptInit = await api('/api/invitations/accept', {
-      method: 'POST',
-      body: { token: poCreate.data.devInvitationToken, fullName: 'Init Admin', password: 'StrongPass!123' },
-    });
-    assert.strictEqual(acceptInit.status, 200);
-
-    // Single-use: second accept must fail
-    const acceptTwice = await api('/api/invitations/accept', {
-      method: 'POST',
-      body: { token: poCreate.data.devInvitationToken, fullName: 'Init Admin', password: 'StrongPass!123' },
-    });
-    assert.strictEqual(acceptTwice.status, 400);
+    assert.strictEqual(provRes.status, 200);
 
     const postAcceptLogin = await loginAs(eInitAdmin);
-    assert.strictEqual(postAcceptLogin.data.session.activeOrgId, poCreate.data.organization.id);
+    assert.strictEqual(postAcceptLogin.data.session.activeOrgId, provRes.data.organizationId);
     assert.strictEqual(postAcceptLogin.data.user.isPlatformAdmin, false);
     assert.strictEqual(postAcceptLogin.data.memberships.length, 1);
 
-    // Existing user invited to a second org does not create duplicate user row
+    // Existing user invited to a second org does not create duplicate user row + single-use invite check
     const existingInvite = await api('/api/staff', {
       method: 'POST',
       cookie: adminALogin.cookie,
@@ -332,6 +319,11 @@ async function api(route, opts = {}) {
       body: { token: existingInvite.data.devInvitationToken },
     });
     assert.strictEqual(acceptExisting.status, 200);
+    const acceptTwice = await api('/api/invitations/accept', {
+      method: 'POST',
+      body: { token: existingInvite.data.devInvitationToken },
+    });
+    assert.strictEqual(acceptTwice.status, 400);
     const dupCheck = await pool.query('SELECT COUNT(*)::int AS cnt FROM users WHERE email = $1', [eInitAdmin]);
     assert.strictEqual(dupCheck.rows[0].cnt, 1, 'Existing user must not be duplicated');
     console.log('  ✅ Passed');

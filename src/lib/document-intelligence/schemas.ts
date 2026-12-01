@@ -16,6 +16,9 @@ export const CATEGORY_EXTRACTION_KEYS: Record<DocumentCategory, string[]> = {
   rescue_case_report: ['caseReference', 'personIdentifier', 'approximateAge', 'gender', 'reportedLocation', 'reportedDateTime', 'contactPhone', 'initialDescription'],
   guardian_info: ['guardianName', 'relationship', 'contactPhone', 'address', 'residentName'],
   financial_document: ['personName', 'documentNumberMasked', 'declaredAmount', 'reportDate', 'issuingAuthority'],
+  expense_receipt: ['vendorName', 'declaredAmount', 'incurredDate', 'receiptNumber', 'expenseCategory', 'notes'],
+  employee_document: ['employeeName', 'roleApplied', 'contactPhone', 'email', 'documentNumberMasked', 'address'],
+  ngo_verification: ['ngoName', 'registrationNumber', 'darpanId', 'issuingAuthority', 'reportDate', 'address'],
   other: ['personName', 'reportDate', 'notes'],
 };
 
@@ -121,6 +124,36 @@ export const FORM_DEFINITIONS: Record<FormType, FormSchemaDefinition> = {
       { key: 'observationsListed', label: 'Source-Quoted Observations', type: 'textarea', required: false },
       { key: 'medicationsListed', label: 'Source-Quoted Medications', type: 'textarea', required: false },
       { key: 'clinicianVerified', label: 'Clinician Confirmed Against Original Document', type: 'checkbox', required: true },
+    ],
+  },
+  expense_draft: {
+    formType: 'expense_draft',
+    version: '1.0',
+    title: 'NGO Expense Voucher Draft',
+    description: 'Draft expense entry extracted from uploaded vendor bill or receipt. Requires accountant/admin verification.',
+    requiresClinicalReview: false,
+    fields: [
+      { key: 'title', label: 'Expense Title / Description', type: 'text', required: true, maxLength: 200 },
+      { key: 'vendorName', label: 'Paid To / Vendor', type: 'text', required: false },
+      { key: 'category', label: 'Expense Category', type: 'select', required: true, options: ['medical', 'food', 'utilities', 'maintenance', 'staff', 'supplies', 'other'] },
+      { key: 'amount', label: 'Amount (INR)', type: 'number', required: true },
+      { key: 'incurredDate', label: 'Incurred Date', type: 'date', required: false },
+      { key: 'receiptNumber', label: 'Receipt / Invoice No.', type: 'text', required: false },
+      { key: 'notes', label: 'Notes', type: 'textarea', required: false },
+    ],
+  },
+  employee_draft: {
+    formType: 'employee_draft',
+    version: '1.0',
+    title: 'Staff / Employee Onboarding Draft',
+    description: 'Draft employee profile & role invitation extracted from qualification or ID documents.',
+    requiresClinicalReview: false,
+    fields: [
+      { key: 'fullName', label: 'Employee Full Name', type: 'text', required: true, maxLength: 150 },
+      { key: 'email', label: 'Work / Personal Email', type: 'text', required: true },
+      { key: 'roleSlug', label: 'Assigned NGO Role', type: 'select', required: true, options: ['doctor', 'nurse', 'staff', 'accountant', 'volunteer'] },
+      { key: 'contactPhone', label: 'Contact Phone', type: 'phone', required: false },
+      { key: 'documentNumberMasked', label: 'Verified Credential / ID Ref', type: 'text', required: false },
     ],
   },
 };

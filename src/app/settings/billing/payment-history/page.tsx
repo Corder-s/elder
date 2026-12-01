@@ -22,11 +22,11 @@ export default function NgoPaymentHistoryPage() {
         <BillingSubNav title="Payment History" subtitle="Razorpay test transactions & refund records" />
 
         {loading ? (
-          <div className="p-6 rounded-3xl bg-white border border-[#E8E1F5] text-center text-xs text-[#686581]">
+          <div className="p-6 rounded-3xl bg-white border border-[#DCE4EA] text-center text-xs text-[#556B7A]">
             Loading payment history...
           </div>
         ) : payments.length === 0 ? (
-          <div className="p-6 rounded-3xl bg-white border border-[#E8E1F5] text-center text-xs text-[#686581]">
+          <div className="p-6 rounded-3xl bg-white border border-[#DCE4EA] text-center text-xs text-[#556B7A]">
             No payment transactions recorded yet.
           </div>
         ) : (
@@ -34,17 +34,17 @@ export default function NgoPaymentHistoryPage() {
             {payments.map((p) => (
               <div
                 key={p.id}
-                className="p-4 rounded-3xl bg-white border border-[#E8E1F5] shadow-card flex items-center justify-between"
+                className="p-4 rounded-3xl bg-white border border-[#DCE4EA] shadow-card flex items-center justify-between"
               >
                 <div className="flex items-center gap-3">
-                  <div className="h-10 w-10 rounded-2xl bg-[#F3E8FF] text-[#6D28D9] flex items-center justify-center">
+                  <div className="h-10 w-10 rounded-2xl bg-[#E6F4F3] text-[#123B4A] flex items-center justify-center">
                     <CreditCard className="h-5 w-5" />
                   </div>
                   <div>
-                    <p className="text-xs font-black text-[#17133A]">
+                    <p className="text-xs font-black text-[#172B3A]">
                       ₹{Number(p.amount).toLocaleString("en-IN")} ({p.invoice_number || "Subscription"})
                     </p>
-                    <p className="text-[11px] text-[#686581] font-mono">
+                    <p className="text-[11px] text-[#556B7A] font-mono">
                       {p.razorpay_payment_id || p.razorpay_order_id || p.gateway}
                     </p>
                   </div>

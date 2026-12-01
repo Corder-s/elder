@@ -25,6 +25,8 @@ import {
   LogOut,
   ChevronRight,
   Building2,
+  Sparkles,
+  FileCheck2,
 } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
 import { LogoutConfirmModal } from "./LogoutConfirmModal";
@@ -116,6 +118,24 @@ const MODULES: NavModule[] = [
     requiredAnyPermissions: ["document:read", "family:resident:view_own"],
   },
   {
+    title: "AI Review Center",
+    href: "/documents/intelligence",
+    icon: Sparkles,
+    requiredAnyPermissions: ["document:extraction:read", "document:process"],
+  },
+  {
+    title: "Digital Forms",
+    href: "/forms",
+    icon: FileCheck2,
+    requiredAnyPermissions: ["form:read"],
+  },
+  {
+    title: "AI Assistant",
+    href: "/ai-assistant",
+    icon: Sparkles,
+    requiredAnyPermissions: ["resident:read", "family:resident:view_own", "task:read"],
+  },
+  {
     title: "Donations & Finance",
     href: "/finance",
     icon: IndianRupee,
@@ -132,6 +152,12 @@ const MODULES: NavModule[] = [
     href: "/reports",
     icon: BarChart3,
     requiredAnyPermissions: ["report:read", "finance:report:generate"],
+  },
+  {
+    title: "Workspace Setup",
+    href: "/setup",
+    icon: Building2,
+    requiredAnyPermissions: ["org:settings:update"],
   },
   { title: "Account & Settings", href: "/settings", icon: Settings },
 ];
@@ -163,13 +189,13 @@ export function MobileDrawer({ isOpen, onClose }: MobileDrawerProps) {
   return (
     <>
       <div
-        className="fixed inset-0 z-50 bg-[#17133A]/60 backdrop-blur-xs transition-opacity"
+        className="fixed inset-0 z-50 bg-[#172B3A]/60 backdrop-blur-xs transition-opacity"
         onClick={onClose}
       />
 
       {/* Left-side Drawer Navigation */}
       <div className="fixed top-0 bottom-0 left-0 z-50 w-full max-w-xs bg-[#4C1D95] shadow-2xl flex flex-col justify-between overflow-hidden animate-in slide-in-from-left duration-250">
-        <div className="p-5 pt-7 pb-8 bg-gradient-to-r from-[#4C1D95] to-[#6D28D9] text-white">
+        <div className="p-5 pt-7 pb-8 bg-gradient-to-r from-[#4C1D95] to-[#123B4A] text-white">
           <div className="flex items-center justify-between mb-4">
             <span className="text-[10px] font-bold text-white/80 uppercase tracking-wider bg-white/15 px-2.5 py-0.5 rounded-full">
               ElderCare OS
@@ -209,7 +235,7 @@ export function MobileDrawer({ isOpen, onClose }: MobileDrawerProps) {
                 className="w-full h-8 rounded-xl border border-white/20 bg-white/15 text-white px-2.5 text-xs font-semibold focus:outline-none focus:bg-[#3B1376]"
               >
                 {memberships.map((m) => (
-                  <option key={m.organizationId} value={m.organizationId} className="text-[#17133A] bg-white">
+                  <option key={m.organizationId} value={m.organizationId} className="text-[#172B3A] bg-white">
                     {m.organizationName} ({m.roleName})
                   </option>
                 ))}
@@ -230,21 +256,21 @@ export function MobileDrawer({ isOpen, onClose }: MobileDrawerProps) {
                 onClick={onClose}
                 className={`flex items-center justify-between px-3.5 py-2.5 rounded-2xl text-xs transition-all ${
                   isActive
-                    ? "bg-[#F3E8FF] text-[#6D28D9] font-black shadow-2xs"
-                    : "text-[#17133A] font-semibold hover:bg-[#FAF8FF] hover:text-[#6D28D9]"
+                    ? "bg-[#E6F4F3] text-[#123B4A] font-black shadow-2xs"
+                    : "text-[#172B3A] font-semibold hover:bg-[#F5F7FA] hover:text-[#123B4A]"
                 }`}
               >
                 <div className="flex items-center gap-3">
-                  <Icon className={`h-4.5 w-4.5 shrink-0 ${isActive ? "text-[#6D28D9]" : "text-[#686581]"}`} />
+                  <Icon className={`h-4.5 w-4.5 shrink-0 ${isActive ? "text-[#123B4A]" : "text-[#556B7A]"}`} />
                   <span className="text-[12px]">{item.title}</span>
                 </div>
-                <ChevronRight className={`h-4 w-4 ${isActive ? "text-[#6D28D9]" : "text-[#686581]/50"}`} />
+                <ChevronRight className={`h-4 w-4 ${isActive ? "text-[#123B4A]" : "text-[#556B7A]/50"}`} />
               </Link>
             );
           })}
         </div>
 
-        <div className="p-4 bg-white border-t border-[#E8E1F5]">
+        <div className="p-4 bg-white border-t border-[#DCE4EA]">
           <button
             onClick={() => setShowLogoutModal(true)}
             className="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-2xl text-xs font-bold text-[#E11D48] bg-[#FFE4E6] hover:bg-[#FECDD3] transition-colors"

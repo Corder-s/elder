@@ -3,29 +3,29 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center whitespace-nowrap rounded-2xl text-sm font-semibold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-700 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 select-none",
+  "inline-flex items-center justify-center whitespace-nowrap rounded-xl text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#168C83] focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 select-none min-h-[40px]",
   {
     variants: {
       variant: {
         default:
-          "bg-gradient-to-r from-[#6D28D9] to-[#8B5CF6] text-white shadow-md shadow-purple-900/15 hover:opacity-95 active:scale-[0.98]",
+          "bg-[#123B4A] text-white shadow-soft hover:bg-[#0F303C] active:scale-[0.98] dark:bg-[#168C83] dark:hover:bg-[#147A72]",
         purple:
-          "bg-[#6D28D9] text-white hover:bg-[#5B21B6] active:scale-[0.98]",
+          "bg-[#168C83] text-white hover:bg-[#147A72] active:scale-[0.98]",
         secondary:
-          "bg-[#F3E8FF] text-[#6D28D9] hover:bg-[#E9D5FF] dark:bg-purple-950/60 dark:text-purple-300",
+          "bg-[#E6F4F3] text-[#123B4A] hover:bg-[#DDF0EE] dark:bg-[#17303C] dark:text-[#89C9C3]",
         outline:
-          "border border-[#E8E1F5] bg-white text-[#17133A] hover:bg-[#FAF8FF] dark:border-[#2C2554] dark:bg-[#1B1638] dark:text-[#FAF8FF]",
+          "border border-[#DCE4EA] bg-white text-[#172B3A] hover:bg-[#F5F7FA] dark:border-[#1F3946] dark:bg-[#12232D] dark:text-[#F0F6F9]",
         ghost:
-          "text-[#686581] hover:bg-[#F3E8FF] hover:text-[#6D28D9] dark:text-purple-300 dark:hover:bg-purple-950/50",
+          "text-[#516472] hover:bg-[#E6F4F3] hover:text-[#123B4A] dark:text-[#9BB4C2] dark:hover:bg-[#17303C]",
         destructive:
-          "bg-[#E11D48] text-white hover:bg-[#BE123C] active:scale-[0.98]",
-        link: "text-[#6D28D9] underline-offset-4 hover:underline dark:text-purple-400",
+          "bg-[#DC3545] text-white hover:bg-[#B91C1C] active:scale-[0.98]",
+        link: "text-[#168C83] underline-offset-4 hover:underline dark:text-[#47AEA5]",
       },
       size: {
         default: "h-11 px-5 py-2.5",
-        sm: "h-9 rounded-xl px-3.5 text-xs",
-        lg: "h-13 rounded-2xl px-7 text-base font-bold",
-        icon: "h-10 w-10 rounded-2xl",
+        sm: "h-9 rounded-xl px-3.5 text-xs min-h-[36px]",
+        lg: "h-12 rounded-2xl px-6 text-base font-bold",
+        icon: "h-11 w-11 rounded-xl",
         pill: "h-11 rounded-full px-6",
       },
     },

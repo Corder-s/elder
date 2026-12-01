@@ -7,8 +7,8 @@ export default function manifest(): MetadataRoute.Manifest {
     description: "A complete Old Age Home & Elderly Care Management System",
     start_url: "/",
     display: "standalone",
-    background_color: "#FAF8FF",
-    theme_color: "#6D28D9",
+    background_color: "#F5F7FA",
+    theme_color: "#123B4A",
     orientation: "portrait",
     icons: [
       {

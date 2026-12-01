@@ -98,20 +98,20 @@ export default function PlatformMfaPage() {
   if (loading) {
     return (
       <div className="min-h-screen bg-[#110E26] text-white flex items-center justify-center">
-        <Loader2 className="w-8 h-8 animate-spin text-[#8B5CF6]" />
+        <Loader2 className="w-8 h-8 animate-spin text-[#168C83]" />
       </div>
     );
   }
 
   return (
     <div className="min-h-screen bg-[#110E26] text-white flex flex-col justify-center items-center px-4 py-8">
-      <div className="max-w-md w-full bg-[#1B173B] border border-purple-900/50 rounded-3xl p-8 shadow-2xl shadow-purple-950/60 space-y-6">
+      <div className="max-w-md w-full bg-[#1B173B] border border-teal-900/50 rounded-3xl p-8 shadow-2xl shadow-teal-950/60 space-y-6">
         <div className="flex flex-col items-center text-center">
-          <div className="w-14 h-14 rounded-2xl bg-gradient-to-tr from-[#6D28D9] to-[#8B5CF6] flex items-center justify-center mb-3 shadow-lg shadow-purple-600/30">
+          <div className="w-14 h-14 rounded-2xl bg-gradient-to-tr from-[#123B4A] to-[#168C83] flex items-center justify-center mb-3 shadow-lg shadow-teal-600/30">
             <ShieldCheck className="w-7 h-7" />
           </div>
           <h1 className="text-xl font-black tracking-tight">Platform Owner MFA</h1>
-          <p className="text-xs text-purple-300/70 mt-1">
+          <p className="text-xs text-teal-300/70 mt-1">
             {recoveryCodes
               ? "Save your single-use recovery codes securely"
               : mfaEnabled
@@ -129,19 +129,19 @@ export default function PlatformMfaPage() {
 
         {recoveryCodes ? (
           <div className="space-y-4">
-            <div className="p-4 rounded-2xl bg-[#120F2E] border border-purple-900/70 space-y-2">
+            <div className="p-4 rounded-2xl bg-[#12232D] border border-teal-900/70 space-y-2">
               <div className="flex items-center gap-2 text-emerald-400 text-xs font-bold">
                 <CheckCircle2 className="w-4 h-4" />
                 <span>MFA Activated Successfully</span>
               </div>
-              <p className="text-[11px] text-purple-200/80">
+              <p className="text-[11px] text-teal-200/80">
                 Store these one-time recovery codes in a secure password manager. Each code works once.
               </p>
               <div className="grid grid-cols-2 gap-2 pt-2">
                 {recoveryCodes.map((rc) => (
                   <code
                     key={rc}
-                    className="px-2.5 py-1.5 rounded-lg bg-[#1B173B] border border-purple-800/50 text-center text-xs font-mono text-purple-200"
+                    className="px-2.5 py-1.5 rounded-lg bg-[#1B173B] border border-teal-800/50 text-center text-xs font-mono text-teal-200"
                   >
                     {rc}
                   </code>
@@ -150,7 +150,7 @@ export default function PlatformMfaPage() {
             </div>
             <button
               onClick={() => router.push("/platform/dashboard")}
-              className="w-full py-3 rounded-xl bg-gradient-to-r from-[#6D28D9] to-[#8B5CF6] font-bold text-sm flex items-center justify-center gap-2"
+              className="w-full py-3 rounded-xl bg-gradient-to-r from-[#123B4A] to-[#168C83] font-bold text-sm flex items-center justify-center gap-2"
             >
               <span>Continue to Platform Console</span>
               <ArrowRight className="w-4 h-4" />
@@ -158,13 +158,13 @@ export default function PlatformMfaPage() {
           </div>
         ) : !mfaEnabled && !qrDataUrl ? (
           <div className="space-y-4 text-center">
-            <div className="p-4 rounded-2xl bg-[#120F2E] border border-purple-900/60 text-xs text-purple-200/80 leading-relaxed">
+            <div className="p-4 rounded-2xl bg-[#12232D] border border-teal-900/60 text-xs text-teal-200/80 leading-relaxed">
               Platform Owner accounts require TOTP Multi-Factor Authentication before accessing tenant telemetry or billing controls.
             </div>
             <button
               onClick={handleStartEnrollment}
               disabled={submitting}
-              className="w-full py-3.5 rounded-xl bg-gradient-to-r from-[#6D28D9] to-[#8B5CF6] font-bold text-sm flex items-center justify-center gap-2"
+              className="w-full py-3.5 rounded-xl bg-gradient-to-r from-[#123B4A] to-[#168C83] font-bold text-sm flex items-center justify-center gap-2"
             >
               {submitting ? <Loader2 className="w-4 h-4 animate-spin" /> : <QrCode className="w-4 h-4" />}
               <span>Generate Authenticator QR Code</span>
@@ -173,15 +173,15 @@ export default function PlatformMfaPage() {
         ) : (
           <form onSubmit={handleVerify} className="space-y-4">
             {qrDataUrl && (
-              <div className="p-4 rounded-2xl bg-white text-[#17133A] flex flex-col items-center space-y-2">
+              <div className="p-4 rounded-2xl bg-white text-[#172B3A] flex flex-col items-center space-y-2">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={qrDataUrl} alt="MFA TOTP QR Code" className="w-44 h-44 rounded-lg" />
                 {manualSecret && (
                   <div className="text-center">
-                    <span className="text-[10px] font-bold uppercase text-[#686581] block">
+                    <span className="text-[10px] font-bold uppercase text-[#556B7A] block">
                       Manual Key
                     </span>
-                    <code className="text-[11px] font-mono text-[#6D28D9] break-all">
+                    <code className="text-[11px] font-mono text-[#123B4A] break-all">
                       {manualSecret}
                     </code>
                   </div>
@@ -190,18 +190,18 @@ export default function PlatformMfaPage() {
             )}
 
             <div>
-              <label className="block text-xs font-bold uppercase tracking-wider text-purple-300/80 mb-1.5">
+              <label className="block text-xs font-bold uppercase tracking-wider text-teal-300/80 mb-1.5">
                 {useRecovery ? "Single-Use Recovery Code" : "6-Digit Authenticator Code"}
               </label>
               <div className="relative">
-                <KeyRound className="w-4 h-4 text-purple-400 absolute left-3.5 top-3.5" />
+                <KeyRound className="w-4 h-4 text-teal-400 absolute left-3.5 top-3.5" />
                 {useRecovery ? (
                   <input
                     type="text"
                     value={recoveryCode}
                     onChange={(e) => setRecoveryCode(e.target.value.toUpperCase())}
                     placeholder="XXXX-XXXX"
-                    className="w-full bg-[#120F2E] border border-purple-900/80 rounded-xl pl-10 pr-4 py-3 text-sm font-mono tracking-wider text-white focus:outline-none focus:ring-2 focus:ring-[#8B5CF6]"
+                    className="w-full bg-[#12232D] border border-teal-900/80 rounded-xl pl-10 pr-4 py-3 text-sm font-mono tracking-wider text-white focus:outline-none focus:ring-2 focus:ring-[#168C83]"
                     required
                   />
                 ) : (
@@ -212,7 +212,7 @@ export default function PlatformMfaPage() {
                     value={code}
                     onChange={(e) => setCode(e.target.value.replace(/\D/g, ""))}
                     placeholder="000000"
-                    className="w-full bg-[#120F2E] border border-purple-900/80 rounded-xl pl-10 pr-4 py-3 text-sm font-mono tracking-[0.35em] text-white focus:outline-none focus:ring-2 focus:ring-[#8B5CF6]"
+                    className="w-full bg-[#12232D] border border-teal-900/80 rounded-xl pl-10 pr-4 py-3 text-sm font-mono tracking-[0.35em] text-white focus:outline-none focus:ring-2 focus:ring-[#168C83]"
                     required
                   />
                 )}
@@ -222,7 +222,7 @@ export default function PlatformMfaPage() {
             <button
               type="submit"
               disabled={submitting}
-              className="w-full py-3.5 rounded-xl bg-gradient-to-r from-[#6D28D9] to-[#8B5CF6] font-bold text-sm flex items-center justify-center gap-2 disabled:opacity-50"
+              className="w-full py-3.5 rounded-xl bg-gradient-to-r from-[#123B4A] to-[#168C83] font-bold text-sm flex items-center justify-center gap-2 disabled:opacity-50"
             >
               {submitting ? (
                 <>
@@ -242,7 +242,7 @@ export default function PlatformMfaPage() {
                   setUseRecovery(!useRecovery);
                   setError(null);
                 }}
-                className="w-full text-xs text-purple-300/80 hover:text-white flex items-center justify-center gap-1.5 pt-1"
+                className="w-full text-xs text-teal-300/80 hover:text-white flex items-center justify-center gap-1.5 pt-1"
               >
                 <RefreshCw className="w-3.5 h-3.5" />
                 <span>

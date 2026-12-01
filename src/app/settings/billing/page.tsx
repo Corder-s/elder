@@ -63,7 +63,7 @@ export default function NgoBillingOverviewPage() {
         />
 
         {message && (
-          <div className="p-3 rounded-2xl bg-[#F3E8FF] border border-[#D8B4FE] text-xs font-semibold text-[#5B21B6]">
+          <div className="p-3 rounded-2xl bg-[#E6F4F3] border border-[#D8B4FE] text-xs font-semibold text-[#0E2E3A]">
             {message}
           </div>
         )}
@@ -79,19 +79,19 @@ export default function NgoBillingOverviewPage() {
         )}
 
         {loading ? (
-          <div className="p-6 rounded-3xl bg-white border border-[#E8E1F5] text-center text-xs text-[#686581]">
+          <div className="p-6 rounded-3xl bg-white border border-[#DCE4EA] text-center text-xs text-[#556B7A]">
             Loading subscription details...
           </div>
         ) : sub ? (
           <div className="space-y-4">
-            <div className="p-5 rounded-3xl bg-white border border-[#E8E1F5] shadow-card space-y-4">
+            <div className="p-5 rounded-3xl bg-white border border-[#DCE4EA] shadow-card space-y-4">
               <div className="flex items-start justify-between gap-2">
                 <div>
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-[#686581]">
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-[#556B7A]">
                     Current Plan
                   </span>
-                  <h2 className="text-xl font-black text-[#17133A]">{sub.plan_name}</h2>
-                  <p className="text-xs text-[#686581]">
+                  <h2 className="text-xl font-black text-[#172B3A]">{sub.plan_name}</h2>
+                  <p className="text-xs text-[#556B7A]">
                     ₹{Number(sub.price_monthly_inr).toLocaleString("en-IN")}/month •{" "}
                     <span className="capitalize">{sub.billing_interval}</span> billing
                   </p>
@@ -110,17 +110,17 @@ export default function NgoBillingOverviewPage() {
               </div>
 
               <div className="grid grid-cols-2 gap-3 text-xs">
-                <div className="p-3 rounded-2xl bg-[#FAF8FF] border border-[#E8E1F5]">
-                  <p className="text-[#686581]">Current Period End</p>
-                  <p className="font-bold text-[#17133A]">
+                <div className="p-3 rounded-2xl bg-[#F5F7FA] border border-[#DCE4EA]">
+                  <p className="text-[#556B7A]">Current Period End</p>
+                  <p className="font-bold text-[#172B3A]">
                     {sub.current_period_end
                       ? new Date(sub.current_period_end).toLocaleDateString("en-IN")
                       : "N/A"}
                   </p>
                 </div>
-                <div className="p-3 rounded-2xl bg-[#FAF8FF] border border-[#E8E1F5]">
-                  <p className="text-[#686581]">Next Renewal</p>
-                  <p className="font-bold text-[#17133A]">
+                <div className="p-3 rounded-2xl bg-[#F5F7FA] border border-[#DCE4EA]">
+                  <p className="text-[#556B7A]">Next Renewal</p>
+                  <p className="font-bold text-[#172B3A]">
                     {sub.next_renewal_at
                       ? new Date(sub.next_renewal_at).toLocaleDateString("en-IN")
                       : "N/A"}
@@ -130,7 +130,7 @@ export default function NgoBillingOverviewPage() {
 
               <div className="flex flex-wrap gap-2 pt-1">
                 <Link href="/settings/billing/plans">
-                  <Button className="rounded-2xl bg-[#6D28D9] hover:bg-[#5B21B6] text-white text-xs font-bold">
+                  <Button className="rounded-2xl bg-[#123B4A] hover:bg-[#0E2E3A] text-white text-xs font-bold">
                     Upgrade / Change Plan <ArrowUpRight className="h-3.5 w-3.5 ml-1" />
                   </Button>
                 </Link>
@@ -139,7 +139,7 @@ export default function NgoBillingOverviewPage() {
                     variant="outline"
                     disabled={busyAction !== null}
                     onClick={() => handleLifecycleAction("cancel")}
-                    className="rounded-2xl border-[#E8E1F5] text-xs font-bold text-rose-600"
+                    className="rounded-2xl border-[#DCE4EA] text-xs font-bold text-rose-600"
                   >
                     {busyAction === "cancel" ? "Cancelling..." : "Cancel Renewal"}
                   </Button>
@@ -148,7 +148,7 @@ export default function NgoBillingOverviewPage() {
                     variant="outline"
                     disabled={busyAction !== null}
                     onClick={() => handleLifecycleAction("reactivate")}
-                    className="rounded-2xl border-[#E8E1F5] text-xs font-bold text-[#6D28D9]"
+                    className="rounded-2xl border-[#DCE4EA] text-xs font-bold text-[#123B4A]"
                   >
                     <RefreshCw className="h-3.5 w-3.5 mr-1" />
                     {busyAction === "reactivate" ? "Reactivating..." : "Reactivate"}
@@ -158,38 +158,38 @@ export default function NgoBillingOverviewPage() {
             </div>
 
             {usage && (
-              <div className="p-5 rounded-3xl bg-white border border-[#E8E1F5] shadow-card space-y-3">
+              <div className="p-5 rounded-3xl bg-white border border-[#DCE4EA] shadow-card space-y-3">
                 <div className="flex items-center justify-between">
-                  <h3 className="text-sm font-black text-[#17133A]">Quota Snapshot</h3>
+                  <h3 className="text-sm font-black text-[#172B3A]">Quota Snapshot</h3>
                   <Link
                     href="/settings/billing/usage"
-                    className="text-xs font-bold text-[#6D28D9]"
+                    className="text-xs font-bold text-[#123B4A]"
                   >
                     Full Usage →
                   </Link>
                 </div>
                 <div className="grid grid-cols-2 gap-3 text-xs">
-                  <div className="p-3 rounded-2xl bg-[#FAF8FF]">
-                    <p className="text-[#686581]">Residents</p>
-                    <p className="text-base font-black text-[#17133A]">
+                  <div className="p-3 rounded-2xl bg-[#F5F7FA]">
+                    <p className="text-[#556B7A]">Residents</p>
+                    <p className="text-base font-black text-[#172B3A]">
                       {usage.residents.currentCount} / {usage.residents.limit}
                     </p>
                   </div>
-                  <div className="p-3 rounded-2xl bg-[#FAF8FF]">
-                    <p className="text-[#686581]">Active Staff</p>
-                    <p className="text-base font-black text-[#17133A]">
+                  <div className="p-3 rounded-2xl bg-[#F5F7FA]">
+                    <p className="text-[#556B7A]">Active Staff</p>
+                    <p className="text-base font-black text-[#172B3A]">
                       {usage.staff.currentCount} / {usage.staff.limit}
                     </p>
                   </div>
-                  <div className="p-3 rounded-2xl bg-[#FAF8FF]">
-                    <p className="text-[#686581]">Branches</p>
-                    <p className="text-base font-black text-[#17133A]">
+                  <div className="p-3 rounded-2xl bg-[#F5F7FA]">
+                    <p className="text-[#556B7A]">Branches</p>
+                    <p className="text-base font-black text-[#172B3A]">
                       {usage.branches.currentCount} / {usage.branches.limit}
                     </p>
                   </div>
-                  <div className="p-3 rounded-2xl bg-[#FAF8FF]">
-                    <p className="text-[#686581]">Storage</p>
-                    <p className="text-base font-black text-[#17133A]">
+                  <div className="p-3 rounded-2xl bg-[#F5F7FA]">
+                    <p className="text-[#556B7A]">Storage</p>
+                    <p className="text-base font-black text-[#172B3A]">
                       {usage.storageMb.currentCount} / {usage.storageMb.limit} MB
                     </p>
                   </div>
@@ -210,7 +210,7 @@ export default function NgoBillingOverviewPage() {
             </div>
           </div>
         ) : (
-          <div className="p-6 rounded-3xl bg-white border border-[#E8E1F5] text-xs text-rose-600">
+          <div className="p-6 rounded-3xl bg-white border border-[#DCE4EA] text-xs text-rose-600">
             {data?.error || "Unable to load subscription."}
           </div>
         )}

@@ -28,11 +28,11 @@ export function LogoutConfirmModal({ isOpen, onClose }: LogoutConfirmModalProps)
         <LogOut className="h-6 w-6" />
       </div>
 
-      <h3 className="text-base font-bold text-[#17133A] dark:text-[#FAF8FF]">
+      <h3 className="text-base font-bold text-[#172B3A] dark:text-[#F5F7FA]">
         Log Out of ElderCare OS?
       </h3>
 
-      <p className="text-xs text-[#686581] dark:text-[#9D99BA] mt-1.5 mb-5 leading-relaxed">
+      <p className="text-xs text-[#556B7A] dark:text-[#9D99BA] mt-1.5 mb-5 leading-relaxed">
         Are you sure you want to log out? Your active session will be ended securely.
       </p>
 

@@ -22,11 +22,11 @@ export default function NgoBillingInvoicesPage() {
         <BillingSubNav title="Invoices" subtitle="Immutable SaaS tax invoices & credit notes" />
 
         {loading ? (
-          <div className="p-6 rounded-3xl bg-white border border-[#E8E1F5] text-center text-xs text-[#686581]">
+          <div className="p-6 rounded-3xl bg-white border border-[#DCE4EA] text-center text-xs text-[#556B7A]">
             Loading invoices...
           </div>
         ) : invoices.length === 0 ? (
-          <div className="p-6 rounded-3xl bg-white border border-[#E8E1F5] text-center text-xs text-[#686581]">
+          <div className="p-6 rounded-3xl bg-white border border-[#DCE4EA] text-center text-xs text-[#556B7A]">
             No invoices generated yet.
           </div>
         ) : (
@@ -34,15 +34,15 @@ export default function NgoBillingInvoicesPage() {
             {invoices.map((inv) => (
               <div
                 key={inv.id}
-                className="p-4 rounded-3xl bg-white border border-[#E8E1F5] shadow-card flex items-center justify-between gap-3"
+                className="p-4 rounded-3xl bg-white border border-[#DCE4EA] shadow-card flex items-center justify-between gap-3"
               >
                 <div className="flex items-center gap-3">
-                  <div className="h-10 w-10 rounded-2xl bg-[#F3E8FF] text-[#6D28D9] flex items-center justify-center">
+                  <div className="h-10 w-10 rounded-2xl bg-[#E6F4F3] text-[#123B4A] flex items-center justify-center">
                     <FileText className="h-5 w-5" />
                   </div>
                   <div>
-                    <p className="text-xs font-black text-[#17133A]">{inv.invoice_number}</p>
-                    <p className="text-[11px] text-[#686581]">
+                    <p className="text-xs font-black text-[#172B3A]">{inv.invoice_number}</p>
+                    <p className="text-[11px] text-[#556B7A]">
                       ₹{Number(inv.total).toLocaleString("en-IN")} •{" "}
                       <span className="uppercase font-bold">{inv.status}</span>
                     </p>
@@ -50,7 +50,7 @@ export default function NgoBillingInvoicesPage() {
                 </div>
                 <a
                   href={`/api/billing/invoices/${inv.id}/pdf`}
-                  className="inline-flex items-center gap-1.5 px-3 py-2 rounded-2xl bg-[#FAF8FF] border border-[#E8E1F5] text-xs font-bold text-[#6D28D9] hover:bg-[#F3E8FF]"
+                  className="inline-flex items-center gap-1.5 px-3 py-2 rounded-2xl bg-[#F5F7FA] border border-[#DCE4EA] text-xs font-bold text-[#123B4A] hover:bg-[#E6F4F3]"
                 >
                   <Download className="h-3.5 w-3.5" /> PDF
                 </a>

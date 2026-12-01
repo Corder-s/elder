@@ -40,14 +40,14 @@ export default function WorkspaceSelectorPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#FAF8FF] px-6 py-10 max-w-md mx-auto flex flex-col justify-between">
+    <div className="min-h-screen bg-[#F5F7FA] px-6 py-10 max-w-md mx-auto flex flex-col justify-between">
       <div className="my-auto space-y-6">
         <div className="text-center space-y-2">
-          <span className="text-[11px] font-bold text-[#6D28D9] uppercase tracking-wider bg-[#F3E8FF] px-3 py-1 rounded-full">
+          <span className="text-[11px] font-bold text-[#123B4A] uppercase tracking-wider bg-[#E6F4F3] px-3 py-1 rounded-full">
             Authorized Workspaces
           </span>
-          <h1 className="text-2xl font-black text-[#17133A]">Select Organization</h1>
-          <p className="text-xs text-[#686581]">
+          <h1 className="text-2xl font-black text-[#172B3A]">Select Organization</h1>
+          <p className="text-xs text-[#556B7A]">
             Choose an organization workspace from your server-verified memberships.
           </p>
         </div>
@@ -66,27 +66,27 @@ export default function WorkspaceSelectorPage() {
               onClick={() => handleSelectWorkspace(m.organizationId)}
               className={`w-full p-4 rounded-2xl border text-left transition-all flex items-center justify-between ${
                 activeOrgId === m.organizationId
-                  ? "bg-[#F3E8FF] border-[#6D28D9]"
-                  : "bg-white border-[#E8E1F5] hover:border-[#6D28D9]"
+                  ? "bg-[#E6F4F3] border-[#123B4A]"
+                  : "bg-white border-[#DCE4EA] hover:border-[#123B4A]"
               }`}
             >
               <div className="flex items-center gap-3">
-                <div className="h-10 w-10 rounded-xl bg-[#F3E8FF] text-[#6D28D9] flex items-center justify-center">
+                <div className="h-10 w-10 rounded-xl bg-[#E6F4F3] text-[#123B4A] flex items-center justify-center">
                   <Building2 className="h-5 w-5" />
                 </div>
                 <div>
-                  <p className="text-sm font-bold text-[#17133A]">{m.organizationName}</p>
-                  <p className="text-[11px] text-[#686581]">
-                    Role: <span className="font-semibold text-[#6D28D9]">{m.roleName}</span>
+                  <p className="text-sm font-bold text-[#172B3A]">{m.organizationName}</p>
+                  <p className="text-[11px] text-[#556B7A]">
+                    Role: <span className="font-semibold text-[#123B4A]">{m.roleName}</span>
                   </p>
                 </div>
               </div>
               {switchingId === m.organizationId ? (
-                <span className="text-xs font-bold text-[#6D28D9]">Opening...</span>
+                <span className="text-xs font-bold text-[#123B4A]">Opening...</span>
               ) : activeOrgId === m.organizationId ? (
-                <CheckCircle2 className="h-5 w-5 text-[#6D28D9]" />
+                <CheckCircle2 className="h-5 w-5 text-[#123B4A]" />
               ) : (
-                <ArrowRight className="h-4 w-4 text-[#686581]" />
+                <ArrowRight className="h-4 w-4 text-[#556B7A]" />
               )}
             </button>
           ))}
