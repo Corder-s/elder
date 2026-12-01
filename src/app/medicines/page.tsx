@@ -60,23 +60,23 @@ export default function MedicinesPage() {
           <div className="flex items-center gap-2">
             <Link
               href="/"
-              className="flex h-9 w-9 items-center justify-center rounded-xl bg-white border border-[#DCE4EA] text-[#172B3A] shadow-2xs"
+              className="flex h-9 w-9 items-center justify-center rounded-xl bg-white border border-[#CBEAEC] text-[#102B3B] shadow-2xs"
             >
               <ArrowLeft className="h-4 w-4" />
             </Link>
             <div>
-              <h1 className="text-lg font-black text-[#172B3A]">Medicines &amp; Doses</h1>
-              <p className="text-[11px] text-[#556B7A]">Prescriptions &amp; administration logs</p>
+              <h1 className="text-lg font-black text-[#102B3B]">Medicines &amp; Doses</h1>
+              <p className="text-[11px] text-[#4F6B7A]">Prescriptions &amp; administration logs</p>
             </div>
           </div>
           <Badge variant="purple">MAR</Badge>
         </div>
 
-        <div className="grid grid-cols-2 gap-2 p-1 rounded-2xl bg-white border border-[#DCE4EA]">
+        <div className="grid grid-cols-2 gap-2 p-1 rounded-2xl bg-white border border-[#CBEAEC]">
           <button
             onClick={() => setTab("schedules")}
             className={`py-2 rounded-xl text-xs font-bold transition-colors ${
-              tab === "schedules" ? "bg-[#123B4A] text-white" : "text-[#556B7A]"
+              tab === "schedules" ? "bg-[#008C95] text-white" : "text-[#4F6B7A]"
             }`}
           >
             Dose Schedules
@@ -84,7 +84,7 @@ export default function MedicinesPage() {
           <button
             onClick={() => setTab("prescriptions")}
             className={`py-2 rounded-xl text-xs font-bold transition-colors ${
-              tab === "prescriptions" ? "bg-[#123B4A] text-white" : "text-[#556B7A]"
+              tab === "prescriptions" ? "bg-[#008C95] text-white" : "text-[#4F6B7A]"
             }`}
           >
             Prescriptions
@@ -104,18 +104,18 @@ export default function MedicinesPage() {
         )}
 
         {loading ? (
-          <div className="p-8 text-center text-xs text-[#556B7A]">Loading medication records...</div>
+          <div className="p-8 text-center text-xs text-[#4F6B7A]">Loading medication records...</div>
         ) : tab === "schedules" ? (
           schedules.length === 0 ? (
             <EmptyState icon={<Pill className="h-6 w-6" />} title="No scheduled doses" description="No medication doses scheduled yet." />
           ) : (
             <div className="space-y-3">
               {schedules.map((s) => (
-                <div key={s.id} className="p-4 rounded-3xl bg-white border border-[#DCE4EA] shadow-card space-y-2.5">
+                <div key={s.id} className="p-4 rounded-3xl bg-white border border-[#CBEAEC] shadow-card space-y-2.5">
                   <div className="flex items-start justify-between">
                     <div>
-                      <h3 className="text-sm font-black text-[#172B3A]">{s.medicine_name}</h3>
-                      <p className="text-xs text-[#556B7A]">
+                      <h3 className="text-sm font-black text-[#102B3B]">{s.medicine_name}</h3>
+                      <p className="text-xs text-[#4F6B7A]">
                         {s.resident_name} • {s.dosage} ({s.route})
                       </p>
                     </div>
@@ -154,12 +154,12 @@ export default function MedicinesPage() {
         ) : (
           <div className="space-y-3">
             {prescriptions.map((p) => (
-              <div key={p.id} className="p-4 rounded-3xl bg-white border border-[#DCE4EA] shadow-card space-y-1">
+              <div key={p.id} className="p-4 rounded-3xl bg-white border border-[#CBEAEC] shadow-card space-y-1">
                 <div className="flex items-center justify-between">
-                  <h3 className="text-sm font-black text-[#172B3A]">{p.medicine_name}</h3>
+                  <h3 className="text-sm font-black text-[#102B3B]">{p.medicine_name}</h3>
                   <Badge variant={p.is_active ? "success" : "outline"}>{p.is_active ? "Active" : "Inactive"}</Badge>
                 </div>
-                <p className="text-xs text-[#556B7A]">
+                <p className="text-xs text-[#4F6B7A]">
                   {p.resident_name} • {p.dosage} • {p.frequency}
                 </p>
               </div>

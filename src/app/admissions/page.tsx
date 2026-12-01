@@ -77,16 +77,16 @@ export default function AdmissionsPage() {
       <div className="space-y-4">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <Link href="/" className="h-9 w-9 rounded-xl bg-white border border-[#DCE4EA] flex items-center justify-center">
-              <ArrowLeft className="h-4 w-4 text-[#172B3A]" />
+            <Link href="/" className="h-9 w-9 rounded-xl bg-white border border-[#CBEAEC] flex items-center justify-center">
+              <ArrowLeft className="h-4 w-4 text-[#102B3B]" />
             </Link>
             <div>
-              <h1 className="text-lg font-black text-[#172B3A]">Admissions &amp; Intake</h1>
-              <p className="text-[11px] text-[#556B7A]">{admissions.length} recorded admissions</p>
+              <h1 className="text-lg font-black text-[#102B3B]">Admissions &amp; Intake</h1>
+              <p className="text-[11px] text-[#4F6B7A]">{admissions.length} recorded admissions</p>
             </div>
           </div>
           <Link href="/residents">
-            <Button size="sm" className="rounded-xl bg-[#123B4A] text-white text-xs font-bold">
+            <Button size="sm" className="rounded-xl bg-[#008C95] text-white text-xs font-bold">
               Direct Admit
             </Button>
           </Link>
@@ -96,8 +96,8 @@ export default function AdmissionsPage() {
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
           placeholder="Search resident name or ADM number..."
-          icon={<Search className="h-4 w-4 text-[#556B7A]" />}
-          className="h-11 rounded-2xl bg-white border-[#DCE4EA] text-xs"
+          icon={<Search className="h-4 w-4 text-[#4F6B7A]" />}
+          className="h-11 rounded-2xl bg-white border-[#CBEAEC] text-xs"
         />
 
         <div className="flex gap-1.5">
@@ -106,7 +106,7 @@ export default function AdmissionsPage() {
               key={s}
               onClick={() => setFilterStatus(s)}
               className={`px-3 py-1.5 rounded-full text-[11px] font-bold uppercase ${
-                filterStatus === s ? "bg-[#123B4A] text-white" : "bg-white border border-[#DCE4EA] text-[#556B7A]"
+                filterStatus === s ? "bg-[#008C95] text-white" : "bg-white border border-[#CBEAEC] text-[#4F6B7A]"
               }`}
             >
               {s.replace("_", " ")}
@@ -117,21 +117,21 @@ export default function AdmissionsPage() {
         {error && <div className="p-3 rounded-2xl bg-[#FFE4E6] text-[#E11D48] text-xs font-semibold">{error}</div>}
 
         {loading ? (
-          <div className="p-6 rounded-3xl bg-white border border-[#DCE4EA] text-xs text-[#556B7A]">Loading admissions...</div>
+          <div className="p-6 rounded-3xl bg-white border border-[#CBEAEC] text-xs text-[#4F6B7A]">Loading admissions...</div>
         ) : filtered.length === 0 ? (
-          <div className="p-6 rounded-3xl bg-white border border-[#DCE4EA] text-center text-xs text-[#556B7A]">
+          <div className="p-6 rounded-3xl bg-white border border-[#CBEAEC] text-center text-xs text-[#4F6B7A]">
             No admissions matching filters.
           </div>
         ) : (
           <div className="space-y-2.5">
             {filtered.map((adm) => (
-              <div key={adm.id} className="p-4 rounded-3xl bg-white border border-[#DCE4EA] shadow-card space-y-2 text-xs">
+              <div key={adm.id} className="p-4 rounded-3xl bg-white border border-[#CBEAEC] shadow-card space-y-2 text-xs">
                 <div className="flex items-start justify-between gap-2">
                   <div>
-                    <Link href={`/residents/${adm.resident_id}`} className="text-sm font-black text-[#172B3A] hover:underline">
+                    <Link href={`/residents/${adm.resident_id}`} className="text-sm font-black text-[#102B3B] hover:underline">
                       {adm.resident_name}
                     </Link>
-                    <p className="text-[11px] text-[#556B7A]">
+                    <p className="text-[11px] text-[#4F6B7A]">
                       {adm.admission_number} • {adm.admission_type.replace(/_/g, " ")} • {new Date(adm.admitted_at).toLocaleDateString()}
                     </p>
                   </div>
@@ -141,8 +141,8 @@ export default function AdmissionsPage() {
                   </Badge>
                 </div>
                 <div className="flex items-center justify-between pt-1">
-                  <span className="text-[11px] text-[#556B7A] flex items-center gap-1">
-                    <BedDouble className="h-3.5 w-3.5 text-[#123B4A]" />
+                  <span className="text-[11px] text-[#4F6B7A] flex items-center gap-1">
+                    <BedDouble className="h-3.5 w-3.5 text-[#008C95]" />
                     {adm.room_number ? `Room ${adm.room_number} • Bed ${adm.bed_code || "-"}` : "No bed allocated"}
                   </span>
                   {adm.approval_status === "pending_review" && (
@@ -159,7 +159,7 @@ export default function AdmissionsPage() {
         <Modal isOpen={Boolean(selectedAdmission)} onClose={() => setSelectedAdmission(null)} title="Approve Admission & Allocate Bed">
           <div className="space-y-3 text-xs">
             <p>Resident: <strong>{selectedAdmission?.resident_name}</strong></p>
-            <select value={targetBedId} onChange={(e) => setTargetBedId(e.target.value)} className="w-full h-10 rounded-xl border border-[#DCE4EA] bg-[#F5F7FA] px-3">
+            <select value={targetBedId} onChange={(e) => setTargetBedId(e.target.value)} className="w-full h-10 rounded-xl border border-[#CBEAEC] bg-[#F5FCFD] px-3">
               <option value="">Approve without bed (assign later)</option>
               {beds.map((b) => (
                 <option key={b.id} value={b.id}>

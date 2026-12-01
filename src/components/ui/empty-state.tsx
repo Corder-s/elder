@@ -23,17 +23,17 @@ export function EmptyState({
   return (
     <div
       className={cn(
-        "flex min-h-[300px] flex-col items-center justify-center rounded-2xl border border-dashed border-slate-200 bg-slate-50/50 p-8 text-center dark:border-slate-800 dark:bg-slate-900/30",
+        "flex min-h-[260px] flex-col items-center justify-center rounded-3xl border border-dashed border-[#CBEAEC] bg-[#F5FCFD]/80 p-8 text-center dark:border-[#173B4B] dark:bg-[#0E2530]/60",
         className
       )}
     >
-      <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-teal-50 text-teal-600 dark:bg-teal-950/50 dark:text-teal-400">
+      <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#DDF7F8] text-[#008C95] dark:bg-[#123341] dark:text-[#10BDB9] shadow-card">
         {icon || <FolderSearch className="h-7 w-7" />}
       </div>
-      <h3 className="mt-4 text-base font-semibold text-slate-900 dark:text-slate-100">
+      <h3 className="mt-4 text-base font-extrabold text-[#102B3B] dark:text-[#EBF9FA]">
         {title}
       </h3>
-      <p className="mt-1.5 max-w-sm text-sm text-slate-500 dark:text-slate-400">
+      <p className="mt-1.5 max-w-sm text-xs text-[#4F6B7A] dark:text-[#8EB7C2] leading-relaxed">
         {description}
       </p>
       {actionLabel && onAction && (
@@ -44,4 +44,3 @@ export function EmptyState({
     </div>
   );
 }
-

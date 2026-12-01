@@ -139,25 +139,25 @@ export default function DocumentIntelligencePage() {
           <div className="flex items-center gap-2">
             <Link
               href="/documents"
-              className="flex h-9 w-9 items-center justify-center rounded-xl bg-white border border-[#DCE4EA] text-[#172B3A] shadow-2xs"
+              className="flex h-9 w-9 items-center justify-center rounded-xl bg-white border border-[#CBEAEC] text-[#102B3B] shadow-2xs"
             >
               <ArrowLeft className="h-4 w-4" />
             </Link>
             <div>
-              <h1 className="text-lg font-black text-[#172B3A]">AI Review Center</h1>
-              <p className="text-[11px] text-[#556B7A]">OCR, confidence flags, human edits &amp; draft forms</p>
+              <h1 className="text-lg font-black text-[#102B3B]">AI Review Center</h1>
+              <p className="text-[11px] text-[#4F6B7A]">OCR, confidence flags, human edits &amp; draft forms</p>
             </div>
           </div>
           <div className="flex items-center gap-2">
             <Link
               href="/forms"
-              className="px-3 py-2 rounded-xl bg-[#E6F4F3] text-[#123B4A] text-xs font-bold"
+              className="px-3 py-2 rounded-xl bg-[#DDF7F8] text-[#008C95] text-xs font-bold"
             >
               Digital Forms
             </Link>
             <button
               onClick={loadAll}
-              className="p-2 rounded-xl bg-white border border-[#DCE4EA] text-[#123B4A]"
+              className="p-2 rounded-xl bg-white border border-[#CBEAEC] text-[#008C95]"
             >
               <RefreshCw className="h-4 w-4" />
             </button>
@@ -170,33 +170,33 @@ export default function DocumentIntelligencePage() {
         </div>
 
         {msg && (
-          <div className="p-3 rounded-2xl bg-[#E6F4F3] text-xs font-semibold text-[#0E2E3A]">
+          <div className="p-3 rounded-2xl bg-[#DDF7F8] text-xs font-semibold text-[#006C78]">
             {msg}
           </div>
         )}
 
-        <div className="p-4 rounded-3xl bg-white border border-[#DCE4EA] shadow-card space-y-2">
-          <h2 className="text-xs font-black text-[#172B3A] uppercase">Queue Available Document</h2>
+        <div className="p-4 rounded-3xl bg-white border border-[#CBEAEC] shadow-card space-y-2">
+          <h2 className="text-xs font-black text-[#102B3B] uppercase">Queue Available Document</h2>
           <div className="flex gap-2 overflow-x-auto pb-1">
             {docs.map((d) => (
               <button
                 key={d.id}
                 onClick={() => enqueueDoc(d.id)}
-                className="px-3 py-2 rounded-xl bg-[#F5F7FA] border border-[#DCE4EA] text-xs font-bold text-[#172B3A] whitespace-nowrap hover:border-[#123B4A] flex items-center gap-1.5"
+                className="px-3 py-2 rounded-xl bg-[#F5FCFD] border border-[#CBEAEC] text-xs font-bold text-[#102B3B] whitespace-nowrap hover:border-[#008C95] flex items-center gap-1.5"
               >
-                <Sparkles className="h-3.5 w-3.5 text-[#123B4A]" />
+                <Sparkles className="h-3.5 w-3.5 text-[#008C95]" />
                 {d.title}
               </button>
             ))}
             {docs.length === 0 && (
-              <span className="text-xs text-[#556B7A]">No available vault documents to queue.</span>
+              <span className="text-xs text-[#4F6B7A]">No available vault documents to queue.</span>
             )}
           </div>
         </div>
 
         <div className="space-y-2.5">
           <div className="flex items-center justify-between">
-            <h2 className="text-xs font-black text-[#172B3A] uppercase">Review Queue</h2>
+            <h2 className="text-xs font-black text-[#102B3B] uppercase">Review Queue</h2>
             <div className="flex gap-1 overflow-x-auto">
               {(
                 [
@@ -213,8 +213,8 @@ export default function DocumentIntelligencePage() {
                   onClick={() => setQueueFilter(val)}
                   className={`px-2 py-1 rounded-lg text-[10px] font-bold whitespace-nowrap border ${
                     queueFilter === val
-                      ? "bg-[#123B4A] text-white border-[#123B4A]"
-                      : "bg-white text-[#556B7A] border-[#DCE4EA]"
+                      ? "bg-[#008C95] text-white border-[#008C95]"
+                      : "bg-white text-[#4F6B7A] border-[#CBEAEC]"
                   }`}
                 >
                   {lbl}
@@ -223,11 +223,11 @@ export default function DocumentIntelligencePage() {
             </div>
           </div>
           {loading ? (
-            <div className="p-6 rounded-3xl bg-white border border-[#DCE4EA] text-center text-xs text-[#556B7A]">
+            <div className="p-6 rounded-3xl bg-white border border-[#CBEAEC] text-center text-xs text-[#4F6B7A]">
               Loading processing queue...
             </div>
           ) : jobs.filter((j) => queueFilter === "all" || j.status === queueFilter).length === 0 ? (
-            <div className="p-6 rounded-3xl bg-white border border-[#DCE4EA] text-center text-xs text-[#556B7A]">
+            <div className="p-6 rounded-3xl bg-white border border-[#CBEAEC] text-center text-xs text-[#4F6B7A]">
               No OCR processing jobs in this filter.
             </div>
           ) : (
@@ -238,16 +238,16 @@ export default function DocumentIntelligencePage() {
                 key={j.id}
                 onClick={() => loadJobDetail(j.id)}
                 className={`p-4 rounded-3xl bg-white border shadow-card cursor-pointer flex items-center justify-between ${
-                  selectedJobId === j.id ? "border-[#123B4A]" : "border-[#DCE4EA]"
+                  selectedJobId === j.id ? "border-[#008C95]" : "border-[#CBEAEC]"
                 }`}
               >
                 <div className="flex items-center gap-3">
-                  <div className="h-10 w-10 rounded-2xl bg-[#E6F4F3] text-[#123B4A] flex items-center justify-center">
+                  <div className="h-10 w-10 rounded-2xl bg-[#DDF7F8] text-[#008C95] flex items-center justify-center">
                     <FileText className="h-5 w-5" />
                   </div>
                   <div>
-                    <p className="text-xs font-black text-[#172B3A]">{j.document_title}</p>
-                    <p className="text-[11px] text-[#556B7A]">
+                    <p className="text-xs font-black text-[#102B3B]">{j.document_title}</p>
+                    <p className="text-[11px] text-[#4F6B7A]">
                       {j.predicted_category ? `${j.predicted_category} (${Math.round((j.classification_confidence || 0) * 100)}%)` : j.current_step}
                     </p>
                   </div>
@@ -275,11 +275,11 @@ export default function DocumentIntelligencePage() {
         </div>
 
         {detail?.extraction && (
-          <div className="p-5 rounded-3xl bg-white border border-[#DCE4EA] shadow-card space-y-4">
+          <div className="p-5 rounded-3xl bg-white border border-[#CBEAEC] shadow-card space-y-4">
             <div className="flex items-center justify-between">
               <div>
-                <h3 className="text-sm font-black text-[#172B3A]">Side-by-Side Extraction Review</h3>
-                <p className="text-[11px] text-[#556B7A]">
+                <h3 className="text-sm font-black text-[#102B3B]">Side-by-Side Extraction Review</h3>
+                <p className="text-[11px] text-[#4F6B7A]">
                   Category: {detail.extraction.predicted_category} • Confidence:{" "}
                   {Math.round(Number(detail.extraction.classification_confidence) * 100)}%
                 </p>
@@ -294,40 +294,40 @@ export default function DocumentIntelligencePage() {
             )}
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-              <div className="p-3 rounded-2xl bg-[#F5F7FA] border border-[#DCE4EA] space-y-2">
-                <p className="font-black text-[#172B3A]">Extracted Source Text</p>
-                <pre className="whitespace-pre-wrap text-[11px] text-[#556B7A] max-h-72 overflow-y-auto">
+              <div className="p-3 rounded-2xl bg-[#F5FCFD] border border-[#CBEAEC] space-y-2">
+                <p className="font-black text-[#102B3B]">Extracted Source Text</p>
+                <pre className="whitespace-pre-wrap text-[11px] text-[#4F6B7A] max-h-72 overflow-y-auto">
                   {detail.extraction.raw_text || "(No text extracted)"}
                 </pre>
               </div>
 
               <div className="space-y-2.5">
-                <p className="font-black text-[#172B3A]">Structured Fields (Editable)</p>
+                <p className="font-black text-[#102B3B]">Structured Fields (Editable)</p>
                 {Object.entries<any>(detail.extraction.extracted_fields || {}).map(([k, meta]) => (
                   <div key={k} className="space-y-1">
                     <div className="flex justify-between text-[11px]">
-                      <span className="font-bold text-[#172B3A]">{k}</span>
-                      <span className="text-[#556B7A]">
+                      <span className="font-bold text-[#102B3B]">{k}</span>
+                      <span className="text-[#4F6B7A]">
                         {meta?.pageNumber ? `p.${meta.pageNumber}` : "absent"} •{" "}
                         {Math.round((meta?.confidence || 0) * 100)}% •{" "}
                         {meta?.verified ? "Verified" : "Unverified"}
                       </span>
                     </div>
                     {meta?.sourceText && (
-                      <p className="text-[10px] text-[#556B7A] truncate">Source: &ldquo;{meta.sourceText}&rdquo;</p>
+                      <p className="text-[10px] text-[#4F6B7A] truncate">Source: &ldquo;{meta.sourceText}&rdquo;</p>
                     )}
                     <input
                       value={editedValues[k] ?? ""}
                       onChange={(e) => setEditedValues((prev) => ({ ...prev, [k]: e.target.value }))}
                       placeholder="null (not found in source)"
-                      className="w-full px-3 py-1.5 rounded-xl border border-[#DCE4EA] text-xs"
+                      className="w-full px-3 py-1.5 rounded-xl border border-[#CBEAEC] text-xs"
                     />
                   </div>
                 ))}
               </div>
             </div>
 
-            <div className="flex flex-wrap gap-2 pt-2 border-t border-[#DCE4EA]">
+            <div className="flex flex-wrap gap-2 pt-2 border-t border-[#CBEAEC]">
               <Button onClick={saveReview} variant="outline" className="rounded-xl text-xs font-bold">
                 Save Human Edits
               </Button>
@@ -340,11 +340,11 @@ export default function DocumentIntelligencePage() {
             </div>
 
             {detail.job.status === "approved" && (
-              <div className="p-3 rounded-2xl bg-[#F5F7FA] border border-[#DCE4EA] flex flex-wrap items-center gap-2 text-xs">
+              <div className="p-3 rounded-2xl bg-[#F5FCFD] border border-[#CBEAEC] flex flex-wrap items-center gap-2 text-xs">
                 <select
                   value={formType}
                   onChange={(e) => setFormType(e.target.value)}
-                  className="px-3 py-2 rounded-xl border border-[#DCE4EA] bg-white font-bold"
+                  className="px-3 py-2 rounded-xl border border-[#CBEAEC] bg-white font-bold"
                 >
                   <option value="resident_admission">New Resident Admission Form</option>
                   <option value="resident_profile">Resident Profile Form</option>
@@ -356,7 +356,7 @@ export default function DocumentIntelligencePage() {
                   <option value="document_verification">Document Verification Checklist</option>
                   <option value="medical_summary_review">Medical Document Summary (Clinician)</option>
                 </select>
-                <Button onClick={generateForm} className="rounded-xl bg-[#123B4A] text-white text-xs font-bold">
+                <Button onClick={generateForm} className="rounded-xl bg-[#008C95] text-white text-xs font-bold">
                   Generate Digital Form Draft
                 </Button>
               </div>

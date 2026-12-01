@@ -7,16 +7,16 @@ import { BillingSubNav } from "@/components/billing/BillingSubNav";
 function UsageBar({ label, current, limit, unit = "" }: { label: string; current: number; limit: number; unit?: string }) {
   const pct = limit > 0 ? Math.min(100, Math.round((current / limit) * 100)) : 0;
   return (
-    <div className="p-4 rounded-3xl bg-white border border-[#DCE4EA] shadow-card space-y-2">
+    <div className="p-4 rounded-3xl bg-white border border-[#CBEAEC] shadow-card space-y-2">
       <div className="flex items-center justify-between text-xs">
-        <span className="font-bold text-[#172B3A]">{label}</span>
-        <span className="font-black text-[#123B4A]">
+        <span className="font-bold text-[#102B3B]">{label}</span>
+        <span className="font-black text-[#008C95]">
           {current}{unit} / {limit}{unit} ({pct}%)
         </span>
       </div>
-      <div className="h-2.5 rounded-full bg-[#E6F4F3] overflow-hidden">
+      <div className="h-2.5 rounded-full bg-[#DDF7F8] overflow-hidden">
         <div
-          className={`h-full rounded-full ${pct >= 90 ? "bg-rose-500" : "bg-[#123B4A]"}`}
+          className={`h-full rounded-full ${pct >= 90 ? "bg-rose-500" : "bg-[#008C95]"}`}
           style={{ width: `${pct}%` }}
         />
       </div>
@@ -41,7 +41,7 @@ export default function NgoUsagePage() {
         <BillingSubNav title="Plan Usage & Quotas" subtitle="Live PostgreSQL-enforced tenant limits" />
 
         {loading ? (
-          <div className="p-6 rounded-3xl bg-white border border-[#DCE4EA] text-center text-xs text-[#556B7A]">
+          <div className="p-6 rounded-3xl bg-white border border-[#CBEAEC] text-center text-xs text-[#4F6B7A]">
             Loading usage metrics...
           </div>
         ) : usage ? (
@@ -57,7 +57,7 @@ export default function NgoUsagePage() {
             />
           </div>
         ) : (
-          <div className="p-6 rounded-3xl bg-white border border-[#DCE4EA] text-xs text-rose-600">
+          <div className="p-6 rounded-3xl bg-white border border-[#CBEAEC] text-xs text-rose-600">
             Unable to load usage snapshot.
           </div>
         )}

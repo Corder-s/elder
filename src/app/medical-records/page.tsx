@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Modal } from "@/components/ui/modal";
 import { Skeleton } from "@/components/ui/skeleton";
+import { AnimatedTabs } from "@/components/motion/MotionPrimitives";
 import { useAuth } from "@/context/AuthContext";
 import { useToast } from "@/components/ui/toast";
 import {
@@ -277,12 +278,12 @@ function MedicalRecordsContent() {
   if (isPlatformAdmin) {
     return (
       <AppShell>
-        <div className="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-[#DCE4EA] dark:border-slate-800 shadow-card space-y-3">
+        <div className="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-[#CBEAEC] dark:border-slate-800 shadow-card space-y-3">
           <div className="flex items-center gap-2 text-amber-600 dark:text-amber-400">
             <AlertCircle className="h-5 w-5" />
             <h2 className="text-base font-bold">Clinical Data Privacy Restriction</h2>
           </div>
-          <p className="text-xs text-[#556B7A] dark:text-slate-400 leading-relaxed">
+          <p className="text-xs text-[#4F6B7A] dark:text-slate-400 leading-relaxed">
             Platform Owner accounts manage tenant onboarding, subscriptions, and platform metrics,
             and cannot view resident clinical records or prescriptions. Sign into an NGO clinical
             workspace to inspect resident charts.
@@ -299,15 +300,15 @@ function MedicalRecordsContent() {
     <AppShell>
       <div className="space-y-4">
         <div className="flex items-center justify-between">
-          <h1 className="text-lg font-extrabold text-[#172B3A] dark:text-slate-100">
+          <h1 className="text-lg font-extrabold text-[#102B3B] dark:text-slate-100">
             Medical Records & Vitals
           </h1>
         </div>
         {/* Resident Picker Bar */}
-        <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-[#DCE4EA] dark:border-slate-800 shadow-card space-y-3">
+        <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-[#CBEAEC] dark:border-slate-800 shadow-card space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <label htmlFor="resident-select" className="text-xs font-bold text-[#172B3A] dark:text-slate-200 flex items-center gap-1.5">
-              <User className="h-4 w-4 text-[#168C83]" />
+            <label htmlFor="resident-select" className="text-xs font-bold text-[#102B3B] dark:text-slate-200 flex items-center gap-1.5">
+              <User className="h-4 w-4 text-[#10BDB9]" />
               Select Resident Chart
             </label>
             <div className="flex items-center gap-2">
@@ -334,7 +335,7 @@ function MedicalRecordsContent() {
           {loadingResidents ? (
             <Skeleton className="h-10 w-full rounded-xl" />
           ) : residents.length === 0 ? (
-            <div className="text-xs text-[#556B7A] dark:text-slate-400 py-2">
+            <div className="text-xs text-[#4F6B7A] dark:text-slate-400 py-2">
               No active residents found in your organization.
             </div>
           ) : (
@@ -342,7 +343,7 @@ function MedicalRecordsContent() {
               id="resident-select"
               value={selectedResidentId}
               onChange={(e) => setSelectedResidentId(e.target.value)}
-              className="w-full px-3.5 py-2.5 rounded-xl bg-[#F5F7FA] dark:bg-slate-950 border border-[#DCE4EA] dark:border-slate-800 text-sm font-medium text-[#172B3A] dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#168C83]/40"
+              className="w-full px-3.5 py-2.5 rounded-xl bg-[#F5FCFD] dark:bg-slate-950 border border-[#CBEAEC] dark:border-slate-800 text-sm font-medium text-[#102B3B] dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#10BDB9]/40"
             >
               {residents.map((res) => (
                 <option key={res.id} value={res.id}>
@@ -354,7 +355,7 @@ function MedicalRecordsContent() {
         </div>
 
         {errorMsg && (
-          <div className="p-3.5 rounded-2xl bg-[#DC3545]/10 border border-[#DC3545]/25 text-xs text-[#DC3545] flex items-center gap-2">
+          <div className="p-3.5 rounded-2xl bg-[#EF5350]/10 border border-[#EF5350]/25 text-xs text-[#EF5350] flex items-center gap-2">
             <AlertCircle className="h-4 w-4 shrink-0" />
             <span>{errorMsg}</span>
           </div>
@@ -362,20 +363,20 @@ function MedicalRecordsContent() {
 
         {/* Active Resident Header */}
         {activeResident && (
-          <div className="flex items-center gap-3.5 p-4 rounded-2xl bg-white dark:bg-slate-900 border border-[#DCE4EA] dark:border-slate-800 shadow-card">
-            <div className="h-14 w-14 rounded-2xl bg-[#123B4A] text-white flex items-center justify-center font-bold text-lg shrink-0">
+          <div className="flex items-center gap-3.5 p-4 rounded-2xl bg-white dark:bg-slate-900 border border-[#CBEAEC] dark:border-slate-800 shadow-card">
+            <div className="h-14 w-14 rounded-2xl bg-[#008C95] text-white flex items-center justify-center font-bold text-lg shrink-0">
               {getInitials(activeResident.full_name)}
             </div>
             <div className="flex-1 min-w-0">
               <div className="flex items-center gap-2 flex-wrap">
-                <h2 className="text-base font-bold text-[#172B3A] dark:text-slate-100 truncate">
+                <h2 className="text-base font-bold text-[#102B3B] dark:text-slate-100 truncate">
                   {activeResident.full_name}
                 </h2>
                 <Badge variant="success" className="text-[10px]">
                   {activeResident.resident_number}
                 </Badge>
               </div>
-              <p className="text-xs text-[#556B7A] dark:text-slate-400 mt-0.5">
+              <p className="text-xs text-[#4F6B7A] dark:text-slate-400 mt-0.5">
                 {activeResident.age_estimate ? `Age ${activeResident.age_estimate} yrs` : "Age recorded"}
                 {activeResident.gender ? ` • ${activeResident.gender}` : ""}
                 {activeResident.room_number ? ` • Room ${activeResident.room_number}` : ""}
@@ -413,27 +414,16 @@ function MedicalRecordsContent() {
         )}
 
         {/* Section Tabs */}
-        <div className="grid grid-cols-3 gap-1.5 p-1 rounded-2xl bg-white dark:bg-slate-900 border border-[#DCE4EA] dark:border-slate-800">
-          {(
-            [
-              { id: "history", label: `Consultations (${records.length})` },
-              { id: "prescriptions", label: `Medicines (${prescriptions.length})` },
-              { id: "vitals", label: `Vitals (${observations.length})` },
-            ] as const
-          ).map((t) => (
-            <button
-              key={t.id}
-              onClick={() => setTab(t.id)}
-              className={`py-2 px-2 rounded-xl text-xs font-bold transition-all ${
-                tab === t.id
-                  ? "bg-[#123B4A] text-white shadow-soft"
-                  : "text-[#556B7A] dark:text-slate-400 hover:text-[#172B3A] dark:hover:text-slate-100"
-              }`}
-            >
-              {t.label}
-            </button>
-          ))}
-        </div>
+        <AnimatedTabs
+          layoutId="medical-records-tabs"
+          activeTab={tab}
+          onChange={setTab}
+          tabs={[
+            { id: "history", label: `Consultations (${records.length})` },
+            { id: "prescriptions", label: `Medicines (${prescriptions.length})` },
+            { id: "vitals", label: `Vitals (${observations.length})` },
+          ]}
+        />
 
         {loadingClinical ? (
           <div className="space-y-2.5">
@@ -446,12 +436,12 @@ function MedicalRecordsContent() {
             {tab === "history" && (
               <div className="space-y-2.5">
                 {records.length === 0 ? (
-                  <div className="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-dashed border-[#DCE4EA] dark:border-slate-800 text-center space-y-2">
-                    <Stethoscope className="h-7 w-7 text-[#556B7A] mx-auto" />
-                    <p className="text-xs font-semibold text-[#172B3A] dark:text-slate-200">
+                  <div className="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-dashed border-[#CBEAEC] dark:border-slate-800 text-center space-y-2">
+                    <Stethoscope className="h-7 w-7 text-[#4F6B7A] mx-auto" />
+                    <p className="text-xs font-semibold text-[#102B3B] dark:text-slate-200">
                       No medical consultations recorded yet
                     </p>
-                    <p className="text-[11px] text-[#556B7A] dark:text-slate-400">
+                    <p className="text-[11px] text-[#4F6B7A] dark:text-slate-400">
                       Doctor diagnoses and follow-up plans appear here automatically.
                     </p>
                   </div>
@@ -459,12 +449,12 @@ function MedicalRecordsContent() {
                   records.map((rec) => (
                     <div
                       key={rec.id}
-                      className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-[#DCE4EA] dark:border-slate-800 shadow-card space-y-1.5"
+                      className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-[#CBEAEC] dark:border-slate-800 shadow-card space-y-1.5"
                     >
                       <div className="flex items-start justify-between gap-2">
                         <div className="flex items-center gap-2">
-                          <FileHeart className="h-4 w-4 text-[#168C83] shrink-0" />
-                          <h4 className="text-sm font-bold text-[#172B3A] dark:text-slate-100">
+                          <FileHeart className="h-4 w-4 text-[#10BDB9] shrink-0" />
+                          <h4 className="text-sm font-bold text-[#102B3B] dark:text-slate-100">
                             {rec.diagnosis}
                           </h4>
                         </div>
@@ -473,17 +463,17 @@ function MedicalRecordsContent() {
                         </Badge>
                       </div>
                       {rec.clinical_notes && (
-                        <p className="text-xs text-[#556B7A] dark:text-slate-300 leading-relaxed">
+                        <p className="text-xs text-[#4F6B7A] dark:text-slate-300 leading-relaxed">
                           {rec.clinical_notes}
                         </p>
                       )}
-                      <div className="flex flex-wrap items-center gap-3 text-[11px] text-[#556B7A] dark:text-slate-400 pt-1">
+                      <div className="flex flex-wrap items-center gap-3 text-[11px] text-[#4F6B7A] dark:text-slate-400 pt-1">
                         <span>
                           Date: {new Date(rec.record_date).toLocaleDateString()}
                         </span>
                         {rec.doctor_name && <span>• Physician: {rec.doctor_name}</span>}
                         {rec.follow_up_date && (
-                          <span className="inline-flex items-center gap-1 text-[#168C83] font-semibold">
+                          <span className="inline-flex items-center gap-1 text-[#10BDB9] font-semibold">
                             <Calendar className="h-3 w-3" />
                             Follow-up: {new Date(rec.follow_up_date).toLocaleDateString()}
                           </span>
@@ -499,9 +489,9 @@ function MedicalRecordsContent() {
             {tab === "prescriptions" && (
               <div className="space-y-2.5">
                 {prescriptions.length === 0 ? (
-                  <div className="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-dashed border-[#DCE4EA] dark:border-slate-800 text-center space-y-2">
-                    <Pill className="h-7 w-7 text-[#556B7A] mx-auto" />
-                    <p className="text-xs font-semibold text-[#172B3A] dark:text-slate-200">
+                  <div className="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-dashed border-[#CBEAEC] dark:border-slate-800 text-center space-y-2">
+                    <Pill className="h-7 w-7 text-[#4F6B7A] mx-auto" />
+                    <p className="text-xs font-semibold text-[#102B3B] dark:text-slate-200">
                       No prescriptions found for this resident
                     </p>
                     <Link href="/medicines" className="inline-block">
@@ -512,19 +502,19 @@ function MedicalRecordsContent() {
                   prescriptions.map((rx) => (
                     <div
                       key={rx.id}
-                      className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-[#DCE4EA] dark:border-slate-800 shadow-card flex items-start justify-between gap-3"
+                      className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-[#CBEAEC] dark:border-slate-800 shadow-card flex items-start justify-between gap-3"
                     >
                       <div className="space-y-1">
-                        <h4 className="text-sm font-bold text-[#172B3A] dark:text-slate-100">
+                        <h4 className="text-sm font-bold text-[#102B3B] dark:text-slate-100">
                           {rx.medicine_name} {rx.dosage ? `— ${rx.dosage}` : ""}
                         </h4>
-                        <p className="text-xs text-[#556B7A] dark:text-slate-400">
+                        <p className="text-xs text-[#4F6B7A] dark:text-slate-400">
                           {[rx.frequency, rx.route, rx.prescriber_name ? `Dr. ${rx.prescriber_name}` : null]
                             .filter(Boolean)
                             .join(" • ")}
                         </p>
                         {rx.instructions && (
-                          <p className="text-[11px] text-[#556B7A] dark:text-slate-300">
+                          <p className="text-[11px] text-[#4F6B7A] dark:text-slate-300">
                             {rx.instructions}
                           </p>
                         )}
@@ -542,9 +532,9 @@ function MedicalRecordsContent() {
             {tab === "vitals" && (
               <div className="space-y-2.5">
                 {observations.length === 0 ? (
-                  <div className="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-dashed border-[#DCE4EA] dark:border-slate-800 text-center space-y-2">
-                    <Activity className="h-7 w-7 text-[#556B7A] mx-auto" />
-                    <p className="text-xs font-semibold text-[#172B3A] dark:text-slate-200">
+                  <div className="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-dashed border-[#CBEAEC] dark:border-slate-800 text-center space-y-2">
+                    <Activity className="h-7 w-7 text-[#4F6B7A] mx-auto" />
+                    <p className="text-xs font-semibold text-[#102B3B] dark:text-slate-200">
                       No vital observations logged yet
                     </p>
                   </div>
@@ -552,7 +542,7 @@ function MedicalRecordsContent() {
                   observations.map((obs) => (
                     <div
                       key={obs.id}
-                      className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-[#DCE4EA] dark:border-slate-800 shadow-card space-y-2"
+                      className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-[#CBEAEC] dark:border-slate-800 shadow-card space-y-2"
                     >
                       <div className="flex flex-wrap gap-2 text-xs">
                         {obs.blood_pressure_systolic != null && obs.blood_pressure_diastolic != null && (
@@ -578,9 +568,9 @@ function MedicalRecordsContent() {
                         )}
                       </div>
                       {obs.notes && (
-                        <p className="text-xs text-[#556B7A] dark:text-slate-300">{obs.notes}</p>
+                        <p className="text-xs text-[#4F6B7A] dark:text-slate-300">{obs.notes}</p>
                       )}
-                      <p className="text-[11px] text-[#556B7A] dark:text-slate-400">
+                      <p className="text-[11px] text-[#4F6B7A] dark:text-slate-400">
                         {new Date(obs.recorded_at).toLocaleString()}
                         {obs.recorded_by_name ? ` • Recorded by ${obs.recorded_by_name}` : ""}
                       </p>
@@ -606,7 +596,7 @@ function MedicalRecordsContent() {
       >
         <form onSubmit={handleSaveRecord} className="space-y-3 text-xs">
           <div>
-            <label className="block font-semibold text-[#172B3A] dark:text-slate-200 mb-1">
+            <label className="block font-semibold text-[#102B3B] dark:text-slate-200 mb-1">
               Diagnosis / Condition *
             </label>
             <input
@@ -614,18 +604,18 @@ function MedicalRecordsContent() {
               value={diagnosis}
               onChange={(e) => setDiagnosis(e.target.value)}
               placeholder="e.g., Essential Hypertension Review"
-              className="w-full px-3.5 py-2.5 rounded-xl bg-[#F5F7FA] dark:bg-slate-950 border border-[#DCE4EA] dark:border-slate-800 text-sm text-[#172B3A] dark:text-slate-100"
+              className="w-full px-3.5 py-2.5 rounded-xl bg-[#F5FCFD] dark:bg-slate-950 border border-[#CBEAEC] dark:border-slate-800 text-sm text-[#102B3B] dark:text-slate-100"
             />
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label className="block font-semibold text-[#172B3A] dark:text-slate-200 mb-1">
+              <label className="block font-semibold text-[#102B3B] dark:text-slate-200 mb-1">
                 Record Type
               </label>
               <select
                 value={recordType}
                 onChange={(e) => setRecordType(e.target.value)}
-                className="w-full px-3 py-2.5 rounded-xl bg-[#F5F7FA] dark:bg-slate-950 border border-[#DCE4EA] dark:border-slate-800 text-sm text-[#172B3A] dark:text-slate-100"
+                className="w-full px-3 py-2.5 rounded-xl bg-[#F5FCFD] dark:bg-slate-950 border border-[#CBEAEC] dark:border-slate-800 text-sm text-[#102B3B] dark:text-slate-100"
               >
                 <option value="consultation">Consultation</option>
                 <option value="diagnosis">Diagnosis</option>
@@ -634,19 +624,19 @@ function MedicalRecordsContent() {
               </select>
             </div>
             <div>
-              <label className="block font-semibold text-[#172B3A] dark:text-slate-200 mb-1">
+              <label className="block font-semibold text-[#102B3B] dark:text-slate-200 mb-1">
                 Follow-up Date (Optional)
               </label>
               <input
                 type="date"
                 value={followUpDate}
                 onChange={(e) => setFollowUpDate(e.target.value)}
-                className="w-full px-3 py-2.5 rounded-xl bg-[#F5F7FA] dark:bg-slate-950 border border-[#DCE4EA] dark:border-slate-800 text-sm text-[#172B3A] dark:text-slate-100"
+                className="w-full px-3 py-2.5 rounded-xl bg-[#F5FCFD] dark:bg-slate-950 border border-[#CBEAEC] dark:border-slate-800 text-sm text-[#102B3B] dark:text-slate-100"
               />
             </div>
           </div>
           <div>
-            <label className="block font-semibold text-[#172B3A] dark:text-slate-200 mb-1">
+            <label className="block font-semibold text-[#102B3B] dark:text-slate-200 mb-1">
               Clinical Notes
             </label>
             <textarea
@@ -654,7 +644,7 @@ function MedicalRecordsContent() {
               value={clinicalNotes}
               onChange={(e) => setClinicalNotes(e.target.value)}
               placeholder="Symptoms, examination summary, and care guidance..."
-              className="w-full px-3.5 py-2.5 rounded-xl bg-[#F5F7FA] dark:bg-slate-950 border border-[#DCE4EA] dark:border-slate-800 text-sm text-[#172B3A] dark:text-slate-100"
+              className="w-full px-3.5 py-2.5 rounded-xl bg-[#F5FCFD] dark:bg-slate-950 border border-[#CBEAEC] dark:border-slate-800 text-sm text-[#102B3B] dark:text-slate-100"
             />
           </div>
           <Button type="submit" disabled={submittingRecord} className="w-full rounded-xl">
@@ -683,7 +673,7 @@ function MedicalRecordsContent() {
                 value={bpSys}
                 onChange={(e) => setBpSys(e.target.value)}
                 placeholder="120"
-                className="w-full px-3 py-2 rounded-xl bg-[#F5F7FA] dark:bg-slate-950 border border-[#DCE4EA] dark:border-slate-800 text-sm"
+                className="w-full px-3 py-2 rounded-xl bg-[#F5FCFD] dark:bg-slate-950 border border-[#CBEAEC] dark:border-slate-800 text-sm"
               />
             </div>
             <div>
@@ -693,7 +683,7 @@ function MedicalRecordsContent() {
                 value={bpDia}
                 onChange={(e) => setBpDia(e.target.value)}
                 placeholder="80"
-                className="w-full px-3 py-2 rounded-xl bg-[#F5F7FA] dark:bg-slate-950 border border-[#DCE4EA] dark:border-slate-800 text-sm"
+                className="w-full px-3 py-2 rounded-xl bg-[#F5FCFD] dark:bg-slate-950 border border-[#CBEAEC] dark:border-slate-800 text-sm"
               />
             </div>
             <div>
@@ -703,7 +693,7 @@ function MedicalRecordsContent() {
                 value={pulse}
                 onChange={(e) => setPulse(e.target.value)}
                 placeholder="76"
-                className="w-full px-3 py-2 rounded-xl bg-[#F5F7FA] dark:bg-slate-950 border border-[#DCE4EA] dark:border-slate-800 text-sm"
+                className="w-full px-3 py-2 rounded-xl bg-[#F5FCFD] dark:bg-slate-950 border border-[#CBEAEC] dark:border-slate-800 text-sm"
               />
             </div>
             <div>
@@ -713,7 +703,7 @@ function MedicalRecordsContent() {
                 value={spo2}
                 onChange={(e) => setSpo2(e.target.value)}
                 placeholder="98"
-                className="w-full px-3 py-2 rounded-xl bg-[#F5F7FA] dark:bg-slate-950 border border-[#DCE4EA] dark:border-slate-800 text-sm"
+                className="w-full px-3 py-2 rounded-xl bg-[#F5FCFD] dark:bg-slate-950 border border-[#CBEAEC] dark:border-slate-800 text-sm"
               />
             </div>
             <div>
@@ -724,7 +714,7 @@ function MedicalRecordsContent() {
                 value={tempF}
                 onChange={(e) => setTempF(e.target.value)}
                 placeholder="98.6"
-                className="w-full px-3 py-2 rounded-xl bg-[#F5F7FA] dark:bg-slate-950 border border-[#DCE4EA] dark:border-slate-800 text-sm"
+                className="w-full px-3 py-2 rounded-xl bg-[#F5FCFD] dark:bg-slate-950 border border-[#CBEAEC] dark:border-slate-800 text-sm"
               />
             </div>
             <div>
@@ -734,7 +724,7 @@ function MedicalRecordsContent() {
                 value={glucose}
                 onChange={(e) => setGlucose(e.target.value)}
                 placeholder="105"
-                className="w-full px-3 py-2 rounded-xl bg-[#F5F7FA] dark:bg-slate-950 border border-[#DCE4EA] dark:border-slate-800 text-sm"
+                className="w-full px-3 py-2 rounded-xl bg-[#F5FCFD] dark:bg-slate-950 border border-[#CBEAEC] dark:border-slate-800 text-sm"
               />
             </div>
           </div>
@@ -745,7 +735,7 @@ function MedicalRecordsContent() {
               value={vitalNotes}
               onChange={(e) => setVitalNotes(e.target.value)}
               placeholder="Resident resting comfortably..."
-              className="w-full px-3 py-2 rounded-xl bg-[#F5F7FA] dark:bg-slate-950 border border-[#DCE4EA] dark:border-slate-800 text-sm"
+              className="w-full px-3 py-2 rounded-xl bg-[#F5FCFD] dark:bg-slate-950 border border-[#CBEAEC] dark:border-slate-800 text-sm"
             />
           </div>
           <Button type="submit" disabled={submittingVitals} className="w-full rounded-xl">

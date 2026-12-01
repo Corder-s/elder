@@ -1,12 +1,14 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
-import { Menu, Bell, ChevronDown, Sun, Moon, Search, AlertTriangle } from "lucide-react";
+import { AnimatePresence, motion } from "framer-motion";
+import { AlertTriangle, Bell, ChevronDown, Menu, Moon, Search, Sun } from "lucide-react";
 import { Logo } from "@/components/brand/Logo";
 import { useAuth } from "@/context/AuthContext";
 import { useTheme } from "@/context/ThemeContext";
 import { GlobalSearchModal } from "./GlobalSearchModal";
+import { MOTION_EASING } from "@/lib/motion";
 
 interface MobileHeaderProps {
   onOpenDrawer: () => void;
@@ -42,75 +44,80 @@ export function MobileHeader({ onOpenDrawer }: MobileHeaderProps) {
 
   return (
     <>
-      <header className="sticky top-0 z-30 flex h-16 w-full items-center justify-between border-b border-[#DCE4EA] bg-white/95 px-3 sm:px-4 backdrop-blur-md dark:border-[#1F3946] dark:bg-[#12232D]/95 select-none transition-colors">
+      <header className="sticky top-0 z-30 flex h-16 w-full items-center justify-between border-b border-[#CBEAEC] bg-white/95 px-3 sm:px-5 backdrop-blur-md dark:border-[#173B4B] dark:bg-[#0E2530]/95 select-none transition-colors">
         <div className="flex items-center gap-2">
           <button
             type="button"
             onClick={onOpenDrawer}
-            className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#F5F7FA] border border-[#DCE4EA] text-[#172B3A] hover:bg-[#E6F4F3] hover:text-[#123B4A] transition-colors dark:bg-[#17303C] dark:border-[#1F3946] dark:text-[#F0F6F9]"
+            className="lg:hidden flex h-10 w-10 items-center justify-center rounded-2xl bg-[#F5FCFD] border border-[#CBEAEC] text-[#102B3B] hover:bg-[#DDF7F8] hover:text-[#006C78] transition-colors dark:bg-[#123341] dark:border-[#173B4B] dark:text-[#EBF9FA]"
             aria-label="Open navigation menu"
           >
             <Menu className="h-5 w-5" />
           </button>
 
-          <Link href="/" className="hidden sm:flex items-center gap-1.5">
-            <Logo size="sm" showText={false} />
-            <span className="text-sm font-black text-[#172B3A] dark:text-[#F0F6F9]">
-              ElderCare<span className="text-[#168C83]">OS</span>
-            </span>
+          <Link href="/" className="hidden sm:flex lg:hidden items-center gap-1.5">
+            <Logo size="sm" showText={true} />
           </Link>
         </div>
 
-        {/* Center: Live Workspace Selector */}
+        {/* Live Workspace Selector */}
         <div className="relative flex flex-col items-center">
           <button
             type="button"
             onClick={() => setIsWorkspaceOpen((prev) => !prev)}
-            className="flex items-center gap-1 px-2.5 py-1 rounded-xl hover:bg-[#F5F7FA] dark:hover:bg-[#17303C] text-xs font-bold text-[#172B3A] dark:text-[#F0F6F9]"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-2xl hover:bg-[#F5FCFD] dark:hover:bg-[#123341] text-xs font-extrabold text-[#102B3B] dark:text-[#EBF9FA] transition-colors"
             aria-label="Switch active organization workspace"
           >
-            <span className="truncate max-w-[155px] sm:max-w-[220px]">
+            <span className="truncate max-w-[165px] sm:max-w-[240px]">
               {activeOrgName || (isPlatformAdmin ? "Platform Console" : "Workspace")}
             </span>
-            {memberships.length > 1 && <ChevronDown className="h-3.5 w-3.5 text-[#516472]" />}
+            {memberships.length > 1 && <ChevronDown className="h-3.5 w-3.5 text-[#008C95] dark:text-[#10BDB9]" />}
           </button>
 
-          {isWorkspaceOpen && memberships.length > 0 && (
-            <div className="absolute top-full mt-1 w-60 rounded-2xl border border-[#DCE4EA] bg-white p-2 shadow-xl dark:border-[#1F3946] dark:bg-[#12232D] z-50 text-left">
-              <span className="text-[10px] uppercase font-bold text-[#516472] dark:text-[#9BB4C2] px-2 py-1 block">
-                Authorized Workspaces
-              </span>
-              {memberships.map((m) => (
-                <button
-                  key={m.organizationId}
-                  type="button"
-                  onClick={async () => {
-                    setIsWorkspaceOpen(false);
-                    if (m.organizationId !== activeOrgId) {
-                      await switchWorkspace(m.organizationId);
-                    }
-                  }}
-                  className={`w-full text-left text-xs px-2.5 py-2 rounded-xl font-semibold flex items-center justify-between ${
-                    m.organizationId === activeOrgId
-                      ? "bg-[#E6F4F3] text-[#123B4A] dark:bg-[#17303C] dark:text-[#89C9C3]"
-                      : "text-[#172B3A] hover:bg-[#F5F7FA] dark:text-[#F0F6F9] dark:hover:bg-[#17303C]/60"
-                  }`}
-                >
-                  <span className="truncate">{m.organizationName}</span>
-                  <span className="text-[10px] uppercase opacity-75">{m.roleSlug}</span>
-                </button>
-              ))}
-            </div>
-          )}
+          <AnimatePresence>
+            {isWorkspaceOpen && memberships.length > 0 && (
+              <motion.div
+                initial={{ opacity: 0, y: 6, scale: 0.97 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, y: 4, scale: 0.97 }}
+                transition={MOTION_EASING.springSoft}
+                className="absolute top-full mt-1.5 w-64 rounded-3xl border border-[#CBEAEC] bg-white p-2.5 shadow-xl dark:border-[#173B4B] dark:bg-[#0E2530] z-50 text-left"
+              >
+                <span className="text-[10px] uppercase font-extrabold text-[#4F6B7A] dark:text-[#8EB7C2] px-2.5 py-1 block">
+                  Authorized Workspaces
+                </span>
+                {memberships.map((m) => (
+                  <button
+                    key={m.organizationId}
+                    type="button"
+                    onClick={async () => {
+                      setIsWorkspaceOpen(false);
+                      if (m.organizationId !== activeOrgId) {
+                        await switchWorkspace(m.organizationId);
+                      }
+                    }}
+                    className={`w-full text-left text-xs px-3 py-2 rounded-2xl font-bold flex items-center justify-between transition-colors ${
+                      m.organizationId === activeOrgId
+                        ? "bg-[#DDF7F8] text-[#006C78] dark:bg-[#123341] dark:text-[#10BDB9]"
+                        : "text-[#102B3B] hover:bg-[#F5FCFD] dark:text-[#EBF9FA] dark:hover:bg-[#123341]/70"
+                    }`}
+                  >
+                    <span className="truncate">{m.organizationName}</span>
+                    <span className="text-[10px] uppercase opacity-75">{m.roleSlug}</span>
+                  </button>
+                ))}
+              </motion.div>
+            )}
+          </AnimatePresence>
         </div>
 
-        {/* Right Controls: Search, Theme, Notifications, Avatar */}
+        {/* Right Controls */}
         <div className="flex items-center gap-1.5 relative">
           <button
             type="button"
             onClick={() => setIsSearchOpen(true)}
             aria-label="Open natural-language search"
-            className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#F5F7FA] border border-[#DCE4EA] text-[#172B3A] hover:bg-[#E6F4F3] dark:bg-[#17303C] dark:border-[#1F3946] dark:text-[#F0F6F9]"
+            className="flex h-9 w-9 items-center justify-center rounded-2xl bg-[#F5FCFD] border border-[#CBEAEC] text-[#102B3B] hover:bg-[#DDF7F8] dark:bg-[#123341] dark:border-[#173B4B] dark:text-[#EBF9FA] transition-colors"
           >
             <Search className="h-4 w-4" />
           </button>
@@ -119,22 +126,26 @@ export function MobileHeader({ onOpenDrawer }: MobileHeaderProps) {
             type="button"
             onClick={toggleTheme}
             aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
-            className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#F5F7FA] border border-[#DCE4EA] text-[#172B3A] hover:bg-[#E6F4F3] dark:bg-[#17303C] dark:border-[#1F3946] dark:text-[#F0F6F9]"
+            className="flex h-9 w-9 items-center justify-center rounded-2xl bg-[#F5FCFD] border border-[#CBEAEC] text-[#102B3B] hover:bg-[#DDF7F8] dark:bg-[#123341] dark:border-[#173B4B] dark:text-[#EBF9FA] transition-colors"
           >
-            {theme === "dark" ? <Sun className="h-4 w-4 text-amber-400" /> : <Moon className="h-4 w-4" />}
+            {theme === "dark" ? <Sun className="h-4 w-4 text-[#FFB52E]" /> : <Moon className="h-4 w-4" />}
           </button>
 
           <button
             type="button"
             onClick={() => setIsNotificationsOpen((p) => !p)}
             aria-label="Open notification center"
-            className="relative flex h-9 w-9 items-center justify-center rounded-xl bg-[#F5F7FA] border border-[#DCE4EA] text-[#172B3A] hover:bg-[#E6F4F3] dark:bg-[#17303C] dark:border-[#1F3946] dark:text-[#F0F6F9]"
+            className="relative flex h-9 w-9 items-center justify-center rounded-2xl bg-[#F5FCFD] border border-[#CBEAEC] text-[#102B3B] hover:bg-[#DDF7F8] dark:bg-[#123341] dark:border-[#173B4B] dark:text-[#EBF9FA] transition-colors"
           >
             <Bell className="h-4 w-4" />
             {alertTotal > 0 && (
-              <span className="absolute -top-1 -right-1 min-w-[16px] h-4 px-1 rounded-full bg-[#DC3545] text-white text-[9px] font-black flex items-center justify-center">
+              <motion.span
+                initial={{ scale: 0.7 }}
+                animate={{ scale: 1 }}
+                className="absolute -top-1 -right-1 min-w-[16px] h-4 px-1 rounded-full bg-[#EF5350] text-white text-[9px] font-black flex items-center justify-center"
+              >
                 {alertTotal > 9 ? "9+" : alertTotal}
-              </span>
+              </motion.span>
             )}
           </button>
 
@@ -142,49 +153,57 @@ export function MobileHeader({ onOpenDrawer }: MobileHeaderProps) {
             type="button"
             onClick={onOpenDrawer}
             aria-label="Open user profile menu"
-            className="h-9 w-9 rounded-full bg-[#123B4A] dark:bg-[#168C83] text-white text-xs font-black flex items-center justify-center shrink-0"
+            className="h-9 w-9 rounded-full bg-teal-cta text-white text-xs font-black flex items-center justify-center shrink-0 shadow-soft"
           >
             {initials}
           </button>
 
-          {isNotificationsOpen && (
-            <div className="absolute right-0 top-12 w-72 rounded-2xl border border-[#DCE4EA] bg-white p-3 shadow-xl dark:border-[#1F3946] dark:bg-[#12232D] z-50 space-y-2">
-              <div className="flex items-center justify-between border-b border-[#DCE4EA] dark:border-[#1F3946] pb-2">
-                <span className="text-xs font-black text-[#172B3A] dark:text-[#F0F6F9]">
-                  Notification Center
-                </span>
-                <Link
-                  href="/tasks"
-                  onClick={() => setIsNotificationsOpen(false)}
-                  className="text-[10px] font-bold text-[#168C83] hover:underline"
-                >
-                  View All
-                </Link>
-              </div>
-              {reminders.length === 0 ? (
-                <p className="text-[11px] text-[#516472] dark:text-[#9BB4C2] py-2">
-                  All caught up — no pending alerts.
-                </p>
-              ) : (
-                <div className="space-y-1.5 max-h-64 overflow-y-auto">
-                  {reminders.map((rem, i) => (
-                    <Link
-                      key={i}
-                      href={rem.href}
-                      onClick={() => setIsNotificationsOpen(false)}
-                      className="block p-2 rounded-xl bg-[#F5F7FA] dark:bg-[#17303C] hover:opacity-90"
-                    >
-                      <div className="flex items-center gap-1.5 text-[11px] font-bold text-[#172B3A] dark:text-[#F0F6F9]">
-                        <AlertTriangle className="h-3.5 w-3.5 text-amber-600 shrink-0" />
-                        <span>{rem.title}</span>
-                      </div>
-                      <p className="text-[10px] text-[#516472] dark:text-[#9BB4C2] mt-0.5">{rem.detail}</p>
-                    </Link>
-                  ))}
+          <AnimatePresence>
+            {isNotificationsOpen && (
+              <motion.div
+                initial={{ opacity: 0, y: 6, scale: 0.96 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, y: 4, scale: 0.96 }}
+                transition={MOTION_EASING.springSoft}
+                className="absolute right-0 top-12 w-72 rounded-3xl border border-[#CBEAEC] bg-white p-3.5 shadow-2xl dark:border-[#173B4B] dark:bg-[#0E2530] z-50 space-y-2.5"
+              >
+                <div className="flex items-center justify-between border-b border-[#CBEAEC] dark:border-[#173B4B] pb-2">
+                  <span className="text-xs font-black text-[#102B3B] dark:text-[#EBF9FA]">
+                    Notification Center
+                  </span>
+                  <Link
+                    href="/tasks"
+                    onClick={() => setIsNotificationsOpen(false)}
+                    className="text-[10px] font-extrabold text-[#008C95] dark:text-[#10BDB9] hover:underline"
+                  >
+                    View All
+                  </Link>
                 </div>
-              )}
-            </div>
-          )}
+                {reminders.length === 0 ? (
+                  <p className="text-[11px] text-[#4F6B7A] dark:text-[#8EB7C2] py-2">
+                    All caught up — no pending alerts.
+                  </p>
+                ) : (
+                  <div className="space-y-1.5 max-h-64 overflow-y-auto">
+                    {reminders.map((rem, i) => (
+                      <Link
+                        key={i}
+                        href={rem.href}
+                        onClick={() => setIsNotificationsOpen(false)}
+                        className="block p-2.5 rounded-2xl bg-[#F5FCFD] dark:bg-[#123341] hover:bg-[#DDF7F8]/60 transition-colors"
+                      >
+                        <div className="flex items-center gap-1.5 text-[11px] font-extrabold text-[#102B3B] dark:text-[#EBF9FA]">
+                          <AlertTriangle className="h-3.5 w-3.5 text-[#FFB52E] shrink-0" />
+                          <span>{rem.title}</span>
+                        </div>
+                        <p className="text-[10px] text-[#4F6B7A] dark:text-[#8EB7C2] mt-0.5">{rem.detail}</p>
+                      </Link>
+                    ))}
+                  </div>
+                )}
+              </motion.div>
+            )}
+          </AnimatePresence>
         </div>
       </header>
 

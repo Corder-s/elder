@@ -23,13 +23,13 @@ export default function PlatformUsagePage() {
   return (
     <PlatformShell title="Tenant Quota, AI & Service Usage" subtitle="Aggregate metadata only — zero private NGO content">
       {loading ? (
-        <div className="p-6 rounded-2xl bg-[#181339] border border-teal-900/40 text-xs text-teal-300">
+        <div className="p-6 rounded-2xl bg-[#123341] border border-teal-900/40 text-xs text-teal-300">
           Loading usage metrics...
         </div>
       ) : (
         <div className="space-y-6">
           {aiStats?.summary30d && (
-            <div className="p-4 rounded-2xl bg-[#181339] border border-teal-900/40 space-y-3">
+            <div className="p-4 rounded-2xl bg-[#123341] border border-teal-900/40 space-y-3">
               <div className="flex items-center justify-between">
                 <h2 className="text-sm font-bold text-white">AI &amp; OCR Service Health (30d Metadata Only)</h2>
                 <span className="text-[10px] text-emerald-400 font-bold uppercase">
@@ -70,7 +70,7 @@ export default function PlatformUsagePage() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {tenantUsage.map((u) => (
-              <div key={u.organization_id} className="p-4 rounded-2xl bg-[#181339] border border-teal-900/40 space-y-2">
+              <div key={u.organization_id} className="p-4 rounded-2xl bg-[#123341] border border-teal-900/40 space-y-2">
                 <div className="flex items-center justify-between">
                   <h3 className="text-sm font-bold text-white">{u.organization_name}</h3>
                   <span className="text-[11px] text-teal-300 uppercase font-bold">

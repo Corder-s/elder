@@ -1,10 +1,10 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import { useRouter } from "next/navigation";
-import { LogOut, AlertTriangle } from "lucide-react";
 import { Modal } from "@/components/ui/modal";
-import { Button } from "@/components/ui/button";
+import { AnimatedButton } from "@/components/motion/MotionPrimitives";
+import { LogoutDoorBadge } from "@/components/illustrations/HealthcareIllustrations";
 import { useAuth } from "@/context/AuthContext";
 
 interface LogoutConfirmModalProps {
@@ -15,44 +15,55 @@ interface LogoutConfirmModalProps {
 export function LogoutConfirmModal({ isOpen, onClose }: LogoutConfirmModalProps) {
   const router = useRouter();
   const { logout } = useAuth();
+  const [loggingOut, setLoggingOut] = useState(false);
 
-  const handleLogout = () => {
-    logout();
-    onClose();
-    router.push("/login");
+  const handleLogout = async () => {
+    setLoggingOut(true);
+    try {
+      await logout();
+      onClose();
+      router.replace("/login");
+    } finally {
+      setLoggingOut(false);
+    }
   };
 
   return (
-    <Modal isOpen={isOpen} onClose={onClose} className="max-w-xs text-center p-6">
-      <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-3xl bg-[#FFE4E6] text-[#E11D48] mb-3">
-        <LogOut className="h-6 w-6" />
-      </div>
+    <Modal isOpen={isOpen} onClose={onClose} className="max-w-xs text-center p-6 rounded-[28px]">
+      <div className="space-y-4">
+        <LogoutDoorBadge />
 
-      <h3 className="text-base font-bold text-[#172B3A] dark:text-[#F5F7FA]">
-        Log Out of ElderCare OS?
-      </h3>
+        <div className="space-y-1.5">
+          <h3 className="text-lg font-black text-[#102B3B] dark:text-[#EBF9FA]">
+            Log Out
+          </h3>
+          <p className="text-xs text-[#4F6B7A] dark:text-[#8EB7C2] leading-relaxed">
+            Are you sure you want to log out of ElderCare OS?
+          </p>
+        </div>
 
-      <p className="text-xs text-[#556B7A] dark:text-[#9D99BA] mt-1.5 mb-5 leading-relaxed">
-        Are you sure you want to log out? Your active session will be ended securely.
-      </p>
-
-      <div className="flex items-center gap-2.5">
-        <Button
-          variant="outline"
-          size="sm"
-          onClick={onClose}
-          className="w-full rounded-xl text-xs font-semibold"
-        >
-          Cancel
-        </Button>
-        <Button
-          variant="destructive"
-          size="sm"
-          onClick={handleLogout}
-          className="w-full rounded-xl text-xs font-semibold"
-        >
-          Log Out
-        </Button>
+        <div className="grid grid-cols-2 gap-2.5 pt-1">
+          <AnimatedButton
+            type="button"
+            variant="secondary"
+            size="md"
+            onClick={onClose}
+            disabled={loggingOut}
+            className="w-full rounded-2xl"
+          >
+            Cancel
+          </AnimatedButton>
+          <AnimatedButton
+            type="button"
+            variant="gradient"
+            size="md"
+            loading={loggingOut}
+            onClick={handleLogout}
+            className="w-full rounded-2xl"
+          >
+            {loggingOut ? "Signing out..." : "Log Out"}
+          </AnimatedButton>
+        </div>
       </div>
     </Modal>
   );

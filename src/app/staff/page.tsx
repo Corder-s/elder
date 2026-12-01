@@ -154,37 +154,37 @@ export default function StaffPage() {
           <div className="flex items-center gap-2">
             <Link
               href="/"
-              className="flex h-9 w-9 items-center justify-center rounded-xl bg-white border border-[#DCE4EA] text-[#172B3A] shadow-2xs"
+              className="flex h-9 w-9 items-center justify-center rounded-xl bg-white border border-[#CBEAEC] text-[#102B3B] shadow-2xs"
             >
               <ArrowLeft className="h-4 w-4" />
             </Link>
             <div>
-              <h1 className="text-lg font-black text-[#172B3A]">Staff & Role Approvals</h1>
-              <p className="text-[11px] text-[#556B7A]">Active team members & registration approvals</p>
+              <h1 className="text-lg font-black text-[#102B3B]">Staff & Role Approvals</h1>
+              <p className="text-[11px] text-[#4F6B7A]">Active team members & registration approvals</p>
             </div>
           </div>
         </div>
 
         {msg && (
-          <div className="p-3 rounded-2xl bg-[#E6F4F3] text-xs font-semibold text-[#0E2E3A]">
+          <div className="p-3 rounded-2xl bg-[#DDF7F8] text-xs font-semibold text-[#006C78]">
             {msg}
           </div>
         )}
 
         {canManage && requests.length > 0 && (
-          <div className="p-4 rounded-3xl bg-white border border-[#DCE4EA] shadow-card space-y-3">
-            <div className="flex items-center gap-2 text-xs font-black text-[#172B3A] uppercase">
-              <UserPlus className="h-4 w-4 text-[#123B4A]" />
+          <div className="p-4 rounded-3xl bg-white border border-[#CBEAEC] shadow-card space-y-3">
+            <div className="flex items-center gap-2 text-xs font-black text-[#102B3B] uppercase">
+              <UserPlus className="h-4 w-4 text-[#008C95]" />
               <span>Registration Requests ({requests.length})</span>
             </div>
             <div className="space-y-2.5">
               {requests.map((rr) => (
-                <div key={rr.id} className="p-3 rounded-2xl bg-[#F5F7FA] border border-[#DCE4EA] space-y-2 text-xs">
+                <div key={rr.id} className="p-3 rounded-2xl bg-[#F5FCFD] border border-[#CBEAEC] space-y-2 text-xs">
                   <div className="flex items-center justify-between">
                     <div>
-                      <p className="font-black text-[#172B3A]">{rr.full_name}</p>
-                      <p className="text-[11px] text-[#556B7A]">
-                        {rr.email} • Requested: <strong className="text-[#123B4A]">{rr.requested_account_type}</strong>
+                      <p className="font-black text-[#102B3B]">{rr.full_name}</p>
+                      <p className="text-[11px] text-[#4F6B7A]">
+                        {rr.email} • Requested: <strong className="text-[#008C95]">{rr.requested_account_type}</strong>
                       </p>
                     </div>
                     <Badge variant="purple" className="text-[10px] uppercase">
@@ -197,7 +197,7 @@ export default function StaffPage() {
                       <select
                         value={selectedRoles[rr.id] || roles[0]?.id || ""}
                         onChange={(e) => setSelectedRoles((p) => ({ ...p, [rr.id]: e.target.value }))}
-                        className="px-2.5 py-1.5 rounded-xl border border-[#DCE4EA] bg-white text-xs font-semibold"
+                        className="px-2.5 py-1.5 rounded-xl border border-[#CBEAEC] bg-white text-xs font-semibold"
                       >
                         {roles.map((r) => (
                           <option key={r.id} value={r.id}>
@@ -208,7 +208,7 @@ export default function StaffPage() {
                       <select
                         value={selectedBranches[rr.id] || ""}
                         onChange={(e) => setSelectedBranches((p) => ({ ...p, [rr.id]: e.target.value }))}
-                        className="px-2.5 py-1.5 rounded-xl border border-[#DCE4EA] bg-white text-xs font-semibold"
+                        className="px-2.5 py-1.5 rounded-xl border border-[#CBEAEC] bg-white text-xs font-semibold"
                       >
                         <option value="">All Branches</option>
                         {branches.map((b) => (
@@ -244,16 +244,16 @@ export default function StaffPage() {
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
           placeholder="Search team member name or email..."
-          icon={<Search className="h-4 w-4 text-[#556B7A]" />}
-          className="h-11 rounded-2xl bg-white border-[#DCE4EA] text-xs"
+          icon={<Search className="h-4 w-4 text-[#4F6B7A]" />}
+          className="h-11 rounded-2xl bg-white border-[#CBEAEC] text-xs"
         />
 
         {loading ? (
-          <div className="p-6 rounded-3xl bg-white border border-[#DCE4EA] text-center text-xs text-[#556B7A]">
+          <div className="p-6 rounded-3xl bg-white border border-[#CBEAEC] text-center text-xs text-[#4F6B7A]">
             Loading team members...
           </div>
         ) : filtered.length === 0 ? (
-          <div className="p-6 rounded-3xl bg-white border border-[#DCE4EA] text-center text-xs text-[#556B7A]">
+          <div className="p-6 rounded-3xl bg-white border border-[#CBEAEC] text-center text-xs text-[#4F6B7A]">
             No team members found.
           </div>
         ) : (
@@ -261,15 +261,15 @@ export default function StaffPage() {
             {filtered.map((m) => (
               <div
                 key={m.id}
-                className="p-4 rounded-3xl bg-white border border-[#DCE4EA] shadow-card flex items-center justify-between gap-3"
+                className="p-4 rounded-3xl bg-white border border-[#CBEAEC] shadow-card flex items-center justify-between gap-3"
               >
                 <div className="flex items-center gap-3">
-                  <div className="h-10 w-10 rounded-2xl bg-[#E6F4F3] text-[#123B4A] flex items-center justify-center font-black">
+                  <div className="h-10 w-10 rounded-2xl bg-[#DDF7F8] text-[#008C95] flex items-center justify-center font-black">
                     {(m.full_name || "U").charAt(0).toUpperCase()}
                   </div>
                   <div>
-                    <p className="text-xs font-black text-[#172B3A]">{m.full_name}</p>
-                    <p className="text-[11px] text-[#556B7A] flex items-center gap-1">
+                    <p className="text-xs font-black text-[#102B3B]">{m.full_name}</p>
+                    <p className="text-[11px] text-[#4F6B7A] flex items-center gap-1">
                       <Mail className="h-3 w-3" /> {m.email}
                     </p>
                   </div>
@@ -278,11 +278,11 @@ export default function StaffPage() {
                   <Badge variant="purple" className="text-[10px] uppercase">
                     <Shield className="h-3 w-3 mr-1" /> {m.role_name || m.role_slug}
                   </Badge>
-                  <p className="text-[10px] text-[#556B7A] uppercase">{m.status}</p>
+                  <p className="text-[10px] text-[#4F6B7A] uppercase">{m.status}</p>
                   {canManage && (
                     <button
                       onClick={() => handleToggleMembership(m.id, m.status)}
-                      className="text-[10px] font-bold text-[#123B4A] hover:underline block ml-auto"
+                      className="text-[10px] font-bold text-[#008C95] hover:underline block ml-auto"
                     >
                       {m.status === "active" ? "Suspend" : "Reactivate"}
                     </button>
@@ -294,8 +294,8 @@ export default function StaffPage() {
         )}
 
         {canManage && (
-          <div className="p-4 rounded-3xl bg-white border border-[#DCE4EA] shadow-card space-y-3">
-            <h2 className="text-xs font-black text-[#172B3A] uppercase tracking-wider">
+          <div className="p-4 rounded-3xl bg-white border border-[#CBEAEC] shadow-card space-y-3">
+            <h2 className="text-xs font-black text-[#102B3B] uppercase tracking-wider">
               Invite Organization Member
             </h2>
             <form onSubmit={handleInviteSubmit} className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
@@ -303,7 +303,7 @@ export default function StaffPage() {
                 value={inviteForm.name}
                 onChange={(e) => setInviteForm({ ...inviteForm, name: e.target.value })}
                 placeholder="Full Name"
-                className="h-9 rounded-xl border border-[#DCE4EA] bg-[#F5F7FA] px-3"
+                className="h-9 rounded-xl border border-[#CBEAEC] bg-[#F5FCFD] px-3"
               />
               <input
                 required
@@ -311,12 +311,12 @@ export default function StaffPage() {
                 value={inviteForm.email}
                 onChange={(e) => setInviteForm({ ...inviteForm, email: e.target.value })}
                 placeholder="Email Address *"
-                className="h-9 rounded-xl border border-[#DCE4EA] bg-[#F5F7FA] px-3"
+                className="h-9 rounded-xl border border-[#CBEAEC] bg-[#F5FCFD] px-3"
               />
               <select
                 value={inviteForm.roleId || roles[0]?.id || ""}
                 onChange={(e) => setInviteForm({ ...inviteForm, roleId: e.target.value })}
-                className="h-9 rounded-xl border border-[#DCE4EA] bg-[#F5F7FA] px-2.5"
+                className="h-9 rounded-xl border border-[#CBEAEC] bg-[#F5FCFD] px-2.5"
               >
                 {roles.map((r) => (
                   <option key={r.id} value={r.id}>{r.name}</option>
@@ -325,7 +325,7 @@ export default function StaffPage() {
               <select
                 value={inviteForm.branchId}
                 onChange={(e) => setInviteForm({ ...inviteForm, branchId: e.target.value })}
-                className="h-9 rounded-xl border border-[#DCE4EA] bg-[#F5F7FA] px-2.5"
+                className="h-9 rounded-xl border border-[#CBEAEC] bg-[#F5FCFD] px-2.5"
               >
                 <option value="">All Branches</option>
                 {branches.map((b) => (
@@ -336,21 +336,21 @@ export default function StaffPage() {
                 value={inviteForm.message}
                 onChange={(e) => setInviteForm({ ...inviteForm, message: e.target.value })}
                 placeholder="Optional welcome message"
-                className="h-9 rounded-xl border border-[#DCE4EA] bg-[#F5F7FA] px-3 sm:col-span-2"
+                className="h-9 rounded-xl border border-[#CBEAEC] bg-[#F5FCFD] px-3 sm:col-span-2"
               />
-              <Button type="submit" disabled={inviting} className="sm:col-span-2 rounded-xl bg-[#123B4A] text-white font-bold text-xs">
+              <Button type="submit" disabled={inviting} className="sm:col-span-2 rounded-xl bg-[#008C95] text-white font-bold text-xs">
                 {inviting ? "Sending..." : "Send Invitation"}
               </Button>
             </form>
 
             {invitations.length > 0 && (
-              <div className="pt-2 space-y-1.5 border-t border-[#DCE4EA]">
-                <p className="text-[11px] font-bold text-[#556B7A]">Pending Invitations ({invitations.length})</p>
+              <div className="pt-2 space-y-1.5 border-t border-[#CBEAEC]">
+                <p className="text-[11px] font-bold text-[#4F6B7A]">Pending Invitations ({invitations.length})</p>
                 {invitations.map((inv) => (
-                  <div key={inv.id} className="p-2.5 rounded-xl bg-[#F5F7FA] border border-[#DCE4EA] flex items-center justify-between text-xs">
+                  <div key={inv.id} className="p-2.5 rounded-xl bg-[#F5FCFD] border border-[#CBEAEC] flex items-center justify-between text-xs">
                     <div>
-                      <p className="font-bold text-[#172B3A]">{inv.invitee_name || inv.email}</p>
-                      <p className="text-[11px] text-[#556B7A]">{inv.email} • {inv.role_name}</p>
+                      <p className="font-bold text-[#102B3B]">{inv.invitee_name || inv.email}</p>
+                      <p className="text-[11px] text-[#4F6B7A]">{inv.email} • {inv.role_name}</p>
                     </div>
                     <button
                       onClick={() => handleRevokeInvite(inv.id)}

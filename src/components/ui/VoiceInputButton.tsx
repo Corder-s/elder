@@ -1,7 +1,8 @@
 "use client";
 
 import React, { useState } from "react";
-import { Mic, MicOff, AlertCircle } from "lucide-react";
+import { motion } from "framer-motion";
+import { AlertCircle, Mic, MicOff } from "lucide-react";
 
 interface VoiceInputButtonProps {
   language?: "en" | "hi";
@@ -79,7 +80,7 @@ export function VoiceInputButton({
         <button
           type="button"
           onClick={() => setVoiceLang((prev) => (prev === "en" ? "hi" : "en"))}
-          className="px-2 py-1 rounded-lg border border-[#DCE4EA] bg-[#F5F7FA] text-[10px] font-bold text-[#123B4A]"
+          className="px-2.5 py-1 rounded-xl border border-[#CBEAEC] dark:border-[#173B4B] bg-[#F5FCFD] dark:bg-[#123341] text-[10px] font-extrabold text-[#006C78] dark:text-[#10BDB9]"
           title="Switch voice input language (English / Hindi)"
         >
           {voiceLang === "hi" ? "हिंदी" : "EN"}
@@ -88,19 +89,31 @@ export function VoiceInputButton({
           type="button"
           disabled={processing}
           onClick={handleToggleSpeech}
-          className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl border text-[11px] font-bold transition-colors ${
+          className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-xl border text-[11px] font-bold transition-colors ${
             listening
-              ? "bg-[#FFE4E6] border-[#FDA4AF] text-[#E11D48] animate-pulse"
-              : "bg-[#E6F4F3] border-[#DCE4EA] text-[#123B4A]"
+              ? "bg-[#EF5350]/15 border-[#EF5350]/40 text-[#EF5350]"
+              : "bg-[#DDF7F8] border-[#CBEAEC] text-[#006C78] dark:bg-[#123341] dark:border-[#173B4B] dark:text-[#10BDB9]"
           }`}
         >
           {listening ? <MicOff className="h-3.5 w-3.5" /> : <Mic className="h-3.5 w-3.5" />}
-          <span>{listening ? "Listening..." : processing ? "Drafting..." : "Voice Dictate"}</span>
+          <span>{listening ? "Listening..." : processing ? "Cleaning..." : "Voice Note"}</span>
+          {listening && (
+            <span className="flex items-center gap-0.5 h-3">
+              {[0, 1, 2].map((b) => (
+                <motion.span
+                  key={b}
+                  animate={{ scaleY: [0.4, 1, 0.4] }}
+                  transition={{ duration: 0.45, repeat: Infinity, delay: b * 0.1 }}
+                  className="w-0.5 h-3 rounded-full bg-[#EF5350]"
+                />
+              ))}
+            </span>
+          )}
         </button>
       </div>
       {hint && (
-        <span className="text-[10px] text-[#EA580C] flex items-center gap-1">
-          <AlertCircle className="h-3 w-3 shrink-0" />
+        <span className="text-[10px] text-[#4F6B7A] dark:text-[#8EB7C2] flex items-center gap-1">
+          <AlertCircle className="h-3 w-3 text-[#FFB52E]" />
           {hint}
         </span>
       )}

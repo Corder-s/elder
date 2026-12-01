@@ -46,53 +46,53 @@ export default function PlatformLoginPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#110E26] text-white flex flex-col justify-center items-center px-4">
-      <div className="max-w-md w-full bg-[#1B173B] border border-teal-900/50 rounded-3xl p-8 shadow-2xl shadow-teal-950/60">
+    <div className="min-h-screen bg-[#081A23] text-[#EBF9FA] flex flex-col justify-center items-center px-4">
+      <div className="max-w-md w-full bg-[#0E2530] border border-[#173B4B] rounded-3xl p-8 shadow-2xl">
         <div className="flex flex-col items-center mb-8">
-          <div className="w-16 h-16 rounded-2xl bg-gradient-to-tr from-[#123B4A] to-[#168C83] flex items-center justify-center text-white shadow-xl shadow-teal-600/30 mb-4">
+          <div className="w-16 h-16 rounded-2xl bg-teal-cta flex items-center justify-center text-white shadow-floating mb-4">
             <Shield className="w-8 h-8" />
           </div>
           <h1 className="text-2xl font-black tracking-tight text-white">Platform Owner Portal</h1>
-          <p className="text-xs text-teal-300/70 mt-1 uppercase tracking-widest font-semibold">
-            System Control & Multi-Tenant Telemetry
+          <p className="text-xs text-[#10BDB9]/80 mt-1 uppercase tracking-widest font-semibold">
+            System Control &amp; Multi-Tenant Telemetry
           </p>
         </div>
 
         {error && (
-          <div className="mb-6 p-4 rounded-xl bg-red-950/50 border border-red-800 text-red-200 text-xs flex items-start gap-2.5">
-            <AlertCircle className="w-4 h-4 text-red-400 flex-shrink-0 mt-0.5" />
+          <div className="mb-6 p-4 rounded-2xl bg-[#EF5350]/15 border border-[#EF5350]/40 text-[#FF8A80] text-xs flex items-start gap-2.5">
+            <AlertCircle className="w-4 h-4 text-[#EF5350] flex-shrink-0 mt-0.5" />
             <span>{error}</span>
           </div>
         )}
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label className="block text-xs font-bold uppercase tracking-wider text-teal-300/80 mb-1.5">
+            <label className="block text-xs font-bold uppercase tracking-wider text-[#8EB7C2] mb-1.5">
               Platform Master Email
             </label>
             <div className="relative">
-              <Mail className="w-4 h-4 text-teal-400 absolute left-3.5 top-3.5" />
+              <Mail className="w-4 h-4 text-[#10BDB9] absolute left-3.5 top-3.5" />
               <input
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="w-full bg-[#12232D] border border-teal-900/80 rounded-xl pl-10 pr-4 py-3 text-sm text-white focus:outline-none focus:ring-2 focus:ring-[#168C83]"
+                className="w-full bg-[#123341] border border-[#173B4B] rounded-2xl pl-10 pr-4 py-3 text-sm text-white focus:outline-none focus:ring-2 focus:ring-[#10BDB9]"
                 required
               />
             </div>
           </div>
 
           <div>
-            <label className="block text-xs font-bold uppercase tracking-wider text-teal-300/80 mb-1.5">
+            <label className="block text-xs font-bold uppercase tracking-wider text-[#8EB7C2] mb-1.5">
               Master Password
             </label>
             <div className="relative">
-              <Lock className="w-4 h-4 text-teal-400 absolute left-3.5 top-3.5" />
+              <Lock className="w-4 h-4 text-[#10BDB9] absolute left-3.5 top-3.5" />
               <input
                 type="password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="w-full bg-[#12232D] border border-teal-900/80 rounded-xl pl-10 pr-4 py-3 text-sm text-white focus:outline-none focus:ring-2 focus:ring-[#168C83]"
+                className="w-full bg-[#123341] border border-[#173B4B] rounded-2xl pl-10 pr-4 py-3 text-sm text-white focus:outline-none focus:ring-2 focus:ring-[#10BDB9]"
                 required
               />
             </div>
@@ -101,7 +101,7 @@ export default function PlatformLoginPage() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full mt-6 py-3.5 rounded-xl bg-gradient-to-r from-[#123B4A] to-[#168C83] hover:from-[#0E2E3A] hover:to-[#168C83] font-bold text-sm text-white flex items-center justify-center gap-2 shadow-lg shadow-teal-600/30 transition-all disabled:opacity-50"
+            className="w-full mt-6 py-3.5 rounded-full bg-teal-cta hover:brightness-105 font-bold text-sm text-white flex items-center justify-center gap-2 shadow-floating transition-all disabled:opacity-50"
           >
             {loading ? (
               <>

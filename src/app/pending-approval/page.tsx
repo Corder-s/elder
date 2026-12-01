@@ -2,8 +2,10 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
-import { Clock, ShieldCheck, KeyRound, LogOut, Send } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { Clock, KeyRound, LogOut, Send, ShieldCheck } from "lucide-react";
+import { Logo } from "@/components/brand/Logo";
+import { BotanicalWavesBackdrop } from "@/components/illustrations/HealthcareIllustrations";
+import { AnimatedButton, AnimatedCard, AnimatedInput } from "@/components/motion/MotionPrimitives";
 import { useAuth } from "@/context/AuthContext";
 import { PUBLIC_ACCOUNT_TYPES } from "@/lib/role-catalog";
 
@@ -61,126 +63,158 @@ export default function PendingApprovalPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F5F7FA] flex flex-col justify-between px-6 py-10 max-w-md mx-auto text-center select-none">
-      <div className="my-auto space-y-6">
-        <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-3xl bg-[#E6F4F3] border border-[#DCE4EA] text-[#123B4A] shadow-soft">
-          <Clock className="h-10 w-10 text-[#123B4A]" />
+    <div className="relative min-h-screen bg-[#F5FCFD] dark:bg-[#081A23] flex flex-col justify-between px-5 py-8 overflow-x-hidden select-none">
+      <BotanicalWavesBackdrop />
+
+      <div className="relative z-10 max-w-md w-full mx-auto flex justify-center">
+        <Logo size="sm" showText={true} />
+      </div>
+
+      <div className="relative z-10 max-w-md w-full mx-auto my-auto space-y-5 text-center py-4">
+        <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-3xl bg-[#DDF7F8] dark:bg-[#123341] border border-[#CBEAEC] dark:border-[#173B4B] text-[#008C95] dark:text-[#10BDB9] shadow-soft">
+          <Clock className="h-8 w-8" />
         </div>
 
         {loading ? (
-          <p className="text-xs text-[#556B7A]">Checking organization membership...</p>
+          <p className="text-xs text-[#4F6B7A] dark:text-[#8EB7C2]">Checking organization membership...</p>
         ) : activePending ? (
           <>
-            <div className="space-y-2">
-              <span className="text-[11px] font-bold text-[#F59E0B] uppercase tracking-wider bg-[#FEF3C7] px-3 py-1 rounded-full">
+            <div className="space-y-1.5">
+              <span className="inline-block text-[10px] font-extrabold text-[#9B6300] uppercase tracking-wider bg-[#FFB52E]/20 px-3 py-1 rounded-full">
                 Pending Approval
               </span>
-              <h1 className="text-2xl font-black text-[#172B3A] tracking-tight">
+              <h1 className="text-2xl font-black text-[#102B3B] dark:text-[#EBF9FA]">
                 Awaiting Administrator Approval
               </h1>
-              <p className="text-xs text-[#556B7A] max-w-xs mx-auto leading-relaxed">
-                Your organization access request is awaiting approval.
+              <p className="text-xs text-[#4F6B7A] dark:text-[#8EB7C2] max-w-xs mx-auto leading-relaxed">
+                Your organization membership request is currently awaiting approval.
               </p>
             </div>
 
-            <div className="p-4 rounded-2xl bg-white border border-[#DCE4EA] shadow-card text-left text-xs space-y-2">
+            <AnimatedCard className="p-4 text-left text-xs space-y-2">
               <div className="flex justify-between">
-                <span className="text-[#556B7A]">Organization:</span>
-                <span className="font-bold text-[#172B3A]">{activePending.organization_name}</span>
+                <span className="text-[#4F6B7A] dark:text-[#8EB7C2]">Organization:</span>
+                <span className="font-extrabold text-[#102B3B] dark:text-[#EBF9FA]">
+                  {activePending.organization_name}
+                </span>
               </div>
               <div className="flex justify-between">
-                <span className="text-[#556B7A]">Requested Role:</span>
-                <span className="font-bold text-[#123B4A] uppercase">{activePending.requested_account_type}</span>
+                <span className="text-[#4F6B7A] dark:text-[#8EB7C2]">Requested Role:</span>
+                <span className="font-extrabold text-[#008C95] dark:text-[#10BDB9] uppercase">
+                  {activePending.requested_account_type}
+                </span>
               </div>
               <div className="flex justify-between">
-                <span className="text-[#556B7A]">Status:</span>
-                <span className="font-bold text-[#D97706]">Pending Approval</span>
+                <span className="text-[#4F6B7A] dark:text-[#8EB7C2]">Status:</span>
+                <span className="font-extrabold text-[#FFB52E]">Pending Review</span>
               </div>
-            </div>
+            </AnimatedCard>
           </>
         ) : (
           <>
-            <div className="space-y-2">
-              <span className="text-[11px] font-bold text-[#123B4A] uppercase tracking-wider bg-[#E6F4F3] px-3 py-1 rounded-full">
-                Organization Membership Required
+            <div className="space-y-1.5">
+              <span className="inline-block text-[10px] font-extrabold text-[#006C78] dark:text-[#10BDB9] uppercase tracking-wider bg-[#DDF7F8] dark:bg-[#123341] px-3 py-1 rounded-full">
+                Workspace Onboarding
               </span>
-              <h1 className="text-xl font-black text-[#172B3A] tracking-tight">
-                No Organization Linked
+              <h1 className="text-xl font-black text-[#102B3B] dark:text-[#EBF9FA]">
+                No Active NGO Workspace Linked
               </h1>
-              <p className="text-xs text-[#556B7A] max-w-xs mx-auto leading-relaxed">
-                Your account is not linked to an organization yet. Please contact your NGO Administrator or accept an organization invitation.
+              <p className="text-xs text-[#4F6B7A] dark:text-[#8EB7C2] max-w-xs mx-auto leading-relaxed">
+                Submit a request to join an existing NGO, register your NGO for review, or accept an invitation.
               </p>
-              {user?.email && <p className="text-[11px] text-[#556B7A]">Signed in as {user.email}</p>}
+              {user?.email && (
+                <p className="text-[11px] font-semibold text-[#4F6B7A] dark:text-[#8EB7C2]">
+                  Signed in as {user.email}
+                </p>
+              )}
             </div>
 
-            <form onSubmit={handleRequestAccess} className="p-4 rounded-2xl bg-white border border-[#DCE4EA] shadow-card text-left text-xs space-y-3">
-              <p className="font-bold text-[#172B3A]">Request Access to Existing NGO</p>
-              {reqError && <div className="p-2 rounded-xl bg-[#FFE4E6] text-[#E11D48] font-semibold">{reqError}</div>}
-              {reqSuccess && <div className="p-2 rounded-xl bg-[#DCFCE7] text-[#16A34A] font-semibold">{reqSuccess}</div>}
-              <input
-                required
-                value={orgSlug}
-                onChange={(e) => setOrgSlug(e.target.value)}
-                placeholder="Organization Code / Slug (e.g. sri-seva)"
-                className="w-full h-10 rounded-xl border border-[#DCE4EA] bg-[#F5F7FA] px-3 text-xs"
-              />
-              <select
-                value={requestedRole}
-                onChange={(e) => setRequestedRole(e.target.value)}
-                className="w-full h-10 rounded-xl border border-[#DCE4EA] bg-[#F5F7FA] px-3 text-xs"
-              >
-                {PUBLIC_ACCOUNT_TYPES.map((t) => (
-                  <option key={t.id} value={t.id}>{t.name}</option>
-                ))}
-              </select>
-              <Button type="submit" disabled={submitting} className="w-full rounded-xl bg-[#123B4A] text-white font-bold text-xs flex items-center justify-center gap-1.5">
-                <Send className="h-3.5 w-3.5" />
-                {submitting ? "Submitting..." : "Submit Access Request"}
-              </Button>
-            </form>
+            <AnimatedCard className="p-4 text-left text-xs space-y-3">
+              <p className="font-extrabold text-[#102B3B] dark:text-[#EBF9FA]">
+                Request Access to Existing NGO
+              </p>
+              {reqError && (
+                <div className="p-2.5 rounded-xl bg-[#EF5350]/12 text-[#C62828] dark:text-[#FF8A80] font-semibold">
+                  {reqError}
+                </div>
+              )}
+              {reqSuccess && (
+                <div className="p-2.5 rounded-xl bg-[#4DBD75]/15 text-[#227D44] dark:text-[#7CE0A0] font-semibold">
+                  {reqSuccess}
+                </div>
+              )}
+              <form onSubmit={handleRequestAccess} className="space-y-2.5">
+                <AnimatedInput
+                  required
+                  value={orgSlug}
+                  onChange={(e) => setOrgSlug(e.target.value)}
+                  placeholder="NGO Workspace Slug (e.g. sri-seva)"
+                />
+                <select
+                  value={requestedRole}
+                  onChange={(e) => setRequestedRole(e.target.value)}
+                  className="w-full h-11 rounded-2xl border border-[#CBEAEC] dark:border-[#173B4B] bg-white dark:bg-[#0E2530] px-3.5 text-xs font-bold text-[#102B3B] dark:text-[#EBF9FA]"
+                >
+                  {PUBLIC_ACCOUNT_TYPES.map((t) => (
+                    <option key={t.id} value={t.id}>
+                      {t.name}
+                    </option>
+                  ))}
+                </select>
+                <AnimatedButton type="submit" variant="gradient" size="md" loading={submitting} className="w-full rounded-2xl text-xs">
+                  <Send className="h-3.5 w-3.5" />
+                  <span>{submitting ? "Submitting..." : "Submit Access Request"}</span>
+                </AnimatedButton>
+              </form>
+            </AnimatedCard>
           </>
         )}
 
-        <div className="p-3.5 rounded-2xl bg-[#E6F4F3]/60 border border-[#DCE4EA] text-left text-[11px] text-[#4C1D95] space-y-1">
-          <div className="font-bold flex items-center gap-1.5">
-            <ShieldCheck className="h-4 w-4 text-[#123B4A]" />
+        <div className="p-3.5 rounded-2xl bg-[#DDF7F8]/70 dark:bg-[#123341] border border-[#CBEAEC] dark:border-[#173B4B] text-left text-[11px] space-y-1">
+          <div className="font-extrabold text-[#006C78] dark:text-[#10BDB9] flex items-center gap-1.5">
+            <ShieldCheck className="h-4 w-4" />
             <span>Multi-Tenant Isolation Active</span>
           </div>
-          <p className="text-[#556B7A] leading-relaxed">
-            Workspace access and resident records remain locked until an NGO Administrator approves your membership or you accept a valid invitation.
+          <p className="text-[#4F6B7A] dark:text-[#8EB7C2] leading-relaxed">
+            Workspace access stays protected until an NGO Administrator approves your request or provisions your NGO workspace.
           </p>
         </div>
 
-        <div className="space-y-2.5 pt-1">
+        <div className="space-y-2">
           <Link href="/ngo-application" className="block">
-            <Button className="w-full rounded-2xl bg-[#123B4A] text-white text-xs font-bold">
+            <AnimatedButton variant="gradient" size="md" className="w-full rounded-2xl text-xs">
               Register Your Existing NGO
-            </Button>
+            </AnimatedButton>
           </Link>
-          <Link href="/application-status" className="block">
-            <Button variant="outline" className="w-full rounded-2xl text-xs font-bold">
-              Check NGO Application Status
-            </Button>
-          </Link>
-          <Link href="/accept-invitation" className="block">
-            <Button variant="outline" className="w-full rounded-2xl text-xs font-bold flex items-center justify-center gap-2">
-              <KeyRound className="h-4 w-4 text-[#123B4A]" />
-              Accept Organization Invitation
-            </Button>
-          </Link>
-          <Button
+          <div className="grid grid-cols-2 gap-2">
+            <Link href="/application-status" className="block">
+              <AnimatedButton variant="outline" size="sm" className="w-full rounded-2xl text-[11px]">
+                Application Status
+              </AnimatedButton>
+            </Link>
+            <Link href="/accept-invitation" className="block">
+              <AnimatedButton variant="outline" size="sm" className="w-full rounded-2xl text-[11px]">
+                <KeyRound className="h-3.5 w-3.5" />
+                <span>Accept Invite</span>
+              </AnimatedButton>
+            </Link>
+          </div>
+          <AnimatedButton
             type="button"
             variant="ghost"
+            size="sm"
             onClick={() => logout()}
-            className="w-full rounded-2xl text-xs font-bold text-[#E11D48] flex items-center justify-center gap-2"
+            className="w-full text-[#EF5350]"
           >
             <LogOut className="h-4 w-4" />
-            Sign Out
-          </Button>
+            <span>Sign Out</span>
+          </AnimatedButton>
         </div>
       </div>
 
-      <div className="text-[10px] text-[#556B7A]/70">ElderCare OS • Secure Onboarding</div>
+      <div className="relative z-10 text-center text-[10px] text-[#4F6B7A] dark:text-[#8EB7C2]">
+        ElderCare OS • Secure Onboarding
+      </div>
     </div>
   );
 }

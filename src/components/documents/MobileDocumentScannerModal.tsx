@@ -1,10 +1,12 @@
 "use client";
 
 import React, { useState, useRef } from "react";
+import { motion } from "framer-motion";
 import { Camera, Upload, RotateCw, Crop, Plus, CheckCircle2, AlertTriangle, RefreshCw } from "lucide-react";
 import { Modal } from "@/components/ui/modal";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { AnimatedProgress } from "@/components/motion/MotionPrimitives";
 
 interface PageItem {
   id: string;
@@ -180,8 +182,8 @@ export function MobileDocumentScannerModal({
     <Modal isOpen={isOpen} onClose={onClose} className="max-w-sm p-5 max-h-[90vh] overflow-y-auto">
       <div className="space-y-3">
         <div>
-          <h3 className="text-base font-black text-[#172B3A]">Mobile Document Scanner</h3>
-          <p className="text-[11px] text-[#556B7A]">
+          <h3 className="text-base font-black text-[#102B3B]">Mobile Document Scanner</h3>
+          <p className="text-[11px] text-[#4F6B7A]">
             Camera capture, multi-page scan, rotate/crop, malware scan &amp; OCR queue
           </p>
         </div>
@@ -193,9 +195,12 @@ export function MobileDocumentScannerModal({
           </div>
         )}
         {statusLabel && (
-          <div className="p-2.5 rounded-xl bg-[#E6F4F3] text-[#123B4A] text-xs font-semibold flex items-center gap-2">
-            {progress === 100 ? <CheckCircle2 className="h-4 w-4" /> : <RefreshCw className="h-3.5 w-3.5 animate-spin" />}
-            <span>{statusLabel} ({progress}%)</span>
+          <div className="p-3 rounded-2xl bg-[#DDF7F8] dark:bg-[#123341] text-[#006C78] dark:text-[#10BDB9] text-xs font-bold space-y-2">
+            <div className="flex items-center gap-2">
+              {progress === 100 ? <CheckCircle2 className="h-4 w-4 text-[#4DBD75]" /> : <RefreshCw className="h-3.5 w-3.5 animate-spin" />}
+              <span>{statusLabel} ({progress}%)</span>
+            </div>
+            <AnimatedProgress value={progress} max={100} />
           </div>
         )}
 
@@ -204,7 +209,7 @@ export function MobileDocumentScannerModal({
             <button
               type="button"
               onClick={() => cameraRef.current?.click()}
-              className="p-3 rounded-2xl bg-[#F5F7FA] border border-[#DCE4EA] flex flex-col items-center gap-1 text-xs font-bold text-[#123B4A]"
+              className="p-3 rounded-2xl bg-[#F5FCFD] border border-[#CBEAEC] flex flex-col items-center gap-1 text-xs font-bold text-[#008C95]"
             >
               <Camera className="h-5 w-5" />
               <span>Camera Capture</span>
@@ -212,7 +217,7 @@ export function MobileDocumentScannerModal({
             <button
               type="button"
               onClick={() => galleryRef.current?.click()}
-              className="p-3 rounded-2xl bg-[#F5F7FA] border border-[#DCE4EA] flex flex-col items-center gap-1 text-xs font-bold text-[#172B3A]"
+              className="p-3 rounded-2xl bg-[#F5FCFD] border border-[#CBEAEC] flex flex-col items-center gap-1 text-xs font-bold text-[#102B3B]"
             >
               <Upload className="h-5 w-5" />
               <span>Gallery / PDF</span>
@@ -238,47 +243,56 @@ export function MobileDocumentScannerModal({
 
           {pages.length > 0 && (
             <div className="space-y-2">
-              <div className="flex items-center justify-between text-[11px] font-bold text-[#556B7A]">
+              <div className="flex items-center justify-between text-[11px] font-bold text-[#4F6B7A]">
                 <span>Captured Pages ({pages.length})</span>
                 <button
                   type="button"
                   onClick={() => galleryRef.current?.click()}
-                  className="text-[#123B4A] flex items-center gap-1"
+                  className="text-[#008C95] flex items-center gap-1"
                 >
                   <Plus className="h-3 w-3" /> Add Page
                 </button>
               </div>
               <div className="space-y-2 max-h-48 overflow-y-auto">
                 {pages.map((p, i) => (
-                  <div key={p.id} className="p-2 rounded-2xl bg-[#F5F7FA] border border-[#DCE4EA] flex items-center justify-between gap-2">
-                    <div className="flex items-center gap-2 min-w-0">
+                  <div key={p.id} className="p-2 rounded-2xl bg-[#F5FCFD] border border-[#CBEAEC] flex items-center justify-between gap-2">
+                    <div className="flex items-center gap-2 min-w-0 relative overflow-hidden">
                       {p.previewUrl ? (
-                        <img
-                          src={p.previewUrl}
-                          alt={`Page ${i + 1}`}
-                          className="h-12 w-12 object-cover rounded-xl border border-[#DCE4EA]"
-                          style={{
-                            transform: `rotate(${p.rotation}deg) ${p.cropped ? "scale(0.88)" : ""}`,
-                          }}
-                        />
+                        <div className="relative h-12 w-12 rounded-xl overflow-hidden shrink-0 border border-[#CBEAEC]">
+                          <img
+                            src={p.previewUrl}
+                            alt={`Page ${i + 1}`}
+                            className="h-12 w-12 object-cover"
+                            style={{
+                              transform: `rotate(${p.rotation}deg) ${p.cropped ? "scale(0.88)" : ""}`,
+                            }}
+                          />
+                          {submitting && (
+                            <motion.div
+                              animate={{ y: [0, 44, 0] }}
+                              transition={{ duration: 1.4, repeat: Infinity, ease: "easeInOut" }}
+                              className="absolute inset-x-0 top-0 h-0.5 bg-[#10BDB9] shadow-glow"
+                            />
+                          )}
+                        </div>
                       ) : (
-                        <div className="h-12 w-12 rounded-xl bg-[#E6F4F3] flex items-center justify-center text-[10px] font-black text-[#123B4A]">
+                        <div className="h-12 w-12 rounded-xl bg-[#DDF7F8] flex items-center justify-center text-[10px] font-black text-[#008C95]">
                           PDF
                         </div>
                       )}
                       <div className="min-w-0">
-                        <p className="text-xs font-bold text-[#172B3A] truncate">Page {i + 1}: {p.file.name}</p>
-                        <p className="text-[10px] text-[#556B7A]">
+                        <p className="text-xs font-bold text-[#102B3B] truncate">Page {i + 1}: {p.file.name}</p>
+                        <p className="text-[10px] text-[#4F6B7A]">
                           {p.rotation}° {p.cropped ? "• Margin Cropped" : ""}
                         </p>
                       </div>
                     </div>
                     {p.previewUrl && (
                       <div className="flex gap-1">
-                        <button type="button" onClick={() => rotatePage(p.id)} className="p-1.5 rounded-lg bg-white border border-[#DCE4EA]" title="Rotate 90°">
-                          <RotateCw className="h-3.5 w-3.5 text-[#123B4A]" />
+                        <button type="button" onClick={() => rotatePage(p.id)} className="p-1.5 rounded-lg bg-white border border-[#CBEAEC]" title="Rotate 90°">
+                          <RotateCw className="h-3.5 w-3.5 text-[#008C95]" />
                         </button>
-                        <button type="button" onClick={() => toggleCrop(p.id)} className={`p-1.5 rounded-lg border ${p.cropped ? "bg-[#123B4A] text-white border-[#123B4A]" : "bg-white text-[#172B3A] border-[#DCE4EA]"}`} title="Margin Crop">
+                        <button type="button" onClick={() => toggleCrop(p.id)} className={`p-1.5 rounded-lg border ${p.cropped ? "bg-[#008C95] text-white border-[#008C95]" : "bg-white text-[#102B3B] border-[#CBEAEC]"}`} title="Margin Crop">
                           <Crop className="h-3.5 w-3.5" />
                         </button>
                       </div>
@@ -292,7 +306,7 @@ export function MobileDocumentScannerModal({
           <Input placeholder="Document Title" value={title} onChange={(e) => setTitle(e.target.value)} />
 
           <div className="grid grid-cols-2 gap-2">
-            <select value={category} onChange={(e) => setCategory(e.target.value)} className="h-9 rounded-xl border border-[#DCE4EA] bg-[#F5F7FA] px-2 text-xs">
+            <select value={category} onChange={(e) => setCategory(e.target.value)} className="h-9 rounded-xl border border-[#CBEAEC] bg-[#F5FCFD] px-2 text-xs">
               <option value="admission">Admission / Form</option>
               <option value="medical">Medical / Rx</option>
               <option value="identity">Identity Proof</option>
@@ -300,7 +314,7 @@ export function MobileDocumentScannerModal({
               <option value="rescue">Rescue Record</option>
               <option value="general">Other</option>
             </select>
-            <select value={residentId} onChange={(e) => setResidentId(e.target.value)} className="h-9 rounded-xl border border-[#DCE4EA] bg-[#F5F7FA] px-2 text-xs">
+            <select value={residentId} onChange={(e) => setResidentId(e.target.value)} className="h-9 rounded-xl border border-[#CBEAEC] bg-[#F5FCFD] px-2 text-xs">
               <option value="">Org-wide / No Resident</option>
               {residents.map((r) => (
                 <option key={r.id} value={r.id}>{r.full_name}</option>
@@ -308,12 +322,12 @@ export function MobileDocumentScannerModal({
             </select>
           </div>
 
-          <label className="flex items-center gap-2 text-xs font-semibold text-[#172B3A]">
+          <label className="flex items-center gap-2 text-xs font-semibold text-[#102B3B]">
             <input type="checkbox" checked={sendToAi} onChange={(e) => setSendToAi(e.target.checked)} />
             Auto-queue for OCR &amp; AI Extraction Review
           </label>
 
-          <Button type="submit" disabled={submitting} className="w-full h-11 rounded-2xl bg-[#123B4A] text-white font-bold text-xs">
+          <Button type="submit" disabled={submitting} className="w-full h-11 rounded-2xl bg-[#008C95] text-white font-bold text-xs">
             {submitting ? "Scanning & Uploading..." : error ? "Retry Upload & Scan" : "Upload, Scan & Process"}
           </Button>
         </form>

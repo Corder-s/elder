@@ -8,7 +8,7 @@ import { ToastProvider } from "@/components/ui/toast";
 const inter = Inter({ subsets: ["latin"] });
 
 export const viewport: Viewport = {
-  themeColor: "#123B4A",
+  themeColor: "#008C95",
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,

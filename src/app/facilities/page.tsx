@@ -88,16 +88,16 @@ export default function FacilitiesPage() {
       <div className="space-y-4">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <Link href="/" className="flex h-9 w-9 items-center justify-center rounded-xl bg-white border border-[#DCE4EA] text-[#172B3A]">
+            <Link href="/" className="flex h-9 w-9 items-center justify-center rounded-xl bg-white border border-[#CBEAEC] text-[#102B3B]">
               <ArrowLeft className="h-4 w-4" />
             </Link>
             <div>
-              <h1 className="text-lg font-black text-[#172B3A]">Rooms &amp; Beds</h1>
-              <p className="text-[11px] text-[#556B7A]">Live accommodation &amp; occupancy</p>
+              <h1 className="text-lg font-black text-[#102B3B]">Rooms &amp; Beds</h1>
+              <p className="text-[11px] text-[#4F6B7A]">Live accommodation &amp; occupancy</p>
             </div>
           </div>
           {hasPermission("facility:manage") && (
-            <Button size="sm" onClick={() => setOpenAddRoom(true)} className="bg-[#123B4A] text-white text-xs h-9 rounded-xl font-bold px-3 flex items-center gap-1">
+            <Button size="sm" onClick={() => setOpenAddRoom(true)} className="bg-[#008C95] text-white text-xs h-9 rounded-xl font-bold px-3 flex items-center gap-1">
               <Plus className="h-4 w-4" /> Add Room
             </Button>
           )}
@@ -111,16 +111,16 @@ export default function FacilitiesPage() {
         )}
 
         <div className="grid grid-cols-3 gap-2 text-center">
-          <div className="p-3 rounded-2xl bg-white border border-[#DCE4EA] shadow-card">
-            <p className="text-[10px] font-bold uppercase text-[#556B7A]">Total Beds</p>
-            <p className="text-xl font-black text-[#172B3A]">{stats.totalBeds ?? 0}</p>
+          <div className="p-3 rounded-2xl bg-white border border-[#CBEAEC] shadow-card">
+            <p className="text-[10px] font-bold uppercase text-[#4F6B7A]">Total Beds</p>
+            <p className="text-xl font-black text-[#102B3B]">{stats.totalBeds ?? 0}</p>
           </div>
-          <div className="p-3 rounded-2xl bg-white border border-[#DCE4EA] shadow-card">
-            <p className="text-[10px] font-bold uppercase text-[#556B7A]">Occupied</p>
-            <p className="text-xl font-black text-[#123B4A]">{stats.occupiedBeds ?? 0}</p>
+          <div className="p-3 rounded-2xl bg-white border border-[#CBEAEC] shadow-card">
+            <p className="text-[10px] font-bold uppercase text-[#4F6B7A]">Occupied</p>
+            <p className="text-xl font-black text-[#008C95]">{stats.occupiedBeds ?? 0}</p>
           </div>
-          <div className="p-3 rounded-2xl bg-white border border-[#DCE4EA] shadow-card">
-            <p className="text-[10px] font-bold uppercase text-[#556B7A]">Available</p>
+          <div className="p-3 rounded-2xl bg-white border border-[#CBEAEC] shadow-card">
+            <p className="text-[10px] font-bold uppercase text-[#4F6B7A]">Available</p>
             <p className="text-xl font-black text-[#16A34A]">{stats.availableBeds ?? 0}</p>
           </div>
         </div>
@@ -129,28 +129,28 @@ export default function FacilitiesPage() {
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
           placeholder="Search room number or ward..."
-          icon={<Search className="h-4 w-4 text-[#556B7A]" />}
-          className="h-11 rounded-2xl bg-white border-[#DCE4EA] text-xs"
+          icon={<Search className="h-4 w-4 text-[#4F6B7A]" />}
+          className="h-11 rounded-2xl bg-white border-[#CBEAEC] text-xs"
         />
 
         {loading ? (
-          <div className="p-6 rounded-3xl bg-white border border-[#DCE4EA] text-center text-xs text-[#556B7A]">Loading rooms &amp; beds...</div>
+          <div className="p-6 rounded-3xl bg-white border border-[#CBEAEC] text-center text-xs text-[#4F6B7A]">Loading rooms &amp; beds...</div>
         ) : filteredRooms.length === 0 ? (
-          <div className="p-6 rounded-3xl bg-white border border-[#DCE4EA] text-center text-xs text-[#556B7A]">No rooms configured yet.</div>
+          <div className="p-6 rounded-3xl bg-white border border-[#CBEAEC] text-center text-xs text-[#4F6B7A]">No rooms configured yet.</div>
         ) : (
           <div className="space-y-3">
             {filteredRooms.map((rm) => {
               const roomBeds = beds.filter((b) => b.room_id === rm.id);
               return (
-                <div key={rm.id} className="p-4 rounded-3xl bg-white border border-[#DCE4EA] shadow-card space-y-2.5">
+                <div key={rm.id} className="p-4 rounded-3xl bg-white border border-[#CBEAEC] shadow-card space-y-2.5">
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2.5">
-                      <div className="h-10 w-10 rounded-2xl bg-[#E6F4F3] text-[#123B4A] flex items-center justify-center">
+                      <div className="h-10 w-10 rounded-2xl bg-[#DDF7F8] text-[#008C95] flex items-center justify-center">
                         <Building2 className="h-5 w-5" />
                       </div>
                       <div>
-                        <p className="text-xs font-black text-[#172B3A]">Room {rm.room_number} • {rm.ward_name}</p>
-                        <p className="text-[10px] text-[#556B7A]">{rm.branch_name || "Main Facility"}</p>
+                        <p className="text-xs font-black text-[#102B3B]">Room {rm.room_number} • {rm.ward_name}</p>
+                        <p className="text-[10px] text-[#4F6B7A]">{rm.branch_name || "Main Facility"}</p>
                       </div>
                     </div>
                     <Badge variant="purple" className="text-[10px]">{roomBeds.length} Beds</Badge>
@@ -161,7 +161,7 @@ export default function FacilitiesPage() {
                         key={b.id}
                         className={`px-2.5 py-1 rounded-xl text-[10px] font-bold flex items-center gap-1 border ${
                           b.current_resident_id
-                            ? "bg-[#E6F4F3] text-[#0E2E3A] border-[#DDD6FE]"
+                            ? "bg-[#DDF7F8] text-[#006C78] border-[#CBEAEC]"
                             : "bg-[#DCFCE7] text-[#166534] border-[#BBF7D0]"
                         }`}
                       >
@@ -181,7 +181,7 @@ export default function FacilitiesPage() {
             <Input required placeholder="Room Number (e.g. 101)" value={newRoom.roomNumber} onChange={(e) => setNewRoom({ ...newRoom, roomNumber: e.target.value })} />
             <Input required placeholder="Ward Name (e.g. Sunrise Ward)" value={newRoom.wardName} onChange={(e) => setNewRoom({ ...newRoom, wardName: e.target.value })} />
             <Input required type="number" min="1" max="10" placeholder="Number of Beds" value={newRoom.totalBeds} onChange={(e) => setNewRoom({ ...newRoom, totalBeds: e.target.value })} />
-            <Button type="submit" className="w-full h-11 rounded-2xl bg-[#123B4A] text-white font-bold text-xs">Save Room &amp; Generate Beds</Button>
+            <Button type="submit" className="w-full h-11 rounded-2xl bg-[#008C95] text-white font-bold text-xs">Save Room &amp; Generate Beds</Button>
           </form>
         </Modal>
       </div>

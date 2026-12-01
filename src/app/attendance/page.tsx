@@ -68,19 +68,19 @@ export default function AttendancePage() {
       <div className="space-y-4">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <Link href="/" className="flex h-9 w-9 items-center justify-center rounded-xl bg-white border border-[#DCE4EA] text-[#172B3A]">
+            <Link href="/" className="flex h-9 w-9 items-center justify-center rounded-xl bg-white border border-[#CBEAEC] text-[#102B3B]">
               <ArrowLeft className="h-4 w-4" />
             </Link>
             <div>
-              <h1 className="text-lg font-black text-[#172B3A]">Resident Roll Call</h1>
-              <p className="text-[11px] text-[#556B7A]">Live daily attendance synced to PostgreSQL</p>
+              <h1 className="text-lg font-black text-[#102B3B]">Resident Roll Call</h1>
+              <p className="text-[11px] text-[#4F6B7A]">Live daily attendance synced to PostgreSQL</p>
             </div>
           </div>
           <input
             type="date"
             value={date}
             onChange={(e) => setDate(e.target.value)}
-            className="h-9 rounded-xl border border-[#DCE4EA] bg-white px-2.5 text-xs font-bold text-[#172B3A]"
+            className="h-9 rounded-xl border border-[#CBEAEC] bg-white px-2.5 text-xs font-bold text-[#102B3B]"
           />
         </div>
 
@@ -92,16 +92,16 @@ export default function AttendancePage() {
         )}
 
         <div className="grid grid-cols-2 gap-3 text-xs">
-          <div className="p-3.5 rounded-2xl bg-white border border-[#DCE4EA] shadow-card">
-            <span className="text-[10px] font-bold uppercase text-[#556B7A]">Marked Present</span>
+          <div className="p-3.5 rounded-2xl bg-white border border-[#CBEAEC] shadow-card">
+            <span className="text-[10px] font-bold uppercase text-[#4F6B7A]">Marked Present</span>
             <p className="text-xl font-black text-[#16A34A] mt-0.5">{presentCount} / {rows.length}</p>
           </div>
-          <div className="p-3.5 rounded-2xl bg-white border border-[#DCE4EA] shadow-card flex items-center justify-between">
+          <div className="p-3.5 rounded-2xl bg-white border border-[#CBEAEC] shadow-card flex items-center justify-between">
             <div>
-              <span className="text-[10px] font-bold uppercase text-[#556B7A]">Selected Date</span>
-              <p className="text-sm font-black text-[#172B3A] mt-0.5">{date}</p>
+              <span className="text-[10px] font-bold uppercase text-[#4F6B7A]">Selected Date</span>
+              <p className="text-sm font-black text-[#102B3B] mt-0.5">{date}</p>
             </div>
-            <CalendarCheck2 className="h-6 w-6 text-[#123B4A]" />
+            <CalendarCheck2 className="h-6 w-6 text-[#008C95]" />
           </div>
         </div>
 
@@ -109,24 +109,24 @@ export default function AttendancePage() {
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
           placeholder="Search resident name..."
-          icon={<Search className="h-4 w-4 text-[#556B7A]" />}
-          className="h-11 rounded-2xl bg-white border-[#DCE4EA] text-xs"
+          icon={<Search className="h-4 w-4 text-[#4F6B7A]" />}
+          className="h-11 rounded-2xl bg-white border-[#CBEAEC] text-xs"
         />
 
         {loading ? (
-          <div className="p-6 rounded-3xl bg-white border border-[#DCE4EA] text-center text-xs text-[#556B7A]">Loading roll call...</div>
+          <div className="p-6 rounded-3xl bg-white border border-[#CBEAEC] text-center text-xs text-[#4F6B7A]">Loading roll call...</div>
         ) : rows.length === 0 ? (
-          <div className="p-6 rounded-3xl bg-white border border-[#DCE4EA] text-center text-xs text-[#556B7A]">No active residents found.</div>
+          <div className="p-6 rounded-3xl bg-white border border-[#CBEAEC] text-center text-xs text-[#4F6B7A]">No active residents found.</div>
         ) : (
           <div className="space-y-2.5">
             {rows.map((r) => {
               const entry = attByResident.get(r.id);
               const status = entry?.status || "unmarked";
               return (
-                <div key={r.id} className="p-3.5 rounded-2xl bg-white border border-[#DCE4EA] shadow-card flex items-center justify-between gap-2">
+                <div key={r.id} className="p-3.5 rounded-2xl bg-white border border-[#CBEAEC] shadow-card flex items-center justify-between gap-2">
                   <div>
-                    <p className="text-xs font-black text-[#172B3A]">{r.full_name}</p>
-                    <p className="text-[10px] text-[#556B7A]">
+                    <p className="text-xs font-black text-[#102B3B]">{r.full_name}</p>
+                    <p className="text-[10px] text-[#4F6B7A]">
                       {r.resident_number} {r.room_number ? `• Room ${r.room_number}` : ""}
                     </p>
                   </div>
@@ -139,7 +139,7 @@ export default function AttendancePage() {
                           className={`px-2.5 py-1 rounded-xl text-[10px] font-bold flex items-center gap-1 border ${
                             status === "present"
                               ? "bg-[#16A34A] text-white border-[#16A34A]"
-                              : "bg-[#F5F7FA] text-[#556B7A] border-[#DCE4EA]"
+                              : "bg-[#F5FCFD] text-[#4F6B7A] border-[#CBEAEC]"
                           }`}
                         >
                           <CheckCircle2 className="h-3 w-3" /> Present
@@ -150,7 +150,7 @@ export default function AttendancePage() {
                           className={`px-2.5 py-1 rounded-xl text-[10px] font-bold border ${
                             status === "hospitalized"
                               ? "bg-[#EA580C] text-white border-[#EA580C]"
-                              : "bg-[#F5F7FA] text-[#556B7A] border-[#DCE4EA]"
+                              : "bg-[#F5FCFD] text-[#4F6B7A] border-[#CBEAEC]"
                           }`}
                         >
                           Hospital

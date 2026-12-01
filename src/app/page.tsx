@@ -11,6 +11,7 @@ import { AccountantDashboard } from "@/components/dashboards/AccountantDashboard
 import { StaffDashboard } from "@/components/dashboards/StaffDashboard";
 import { VolunteerDashboard } from "@/components/dashboards/VolunteerDashboard";
 import { FamilyDashboard } from "@/components/dashboards/FamilyDashboard";
+import { SplashScreen } from "@/components/brand/SplashScreen";
 import { Building2, Shield } from "lucide-react";
 
 export default function HomePage() {
@@ -30,7 +31,7 @@ export default function HomePage() {
   useEffect(() => {
     if (isLoading) return;
     if (!isAuthenticated) {
-      router.replace("/login");
+      router.replace("/welcome");
       return;
     }
     if (isPlatformAdmin) {
@@ -43,15 +44,7 @@ export default function HomePage() {
   }, [isLoading, isAuthenticated, isPlatformAdmin, activeOrgId, router]);
 
   if (isLoading || !isAuthenticated || isPlatformAdmin || !activeOrgId) {
-    return (
-      <div className="min-h-screen bg-[#F5F7FA] flex items-center justify-center p-6">
-        <div className="w-full max-w-md space-y-3 animate-pulse">
-          <div className="h-10 rounded-2xl bg-[#DCE4EA]" />
-          <div className="h-32 rounded-3xl bg-white border border-[#DCE4EA]" />
-          <div className="h-48 rounded-3xl bg-white border border-[#DCE4EA]" />
-        </div>
-      </div>
-    );
+    return <SplashScreen />;
   }
 
   const renderDashboard = () => {
@@ -77,32 +70,31 @@ export default function HomePage() {
   return (
     <AppShell>
       <div className="space-y-4">
-        <div className="flex items-center justify-between gap-2 px-3 py-2 rounded-2xl bg-white border border-[#DCE4EA] text-xs">
+        <div className="flex items-center justify-between gap-2 px-4 py-2.5 rounded-2xl bg-white dark:bg-[#0E2530] border border-[#CBEAEC] dark:border-[#173B4B] shadow-card text-xs">
           <div className="flex items-center gap-2 min-w-0">
-            <Shield className="h-3.5 w-3.5 text-[#123B4A] shrink-0" />
-            <span className="font-bold text-[#172B3A] truncate">
-              {activeOrgName || user?.displayName}
-            </span>
-            <span className="px-2 py-0.5 rounded-full bg-[#E6F4F3] text-[#123B4A] text-[10px] font-bold uppercase">
-              {currentRole.replace("_", " ")}
+            <Building2 className="h-4 w-4 text-[#008C95] dark:text-[#10BDB9] shrink-0" />
+            <span className="font-extrabold text-[#102B3B] dark:text-[#EBF9FA] truncate">
+              {activeOrgName || user?.organizationId}
             </span>
           </div>
-
-          {memberships.length > 1 && (
-            <div className="flex items-center gap-1.5">
-              <Building2 className="h-3.5 w-3.5 text-[#556B7A]" />
-              <select
-                value={activeOrgId}
-                onChange={(e) => switchWorkspace(e.target.value)}
-                className="text-[11px] font-bold text-[#123B4A] bg-transparent focus:outline-none"
-              >
-                {memberships.map((m) => (
-                  <option key={m.organizationId} value={m.organizationId}>
-                    {m.organizationName}
-                  </option>
-                ))}
-              </select>
-            </div>
+          {memberships.length > 1 ? (
+            <select
+              aria-label="Switch active workspace"
+              value={activeOrgId}
+              onChange={(e) => switchWorkspace(e.target.value)}
+              className="px-2.5 py-1 rounded-xl border border-[#CBEAEC] dark:border-[#173B4B] bg-[#F5FCFD] dark:bg-[#123341] font-bold text-[#008C95] dark:text-[#10BDB9] text-[11px]"
+            >
+              {memberships.map((m) => (
+                <option key={m.organizationId} value={m.organizationId}>
+                  {m.organizationName} ({m.roleName})
+                </option>
+              ))}
+            </select>
+          ) : (
+            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#DDF7F8] dark:bg-[#123341] text-[#006C78] dark:text-[#10BDB9] font-bold text-[10px]">
+              <Shield className="h-3 w-3" />
+              <span>{memberships[0]?.roleName || currentRole}</span>
+            </span>
           )}
         </div>
 

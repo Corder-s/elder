@@ -17,7 +17,7 @@ export default function PlatformPaymentsPage() {
   return (
     <PlatformShell title="Payments & Webhooks" subtitle="Razorpay test-mode transactions & webhook audit log">
       {loading ? (
-        <div className="p-6 rounded-2xl bg-[#181339] border border-teal-900/40 text-xs text-teal-300">
+        <div className="p-6 rounded-2xl bg-[#123341] border border-teal-900/40 text-xs text-teal-300">
           Loading payment records...
         </div>
       ) : (
@@ -25,7 +25,7 @@ export default function PlatformPaymentsPage() {
           <div className="space-y-3">
             <h2 className="text-sm font-bold text-white">Subscription Payments</h2>
             {(data.payments || []).map((p: any) => (
-              <div key={p.id} className="p-4 rounded-2xl bg-[#181339] border border-teal-900/40 flex justify-between items-center">
+              <div key={p.id} className="p-4 rounded-2xl bg-[#123341] border border-teal-900/40 flex justify-between items-center">
                 <div>
                   <p className="text-xs font-bold text-white">
                     {p.organization_name || "NGO"} — ₹{Number(p.amount).toLocaleString("en-IN")}
@@ -44,7 +44,7 @@ export default function PlatformPaymentsPage() {
           <div className="space-y-3">
             <h2 className="text-sm font-bold text-white">Webhook Events</h2>
             {(data.webhooks || []).map((w: any) => (
-              <div key={w.id} className="p-4 rounded-2xl bg-[#181339] border border-teal-900/40 flex justify-between items-center">
+              <div key={w.id} className="p-4 rounded-2xl bg-[#123341] border border-teal-900/40 flex justify-between items-center">
                 <div>
                   <p className="text-xs font-bold text-white">{w.event_type}</p>
                   <p className="text-[11px] text-teal-300 font-mono">{w.event_id}</p>

@@ -234,12 +234,12 @@ export default function WorkspaceSetupWizardPage() {
       <div className="space-y-4">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <Link href="/" className="h-9 w-9 rounded-xl bg-white border border-[#DCE4EA] flex items-center justify-center">
-              <ArrowLeft className="h-4 w-4 text-[#172B3A]" />
+            <Link href="/" className="h-9 w-9 rounded-xl bg-white border border-[#CBEAEC] flex items-center justify-center">
+              <ArrowLeft className="h-4 w-4 text-[#102B3B]" />
             </Link>
             <div>
-              <h1 className="text-lg font-black text-[#172B3A]">NGO Workspace Setup Wizard</h1>
-              <p className="text-[11px] text-[#556B7A]">
+              <h1 className="text-lg font-black text-[#102B3B]">NGO Workspace Setup Wizard</h1>
+              <p className="text-[11px] text-[#4F6B7A]">
                 {setupData?.organization?.name || "Workspace"} • {completedSteps.length}/6 stages configured
               </p>
             </div>
@@ -262,10 +262,10 @@ export default function WorkspaceSetupWizardPage() {
                 }}
                 className={`px-3 py-2 rounded-2xl text-[11px] font-bold whitespace-nowrap flex items-center gap-1.5 border ${
                   active
-                    ? "bg-[#123B4A] text-white border-[#123B4A]"
+                    ? "bg-[#008C95] text-white border-[#008C95]"
                     : done
                     ? "bg-[#DCFCE7] text-[#16A34A] border-[#BBF7D0]"
-                    : "bg-white text-[#556B7A] border-[#DCE4EA]"
+                    : "bg-white text-[#4F6B7A] border-[#CBEAEC]"
                 }`}
               >
                 <Icon className="h-3.5 w-3.5" />
@@ -279,20 +279,20 @@ export default function WorkspaceSetupWizardPage() {
         {msg && <div className="p-3 rounded-2xl bg-[#DCFCE7] text-[#16A34A] text-xs font-semibold">{msg}</div>}
 
         {loading ? (
-          <div className="p-6 rounded-3xl bg-white border border-[#DCE4EA] text-xs text-[#556B7A]">
+          <div className="p-6 rounded-3xl bg-white border border-[#CBEAEC] text-xs text-[#4F6B7A]">
             Loading setup state...
           </div>
         ) : (
-          <div className="p-5 rounded-3xl bg-white border border-[#DCE4EA] shadow-card space-y-4 text-xs">
+          <div className="p-5 rounded-3xl bg-white border border-[#CBEAEC] shadow-card space-y-4 text-xs">
             {activeIdx === 0 && (
               <div className="space-y-3">
-                <h2 className="text-sm font-black text-[#172B3A]">1. Verified Organization Profile</h2>
-                <div className="p-3.5 rounded-2xl bg-[#F5F7FA] border border-[#DCE4EA] space-y-1">
+                <h2 className="text-sm font-black text-[#102B3B]">1. Verified Organization Profile</h2>
+                <div className="p-3.5 rounded-2xl bg-[#F5FCFD] border border-[#CBEAEC] space-y-1">
                   <p><strong>Organization:</strong> {setupData?.organization?.name}</p>
                   <p><strong>Registration #:</strong> {setupData?.organization?.registration_number || "-"}</p>
                   <p><strong>Location:</strong> {setupData?.organization?.city}, {setupData?.organization?.state}</p>
                 </div>
-                <Button onClick={() => markStepAndNext("profile")} className="w-full rounded-2xl bg-[#123B4A] text-white font-bold text-xs">
+                <Button onClick={() => markStepAndNext("profile")} className="w-full rounded-2xl bg-[#008C95] text-white font-bold text-xs">
                   Confirm Profile &amp; Continue →
                 </Button>
               </div>
@@ -300,12 +300,12 @@ export default function WorkspaceSetupWizardPage() {
 
             {activeIdx === 1 && (
               <form onSubmit={handleAddBranch} className="space-y-3">
-                <h2 className="text-sm font-black text-[#172B3A]">2. Configure Branches ({(setupData?.branches || []).length})</h2>
-                <input required placeholder="Branch Name" value={branchForm.name} onChange={(e) => setBranchForm({ ...branchForm, name: e.target.value })} className="w-full h-10 rounded-xl border border-[#DCE4EA] bg-[#F5F7FA] px-3" />
-                <input required placeholder="Branch Code (e.g. BR-02)" value={branchForm.code} onChange={(e) => setBranchForm({ ...branchForm, code: e.target.value })} className="w-full h-10 rounded-xl border border-[#DCE4EA] bg-[#F5F7FA] px-3" />
-                <input placeholder="Branch Address" value={branchForm.address} onChange={(e) => setBranchForm({ ...branchForm, address: e.target.value })} className="w-full h-10 rounded-xl border border-[#DCE4EA] bg-[#F5F7FA] px-3" />
+                <h2 className="text-sm font-black text-[#102B3B]">2. Configure Branches ({(setupData?.branches || []).length})</h2>
+                <input required placeholder="Branch Name" value={branchForm.name} onChange={(e) => setBranchForm({ ...branchForm, name: e.target.value })} className="w-full h-10 rounded-xl border border-[#CBEAEC] bg-[#F5FCFD] px-3" />
+                <input required placeholder="Branch Code (e.g. BR-02)" value={branchForm.code} onChange={(e) => setBranchForm({ ...branchForm, code: e.target.value })} className="w-full h-10 rounded-xl border border-[#CBEAEC] bg-[#F5FCFD] px-3" />
+                <input placeholder="Branch Address" value={branchForm.address} onChange={(e) => setBranchForm({ ...branchForm, address: e.target.value })} className="w-full h-10 rounded-xl border border-[#CBEAEC] bg-[#F5FCFD] px-3" />
                 <div className="flex gap-2">
-                  <Button type="submit" disabled={saving} className="flex-1 rounded-xl bg-[#123B4A] text-white font-bold text-xs">Add Branch</Button>
+                  <Button type="submit" disabled={saving} className="flex-1 rounded-xl bg-[#008C95] text-white font-bold text-xs">Add Branch</Button>
                   <Button type="button" variant="outline" onClick={() => markStepAndNext("branches")} className="rounded-xl text-xs font-bold">Skip / Next</Button>
                 </div>
               </form>
@@ -313,14 +313,14 @@ export default function WorkspaceSetupWizardPage() {
 
             {activeIdx === 2 && (
               <form onSubmit={handleAddRoom} className="space-y-3">
-                <h2 className="text-sm font-black text-[#172B3A]">
+                <h2 className="text-sm font-black text-[#102B3B]">
                   3. Setup Rooms &amp; Beds ({setupData?.counts?.rooms_count || 0} rooms, {setupData?.counts?.beds_count || 0} beds)
                 </h2>
-                <input required placeholder="Room Number (e.g. 101)" value={roomForm.roomNumber} onChange={(e) => setRoomForm({ ...roomForm, roomNumber: e.target.value })} className="w-full h-10 rounded-xl border border-[#DCE4EA] bg-[#F5F7FA] px-3" />
-                <input placeholder="Ward Name" value={roomForm.wardName} onChange={(e) => setRoomForm({ ...roomForm, wardName: e.target.value })} className="w-full h-10 rounded-xl border border-[#DCE4EA] bg-[#F5F7FA] px-3" />
-                <input type="number" min="1" placeholder="Total Beds" value={roomForm.totalBeds} onChange={(e) => setRoomForm({ ...roomForm, totalBeds: e.target.value })} className="w-full h-10 rounded-xl border border-[#DCE4EA] bg-[#F5F7FA] px-3" />
+                <input required placeholder="Room Number (e.g. 101)" value={roomForm.roomNumber} onChange={(e) => setRoomForm({ ...roomForm, roomNumber: e.target.value })} className="w-full h-10 rounded-xl border border-[#CBEAEC] bg-[#F5FCFD] px-3" />
+                <input placeholder="Ward Name" value={roomForm.wardName} onChange={(e) => setRoomForm({ ...roomForm, wardName: e.target.value })} className="w-full h-10 rounded-xl border border-[#CBEAEC] bg-[#F5FCFD] px-3" />
+                <input type="number" min="1" placeholder="Total Beds" value={roomForm.totalBeds} onChange={(e) => setRoomForm({ ...roomForm, totalBeds: e.target.value })} className="w-full h-10 rounded-xl border border-[#CBEAEC] bg-[#F5FCFD] px-3" />
                 <div className="flex gap-2">
-                  <Button type="submit" disabled={saving} className="flex-1 rounded-xl bg-[#123B4A] text-white font-bold text-xs">Create Room &amp; Beds</Button>
+                  <Button type="submit" disabled={saving} className="flex-1 rounded-xl bg-[#008C95] text-white font-bold text-xs">Create Room &amp; Beds</Button>
                   <Button type="button" variant="outline" onClick={() => markStepAndNext("facilities")} className="rounded-xl text-xs font-bold">Next</Button>
                 </div>
               </form>
@@ -328,11 +328,11 @@ export default function WorkspaceSetupWizardPage() {
 
             {activeIdx === 3 && (
               <form onSubmit={handleAddDept} className="space-y-3">
-                <h2 className="text-sm font-black text-[#172B3A]">4. Departments ({(setupData?.departments || []).length})</h2>
-                <input required placeholder="Department Name (e.g. Geriatric Care)" value={deptForm.name} onChange={(e) => setDeptForm({ ...deptForm, name: e.target.value })} className="w-full h-10 rounded-xl border border-[#DCE4EA] bg-[#F5F7FA] px-3" />
-                <input placeholder="Code (e.g. MED)" value={deptForm.code} onChange={(e) => setDeptForm({ ...deptForm, code: e.target.value })} className="w-full h-10 rounded-xl border border-[#DCE4EA] bg-[#F5F7FA] px-3" />
+                <h2 className="text-sm font-black text-[#102B3B]">4. Departments ({(setupData?.departments || []).length})</h2>
+                <input required placeholder="Department Name (e.g. Geriatric Care)" value={deptForm.name} onChange={(e) => setDeptForm({ ...deptForm, name: e.target.value })} className="w-full h-10 rounded-xl border border-[#CBEAEC] bg-[#F5FCFD] px-3" />
+                <input placeholder="Code (e.g. MED)" value={deptForm.code} onChange={(e) => setDeptForm({ ...deptForm, code: e.target.value })} className="w-full h-10 rounded-xl border border-[#CBEAEC] bg-[#F5FCFD] px-3" />
                 <div className="flex gap-2">
-                  <Button type="submit" disabled={saving} className="flex-1 rounded-xl bg-[#123B4A] text-white font-bold text-xs">Add Department</Button>
+                  <Button type="submit" disabled={saving} className="flex-1 rounded-xl bg-[#008C95] text-white font-bold text-xs">Add Department</Button>
                   <Button type="button" variant="outline" onClick={() => markStepAndNext("departments")} className="rounded-xl text-xs font-bold">Next</Button>
                 </div>
               </form>
@@ -340,16 +340,16 @@ export default function WorkspaceSetupWizardPage() {
 
             {activeIdx === 4 && (
               <form onSubmit={handleInviteStaff} className="space-y-3">
-                <h2 className="text-sm font-black text-[#172B3A]">5. Invite Staff &amp; Assign Roles</h2>
-                <input placeholder="Employee Name" value={inviteForm.name} onChange={(e) => setInviteForm({ ...inviteForm, name: e.target.value })} className="w-full h-10 rounded-xl border border-[#DCE4EA] bg-[#F5F7FA] px-3" />
-                <input required type="email" placeholder="Employee Email *" value={inviteForm.email} onChange={(e) => setInviteForm({ ...inviteForm, email: e.target.value })} className="w-full h-10 rounded-xl border border-[#DCE4EA] bg-[#F5F7FA] px-3" />
-                <select value={inviteForm.roleId || roles[0]?.id || ""} onChange={(e) => setInviteForm({ ...inviteForm, roleId: e.target.value })} className="w-full h-10 rounded-xl border border-[#DCE4EA] bg-[#F5F7FA] px-3">
+                <h2 className="text-sm font-black text-[#102B3B]">5. Invite Staff &amp; Assign Roles</h2>
+                <input placeholder="Employee Name" value={inviteForm.name} onChange={(e) => setInviteForm({ ...inviteForm, name: e.target.value })} className="w-full h-10 rounded-xl border border-[#CBEAEC] bg-[#F5FCFD] px-3" />
+                <input required type="email" placeholder="Employee Email *" value={inviteForm.email} onChange={(e) => setInviteForm({ ...inviteForm, email: e.target.value })} className="w-full h-10 rounded-xl border border-[#CBEAEC] bg-[#F5FCFD] px-3" />
+                <select value={inviteForm.roleId || roles[0]?.id || ""} onChange={(e) => setInviteForm({ ...inviteForm, roleId: e.target.value })} className="w-full h-10 rounded-xl border border-[#CBEAEC] bg-[#F5FCFD] px-3">
                   {roles.map((r) => (
                     <option key={r.id} value={r.id}>{r.name}</option>
                   ))}
                 </select>
                 <div className="flex gap-2">
-                  <Button type="submit" disabled={saving} className="flex-1 rounded-xl bg-[#123B4A] text-white font-bold text-xs">Send Invitation</Button>
+                  <Button type="submit" disabled={saving} className="flex-1 rounded-xl bg-[#008C95] text-white font-bold text-xs">Send Invitation</Button>
                   <Button type="button" variant="outline" onClick={() => markStepAndNext("staff")} className="rounded-xl text-xs font-bold">Next</Button>
                 </div>
               </form>
@@ -357,13 +357,13 @@ export default function WorkspaceSetupWizardPage() {
 
             {activeIdx === 5 && (
               <form onSubmit={handleImportResidents} className="space-y-3">
-                <h2 className="text-sm font-black text-[#172B3A]">
+                <h2 className="text-sm font-black text-[#102B3B]">
                   6. Import Existing Residents ({setupData?.counts?.residents_count || 0} active)
                 </h2>
-                <p className="text-[#556B7A]">Paste CSV rows: <code>FullName,Gender,Age,RoomNumber</code></p>
-                <textarea rows={4} value={csvText} onChange={(e) => setCsvText(e.target.value)} className="w-full rounded-xl border border-[#DCE4EA] bg-[#F5F7FA] p-3 font-mono text-xs" />
+                <p className="text-[#4F6B7A]">Paste CSV rows: <code>FullName,Gender,Age,RoomNumber</code></p>
+                <textarea rows={4} value={csvText} onChange={(e) => setCsvText(e.target.value)} className="w-full rounded-xl border border-[#CBEAEC] bg-[#F5FCFD] p-3 font-mono text-xs" />
                 <div className="flex gap-2">
-                  <Button type="submit" disabled={saving} className="flex-1 rounded-xl bg-[#123B4A] text-white font-bold text-xs">Import Residents</Button>
+                  <Button type="submit" disabled={saving} className="flex-1 rounded-xl bg-[#008C95] text-white font-bold text-xs">Import Residents</Button>
                   <Button type="button" variant="outline" onClick={() => markStepAndNext("residents")} className="rounded-xl text-xs font-bold">Skip / Next</Button>
                 </div>
               </form>
@@ -372,8 +372,8 @@ export default function WorkspaceSetupWizardPage() {
             {activeIdx === 6 && (
               <div className="space-y-4 text-center py-2">
                 <CheckCircle2 className="h-10 w-10 text-[#16A34A] mx-auto" />
-                <h2 className="text-base font-black text-[#172B3A]">Workspace Ready</h2>
-                <p className="text-[#556B7A]">
+                <h2 className="text-base font-black text-[#102B3B]">Workspace Ready</h2>
+                <p className="text-[#4F6B7A]">
                   Branches: {setupData?.branches?.length || 1} • Departments: {setupData?.departments?.length || 0} • Rooms: {setupData?.counts?.rooms_count || 0} • Residents: {setupData?.counts?.residents_count || 0}
                 </p>
                 <Button onClick={handleCompleteSetup} disabled={saving} className="w-full h-11 rounded-2xl bg-[#16A34A] hover:bg-[#15803D] text-white font-bold text-xs">

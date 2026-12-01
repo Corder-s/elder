@@ -71,11 +71,11 @@ export default function NgoBillingPlansPage() {
       <div className="space-y-4">
         <BillingSubNav title="Plans & Upgrades" subtitle="Compare NGO plans & Razorpay test checkout" />
 
-        <div className="flex items-center gap-2 bg-white p-1.5 rounded-2xl border border-[#DCE4EA] w-fit">
+        <div className="flex items-center gap-2 bg-white p-1.5 rounded-2xl border border-[#CBEAEC] w-fit">
           <button
             onClick={() => setInterval("monthly")}
             className={`px-3 py-1.5 rounded-xl text-xs font-bold ${
-              interval === "monthly" ? "bg-[#123B4A] text-white" : "text-[#556B7A]"
+              interval === "monthly" ? "bg-[#008C95] text-white" : "text-[#4F6B7A]"
             }`}
           >
             Monthly
@@ -83,7 +83,7 @@ export default function NgoBillingPlansPage() {
           <button
             onClick={() => setInterval("annual")}
             className={`px-3 py-1.5 rounded-xl text-xs font-bold ${
-              interval === "annual" ? "bg-[#123B4A] text-white" : "text-[#556B7A]"
+              interval === "annual" ? "bg-[#008C95] text-white" : "text-[#4F6B7A]"
             }`}
           >
             Annual
@@ -91,19 +91,19 @@ export default function NgoBillingPlansPage() {
         </div>
 
         {statusMsg && (
-          <div className="p-3 rounded-2xl bg-[#E6F4F3] border border-[#D8B4FE] text-xs font-semibold text-[#0E2E3A]">
+          <div className="p-3 rounded-2xl bg-[#DDF7F8] border border-[#D8B4FE] text-xs font-semibold text-[#006C78]">
             {statusMsg}
           </div>
         )}
 
         {checkoutOrder && (
-          <div className="p-4 rounded-3xl bg-white border border-[#123B4A] shadow-card space-y-2 text-xs">
-            <p className="font-black text-[#172B3A]">Razorpay Test Order Ready</p>
-            <p className="text-[#556B7A]">
+          <div className="p-4 rounded-3xl bg-white border border-[#008C95] shadow-card space-y-2 text-xs">
+            <p className="font-black text-[#102B3B]">Razorpay Test Order Ready</p>
+            <p className="text-[#4F6B7A]">
               Order ID: <span className="font-mono font-bold">{checkoutOrder.razorpayOrder.orderId}</span> •
               Invoice: <span className="font-mono font-bold">{checkoutOrder.invoice.invoice_number}</span>
             </p>
-            <p className="text-[#556B7A]">
+            <p className="text-[#4F6B7A]">
               Gateway Mode: <span className="uppercase font-bold">{checkoutOrder.razorpayOrder.mode}</span> (Test-mode only, no live charge).
             </p>
           </div>
@@ -117,41 +117,41 @@ export default function NgoBillingPlansPage() {
               <div
                 key={plan.id}
                 className={`p-5 rounded-3xl bg-white border shadow-card space-y-3 ${
-                  isCurrent ? "border-[#123B4A]" : "border-[#DCE4EA]"
+                  isCurrent ? "border-[#008C95]" : "border-[#CBEAEC]"
                 }`}
               >
                 <div className="flex items-start justify-between">
                   <div>
                     <div className="flex items-center gap-2">
-                      <h3 className="text-base font-black text-[#172B3A]">{plan.name}</h3>
+                      <h3 className="text-base font-black text-[#102B3B]">{plan.name}</h3>
                       {isCurrent && (
-                        <span className="px-2 py-0.5 rounded-full bg-[#E6F4F3] text-[#123B4A] text-[10px] font-bold">
+                        <span className="px-2 py-0.5 rounded-full bg-[#DDF7F8] text-[#008C95] text-[10px] font-bold">
                           Current
                         </span>
                       )}
                     </div>
-                    <p className="text-xs text-[#556B7A]">{plan.description}</p>
+                    <p className="text-xs text-[#4F6B7A]">{plan.description}</p>
                   </div>
                   <div className="text-right">
-                    <p className="text-lg font-black text-[#172B3A]">
+                    <p className="text-lg font-black text-[#102B3B]">
                       ₹{Number(price).toLocaleString("en-IN")}
                     </p>
-                    <p className="text-[10px] text-[#556B7A]">per {interval === "annual" ? "year" : "month"}</p>
+                    <p className="text-[10px] text-[#4F6B7A]">per {interval === "annual" ? "year" : "month"}</p>
                   </div>
                 </div>
 
-                <div className="grid grid-cols-2 gap-2 text-xs text-[#172B3A]">
+                <div className="grid grid-cols-2 gap-2 text-xs text-[#102B3B]">
                   <div className="flex items-center gap-1.5">
-                    <Check className="h-3.5 w-3.5 text-[#123B4A]" /> {plan.residentLimit} Residents
+                    <Check className="h-3.5 w-3.5 text-[#008C95]" /> {plan.residentLimit} Residents
                   </div>
                   <div className="flex items-center gap-1.5">
-                    <Check className="h-3.5 w-3.5 text-[#123B4A]" /> {plan.staffLimit} Staff
+                    <Check className="h-3.5 w-3.5 text-[#008C95]" /> {plan.staffLimit} Staff
                   </div>
                   <div className="flex items-center gap-1.5">
-                    <Check className="h-3.5 w-3.5 text-[#123B4A]" /> {plan.branchLimit} Branches
+                    <Check className="h-3.5 w-3.5 text-[#008C95]" /> {plan.branchLimit} Branches
                   </div>
                   <div className="flex items-center gap-1.5">
-                    <Check className="h-3.5 w-3.5 text-[#123B4A]" /> {plan.storageLimitMb} MB Storage
+                    <Check className="h-3.5 w-3.5 text-[#008C95]" /> {plan.storageLimitMb} MB Storage
                   </div>
                 </div>
 
@@ -159,7 +159,7 @@ export default function NgoBillingPlansPage() {
                   <Button
                     disabled={busyPlan !== null}
                     onClick={() => startCheckout(plan)}
-                    className="rounded-2xl bg-[#123B4A] hover:bg-[#0E2E3A] text-white text-xs font-bold"
+                    className="rounded-2xl bg-[#008C95] hover:bg-[#006C78] text-white text-xs font-bold"
                   >
                     <Sparkles className="h-3.5 w-3.5 mr-1" />
                     {isCurrent ? "Renew Plan" : "Select & Pay (Test)"}
@@ -169,7 +169,7 @@ export default function NgoBillingPlansPage() {
                       variant="outline"
                       disabled={busyPlan !== null}
                       onClick={() => handleDowngrade(plan)}
-                      className="rounded-2xl border-[#DCE4EA] text-xs font-bold"
+                      className="rounded-2xl border-[#CBEAEC] text-xs font-bold"
                     >
                       Switch / Downgrade
                     </Button>

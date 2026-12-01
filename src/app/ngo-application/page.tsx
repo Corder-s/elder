@@ -3,18 +3,28 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { AnimatePresence, motion } from "framer-motion";
 import {
+  AlertCircle,
   ArrowLeft,
+  ArrowRight,
   Building2,
   FileCheck2,
-  UploadCloud,
-  CheckCircle2,
-  AlertCircle,
   LogOut,
+  UploadCloud,
 } from "lucide-react";
 import { Logo } from "@/components/brand/Logo";
-import { Button } from "@/components/ui/button";
+import {
+  BotanicalWavesBackdrop,
+  NgoCareWorkspaceIllustration,
+} from "@/components/illustrations/HealthcareIllustrations";
+import {
+  AnimatedButton,
+  AnimatedProgress,
+  SuccessCheckmark,
+} from "@/components/motion/MotionPrimitives";
 import { useAuth } from "@/context/AuthContext";
+import { MOTION_EASING } from "@/lib/motion";
 
 const DOC_TYPES = [
   { id: "registration_certificate", label: "NGO Registration / Trust Deed Certificate *" },
@@ -136,226 +146,288 @@ export default function NgoApplicationPage() {
 
   if (isLoading || !isAuthenticated) {
     return (
-      <div className="min-h-screen bg-[#F5F7FA] flex items-center justify-center p-6 text-xs text-[#556B7A]">
+      <div className="min-h-screen bg-[#F5FCFD] dark:bg-[#081A23] flex items-center justify-center p-6 text-xs font-bold text-[#008C95]">
         Checking authentication...
       </div>
     );
   }
 
+  const inputClass =
+    "h-11 rounded-2xl border border-[#CBEAEC] dark:border-[#173B4B] bg-[#F5FCFD] dark:bg-[#123341] px-3.5 text-xs font-medium text-[#102B3B] dark:text-[#EBF9FA] placeholder:text-[#4F6B7A]/65 focus:outline-none focus:ring-2 focus:ring-[#10BDB9]/40 focus:border-[#008C95]";
+
   return (
-    <div className="min-h-screen bg-[#F5F7FA] px-4 py-6 max-w-xl mx-auto space-y-5 select-none">
-      <div className="flex items-center justify-between">
-        <Link
-          href="/application-status"
-          className="flex h-10 w-10 items-center justify-center rounded-2xl bg-white border border-[#DCE4EA] text-[#172B3A]"
-        >
-          <ArrowLeft className="h-5 w-5" />
-        </Link>
-        <div className="flex items-center gap-2">
-          <span className="text-[11px] font-bold text-[#123B4A] uppercase tracking-wider bg-[#E6F4F3] px-3 py-1 rounded-full">
-            NGO Onboarding • Step {step}/3
-          </span>
+    <div className="relative min-h-screen bg-[#F5FCFD] dark:bg-[#081A23] px-4 py-6 overflow-x-hidden select-none">
+      <BotanicalWavesBackdrop />
+
+      <div className="relative z-10 max-w-xl mx-auto space-y-5 pb-8">
+        {/* Top Bar */}
+        <div className="flex items-center justify-between">
+          <Link
+            href="/application-status"
+            aria-label="Back to application status"
+            className="flex h-10 w-10 items-center justify-center rounded-2xl bg-white dark:bg-[#0E2530] border border-[#CBEAEC] dark:border-[#173B4B] text-[#102B3B] dark:text-[#EBF9FA] shadow-card"
+          >
+            <ArrowLeft className="h-5 w-5" />
+          </Link>
+          <Logo size="sm" showText={true} />
           <button
+            type="button"
             onClick={() => logout()}
-            className="p-2 rounded-xl bg-white border border-[#DCE4EA] text-[#E11D48]"
+            className="h-10 w-10 rounded-2xl bg-white dark:bg-[#0E2530] border border-[#CBEAEC] dark:border-[#173B4B] text-[#EF5350] flex items-center justify-center shadow-card"
             title="Sign Out"
           >
             <LogOut className="h-4 w-4" />
           </button>
         </div>
-      </div>
 
-      <div className="text-center flex flex-col items-center">
-        <Logo size="md" showText={false} className="mb-2" />
-        <h1 className="text-xl font-black text-[#172B3A]">Register Your Existing NGO</h1>
-        <p className="text-xs text-[#556B7A] mt-1">
-          Submit your organization registration details and verification documents for Platform Governance review.
-        </p>
-      </div>
-
-      {error && (
-        <div className="p-3 rounded-2xl bg-[#FFE4E6] border border-[#FDA4AF] text-[#E11D48] text-xs font-semibold flex items-start gap-2">
-          <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" />
-          <span>{error}</span>
-        </div>
-      )}
-
-      {step === 1 && (
-        <form onSubmit={handleCreateApplication} className="p-5 rounded-3xl bg-white border border-[#DCE4EA] shadow-card space-y-3 text-xs">
-          <div className="flex items-center gap-2 font-black text-[#172B3A] text-sm">
-            <Building2 className="h-4 w-4 text-[#123B4A]" />
-            <span>Organization &amp; Representative Details</span>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-            <input
-              required
-              placeholder="NGO / Old Age Home Legal Name *"
-              value={form.ngoName}
-              onChange={(e) => handleNameChange(e.target.value)}
-              className="h-11 rounded-2xl border border-[#DCE4EA] bg-[#F5F7FA] px-3 sm:col-span-2"
-            />
-            <input
-              required
-              placeholder="Workspace Slug (e.g. sri-seva) *"
-              value={form.ngoSlug}
-              onChange={(e) => setForm({ ...form, ngoSlug: e.target.value.toLowerCase().replace(/[^a-z0-9-]/g, "") })}
-              className="h-11 rounded-2xl border border-[#DCE4EA] bg-[#F5F7FA] px-3"
-            />
-            <input
-              required
-              placeholder="Trust / Society Reg. Number *"
-              value={form.registrationNumber}
-              onChange={(e) => setForm({ ...form, registrationNumber: e.target.value })}
-              className="h-11 rounded-2xl border border-[#DCE4EA] bg-[#F5F7FA] px-3"
-            />
-            <input
-              placeholder="80G Certificate Number (Optional)"
-              value={form.taxExempt80gNumber}
-              onChange={(e) => setForm({ ...form, taxExempt80gNumber: e.target.value })}
-              className="h-11 rounded-2xl border border-[#DCE4EA] bg-[#F5F7FA] px-3"
-            />
-            <input
-              placeholder="NGO Darpan ID (Optional)"
-              value={form.darpanId}
-              onChange={(e) => setForm({ ...form, darpanId: e.target.value })}
-              className="h-11 rounded-2xl border border-[#DCE4EA] bg-[#F5F7FA] px-3"
-            />
-            <input
-              required
-              type="email"
-              placeholder="Official Organization Email *"
-              value={form.officialEmail}
-              onChange={(e) => setForm({ ...form, officialEmail: e.target.value })}
-              className="h-11 rounded-2xl border border-[#DCE4EA] bg-[#F5F7FA] px-3"
-            />
-            <input
-              required
-              placeholder="Official Phone Number *"
-              value={form.officialPhone}
-              onChange={(e) => setForm({ ...form, officialPhone: e.target.value })}
-              className="h-11 rounded-2xl border border-[#DCE4EA] bg-[#F5F7FA] px-3"
-            />
-            <input
-              required
-              placeholder="Registered Street Address *"
-              value={form.addressLine1}
-              onChange={(e) => setForm({ ...form, addressLine1: e.target.value })}
-              className="h-11 rounded-2xl border border-[#DCE4EA] bg-[#F5F7FA] px-3 sm:col-span-2"
-            />
-            <input
-              required
-              placeholder="City *"
-              value={form.city}
-              onChange={(e) => setForm({ ...form, city: e.target.value })}
-              className="h-11 rounded-2xl border border-[#DCE4EA] bg-[#F5F7FA] px-3"
-            />
-            <input
-              required
-              placeholder="State *"
-              value={form.state}
-              onChange={(e) => setForm({ ...form, state: e.target.value })}
-              className="h-11 rounded-2xl border border-[#DCE4EA] bg-[#F5F7FA] px-3"
-            />
-            <input
-              required
-              placeholder="Authorized Representative Name *"
-              value={form.representativeName}
-              onChange={(e) => setForm({ ...form, representativeName: e.target.value })}
-              className="h-11 rounded-2xl border border-[#DCE4EA] bg-[#F5F7FA] px-3"
-            />
-            <input
-              placeholder="Representative Designation"
-              value={form.representativeDesignation}
-              onChange={(e) => setForm({ ...form, representativeDesignation: e.target.value })}
-              className="h-11 rounded-2xl border border-[#DCE4EA] bg-[#F5F7FA] px-3"
-            />
-          </div>
-
-          <Button type="submit" disabled={submitting} className="w-full h-11 rounded-2xl bg-[#123B4A] text-white font-bold text-xs">
-            {submitting ? "Saving Application..." : "Continue to Document Verification →"}
-          </Button>
-        </form>
-      )}
-
-      {step === 2 && applicationId && (
-        <div className="p-5 rounded-3xl bg-white border border-[#DCE4EA] shadow-card space-y-4 text-xs">
-          <div className="flex items-center gap-2 font-black text-[#172B3A] text-sm">
-            <UploadCloud className="h-4 w-4 text-[#123B4A]" />
-            <span>Upload Verification Documents (PDF / JPG / PNG)</span>
-          </div>
-
-          <select
-            value={selectedDocType}
-            onChange={(e) => setSelectedDocType(e.target.value)}
-            className="w-full h-11 rounded-2xl border border-[#DCE4EA] bg-[#F5F7FA] px-3 font-semibold"
-          >
-            {DOC_TYPES.map((d) => (
-              <option key={d.id} value={d.id}>
-                {d.label}
-              </option>
-            ))}
-          </select>
-
-          <label className="block p-5 rounded-2xl border-2 border-dashed border-[#DDD6FE] bg-[#F5F7FA] text-center cursor-pointer hover:border-[#123B4A]">
-            <input
-              type="file"
-              accept=".pdf,.jpg,.jpeg,.png,.webp"
-              onChange={handleFileUpload}
-              disabled={uploading}
-              className="hidden"
-            />
-            <UploadCloud className="h-6 w-6 text-[#123B4A] mx-auto mb-1" />
-            <span className="font-bold text-[#172B3A] block">
-              {uploading ? "Verifying & Uploading..." : "Tap to select verification file"}
+        {/* Hero & Animated Multi-Step Progress */}
+        <div className="text-center space-y-3">
+          <NgoCareWorkspaceIllustration />
+          <div>
+            <span className="inline-block px-3 py-1 rounded-full bg-[#DDF7F8] dark:bg-[#123341] text-[#006C78] dark:text-[#10BDB9] text-[10px] font-extrabold uppercase tracking-wider mb-1.5">
+              NGO Onboarding • Step {step} of 3
             </span>
-            <span className="text-[11px] text-[#556B7A]">Max 10 MB • Verified via SHA-256 &amp; magic signature</span>
-          </label>
+            <h1 className="text-xl font-black text-[#102B3B] dark:text-[#EBF9FA]">
+              Register Your Existing NGO
+            </h1>
+            <p className="text-xs text-[#4F6B7A] dark:text-[#8EB7C2] mt-1 max-w-md mx-auto">
+              Submit your organization registration details and verification documents for Platform Governance approval.
+            </p>
+          </div>
+          <AnimatedProgress value={step} max={3} className="max-w-xs mx-auto" />
+        </div>
 
-          {uploadedDocs.length > 0 && (
-            <div className="space-y-2">
-              <p className="font-bold text-[#172B3A]">Uploaded Documents ({uploadedDocs.length})</p>
-              {uploadedDocs.map((doc) => (
-                <div key={doc.id} className="p-3 rounded-2xl bg-[#F5F7FA] border border-[#DCE4EA] flex items-center justify-between">
-                  <div className="flex items-center gap-2">
-                    <FileCheck2 className="h-4 w-4 text-[#16A34A]" />
-                    <div>
-                      <p className="font-bold text-[#172B3A]">{doc.file_name}</p>
-                      <p className="text-[10px] text-[#556B7A] uppercase">{doc.document_type.replace(/_/g, " ")}</p>
-                    </div>
-                  </div>
-                  <span className="text-[10px] font-bold text-[#D97706] uppercase">{doc.verification_status}</span>
-                </div>
-              ))}
-            </div>
+        {error && (
+          <motion.div
+            initial={{ opacity: 0, y: -4 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="p-3.5 rounded-2xl bg-[#EF5350]/12 border border-[#EF5350]/40 text-[#C62828] dark:text-[#FF8A80] text-xs font-semibold flex items-start gap-2"
+          >
+            <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" />
+            <span>{error}</span>
+          </motion.div>
+        )}
+
+        <AnimatePresence mode="wait">
+          {step === 1 && (
+            <motion.form
+              key="step-1"
+              initial={{ opacity: 0, x: 18 }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={{ opacity: 0, x: -18 }}
+              transition={{ duration: 0.25, ease: MOTION_EASING.smooth }}
+              onSubmit={handleCreateApplication}
+              className="p-5 sm:p-6 rounded-[28px] bg-white dark:bg-[#0E2530] border border-[#CBEAEC] dark:border-[#173B4B] shadow-soft space-y-4 text-xs"
+            >
+              <div className="flex items-center gap-2 font-black text-[#102B3B] dark:text-[#EBF9FA] text-sm">
+                <Building2 className="h-4 w-4 text-[#008C95] dark:text-[#10BDB9]" />
+                <span>Organization &amp; Representative Details</span>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <input
+                  required
+                  placeholder="NGO / Old Age Home Legal Name *"
+                  value={form.ngoName}
+                  onChange={(e) => handleNameChange(e.target.value)}
+                  className={`${inputClass} sm:col-span-2`}
+                />
+                <input
+                  required
+                  placeholder="Workspace Slug (e.g. sri-seva) *"
+                  value={form.ngoSlug}
+                  onChange={(e) =>
+                    setForm({ ...form, ngoSlug: e.target.value.toLowerCase().replace(/[^a-z0-9-]/g, "") })
+                  }
+                  className={inputClass}
+                />
+                <input
+                  required
+                  placeholder="Trust / Society Reg. Number *"
+                  value={form.registrationNumber}
+                  onChange={(e) => setForm({ ...form, registrationNumber: e.target.value })}
+                  className={inputClass}
+                />
+                <input
+                  placeholder="80G Certificate Number (Optional)"
+                  value={form.taxExempt80gNumber}
+                  onChange={(e) => setForm({ ...form, taxExempt80gNumber: e.target.value })}
+                  className={inputClass}
+                />
+                <input
+                  placeholder="NGO Darpan ID (Optional)"
+                  value={form.darpanId}
+                  onChange={(e) => setForm({ ...form, darpanId: e.target.value })}
+                  className={inputClass}
+                />
+                <input
+                  required
+                  type="email"
+                  placeholder="Official Organization Email *"
+                  value={form.officialEmail}
+                  onChange={(e) => setForm({ ...form, officialEmail: e.target.value })}
+                  className={inputClass}
+                />
+                <input
+                  required
+                  placeholder="Official Phone Number *"
+                  value={form.officialPhone}
+                  onChange={(e) => setForm({ ...form, officialPhone: e.target.value })}
+                  className={inputClass}
+                />
+                <input
+                  required
+                  placeholder="Registered Street Address *"
+                  value={form.addressLine1}
+                  onChange={(e) => setForm({ ...form, addressLine1: e.target.value })}
+                  className={`${inputClass} sm:col-span-2`}
+                />
+                <input
+                  required
+                  placeholder="City *"
+                  value={form.city}
+                  onChange={(e) => setForm({ ...form, city: e.target.value })}
+                  className={inputClass}
+                />
+                <input
+                  required
+                  placeholder="State *"
+                  value={form.state}
+                  onChange={(e) => setForm({ ...form, state: e.target.value })}
+                  className={inputClass}
+                />
+                <input
+                  required
+                  placeholder="Authorized Representative Name *"
+                  value={form.representativeName}
+                  onChange={(e) => setForm({ ...form, representativeName: e.target.value })}
+                  className={inputClass}
+                />
+                <input
+                  placeholder="Representative Designation"
+                  value={form.representativeDesignation}
+                  onChange={(e) => setForm({ ...form, representativeDesignation: e.target.value })}
+                  className={inputClass}
+                />
+              </div>
+
+              <AnimatedButton type="submit" variant="gradient" size="lg" loading={submitting} className="w-full text-xs">
+                <span>{submitting ? "Saving Application..." : "Continue to Document Verification"}</span>
+                {!submitting && <ArrowRight className="h-4 w-4" />}
+              </AnimatedButton>
+            </motion.form>
           )}
 
-          <Button
-            onClick={() => setStep(3)}
-            disabled={uploadedDocs.length === 0}
-            className="w-full h-11 rounded-2xl bg-[#123B4A] text-white font-bold text-xs"
-          >
-            Submit Application for Review →
-          </Button>
-        </div>
-      )}
+          {step === 2 && applicationId && (
+            <motion.div
+              key="step-2"
+              initial={{ opacity: 0, x: 18 }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={{ opacity: 0, x: -18 }}
+              transition={{ duration: 0.25, ease: MOTION_EASING.smooth }}
+              className="p-5 sm:p-6 rounded-[28px] bg-white dark:bg-[#0E2530] border border-[#CBEAEC] dark:border-[#173B4B] shadow-soft space-y-4 text-xs"
+            >
+              <div className="flex items-center gap-2 font-black text-[#102B3B] dark:text-[#EBF9FA] text-sm">
+                <UploadCloud className="h-4 w-4 text-[#008C95] dark:text-[#10BDB9]" />
+                <span>Upload Verification Documents (PDF / JPG / PNG)</span>
+              </div>
 
-      {step === 3 && (
-        <div className="p-6 rounded-3xl bg-white border border-[#DCE4EA] shadow-card text-center space-y-4">
-          <div className="mx-auto h-14 w-14 rounded-2xl bg-[#DCFCE7] text-[#16A34A] flex items-center justify-center">
-            <CheckCircle2 className="h-7 w-7" />
-          </div>
-          <h2 className="text-lg font-black text-[#172B3A]">NGO Application Submitted</h2>
-          <p className="text-xs text-[#556B7A] leading-relaxed">
-            Your existing NGO details and verification documents are now in the Platform Governance review queue. Once approved, you can select your trial/subscription plan to auto-provision your isolated workspace.
-          </p>
-          <Link href="/application-status" className="block">
-            <Button className="w-full rounded-2xl bg-[#123B4A] text-white font-bold text-xs">
-              Track Application Status →
-            </Button>
-          </Link>
-        </div>
-      )}
+              <select
+                value={selectedDocType}
+                onChange={(e) => setSelectedDocType(e.target.value)}
+                className={`${inputClass} w-full font-bold`}
+              >
+                {DOC_TYPES.map((d) => (
+                  <option key={d.id} value={d.id}>
+                    {d.label}
+                  </option>
+                ))}
+              </select>
+
+              <label className="block p-6 rounded-3xl border-2 border-dashed border-[#10BDB9]/50 bg-[#F5FCFD] dark:bg-[#123341] text-center cursor-pointer hover:border-[#008C95] transition-colors">
+                <input
+                  type="file"
+                  accept=".pdf,.jpg,.jpeg,.png,.webp"
+                  onChange={handleFileUpload}
+                  disabled={uploading}
+                  className="hidden"
+                />
+                <UploadCloud className="h-7 w-7 text-[#008C95] dark:text-[#10BDB9] mx-auto mb-1.5" />
+                <span className="font-extrabold text-[#102B3B] dark:text-[#EBF9FA] block">
+                  {uploading ? "Verifying & Uploading..." : "Tap to select verification file"}
+                </span>
+                <span className="text-[11px] text-[#4F6B7A] dark:text-[#8EB7C2]">
+                  Max 10 MB • Verified via SHA-256 &amp; file signature check
+                </span>
+              </label>
+
+              {uploadedDocs.length > 0 && (
+                <div className="space-y-2">
+                  <p className="font-extrabold text-[#102B3B] dark:text-[#EBF9FA]">
+                    Uploaded Documents ({uploadedDocs.length})
+                  </p>
+                  {uploadedDocs.map((doc) => (
+                    <div
+                      key={doc.id}
+                      className="p-3 rounded-2xl bg-[#F5FCFD] dark:bg-[#123341] border border-[#CBEAEC] dark:border-[#173B4B] flex items-center justify-between"
+                    >
+                      <div className="flex items-center gap-2 min-w-0">
+                        <FileCheck2 className="h-4 w-4 text-[#4DBD75] shrink-0" />
+                        <div className="min-w-0">
+                          <p className="font-bold text-[#102B3B] dark:text-[#EBF9FA] truncate">
+                            {doc.file_name}
+                          </p>
+                          <p className="text-[10px] text-[#4F6B7A] dark:text-[#8EB7C2] uppercase">
+                            {doc.document_type.replace(/_/g, " ")}
+                          </p>
+                        </div>
+                      </div>
+                      <span className="text-[10px] font-bold text-[#FFB52E] uppercase shrink-0">
+                        {doc.verification_status}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              )}
+
+              <AnimatedButton
+                variant="gradient"
+                size="lg"
+                onClick={() => setStep(3)}
+                disabled={uploadedDocs.length === 0}
+                className="w-full text-xs"
+              >
+                <span>Submit Application for Review</span>
+                <ArrowRight className="h-4 w-4" />
+              </AnimatedButton>
+            </motion.div>
+          )}
+
+          {step === 3 && (
+            <motion.div
+              key="step-3"
+              initial={{ opacity: 0, scale: 0.96 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.3, ease: MOTION_EASING.smooth }}
+              className="p-6 rounded-[28px] bg-white dark:bg-[#0E2530] border border-[#CBEAEC] dark:border-[#173B4B] shadow-soft text-center space-y-4"
+            >
+              <SuccessCheckmark size={60} />
+              <h2 className="text-lg font-black text-[#102B3B] dark:text-[#EBF9FA]">
+                NGO Application Submitted
+              </h2>
+              <p className="text-xs text-[#4F6B7A] dark:text-[#8EB7C2] leading-relaxed">
+                Your existing NGO details and verification documents are now in the Platform Governance review queue. Once approved, select your trial/subscription plan to auto-provision your isolated workspace.
+              </p>
+              <Link href="/application-status" className="block">
+                <AnimatedButton variant="gradient" size="lg" className="w-full text-xs">
+                  <span>Track Application Status</span>
+                  <ArrowRight className="h-4 w-4" />
+                </AnimatedButton>
+              </Link>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </div>
     </div>
   );
 }

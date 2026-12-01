@@ -79,8 +79,8 @@ export default function PlatformApplicationsPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#0D0B1E] text-white flex flex-col">
-      <header className="border-b border-teal-900/40 bg-[#14102E]/80 backdrop-blur-md px-6 py-4 flex items-center justify-between sticky top-0 z-30">
+    <div className="min-h-screen bg-[#081A23] text-white flex flex-col">
+      <header className="border-b border-teal-900/40 bg-[#0E2530]/80 backdrop-blur-md px-6 py-4 flex items-center justify-between sticky top-0 z-30">
         <div className="flex items-center gap-3">
           <Link href="/platform/overview" className="p-1.5 rounded-lg hover:bg-teal-900/40 text-teal-300">
             <ArrowLeft className="w-5 h-5" />
@@ -108,17 +108,17 @@ export default function PlatformApplicationsPage() {
         )}
 
         {loading ? (
-          <div className="p-8 rounded-2xl bg-[#181339] border border-teal-900/40 text-center text-xs text-teal-300">
+          <div className="p-8 rounded-2xl bg-[#123341] border border-teal-900/40 text-center text-xs text-teal-300">
             Loading NGO applications...
           </div>
         ) : applications.length === 0 ? (
-          <div className="p-8 rounded-2xl bg-[#181339] border border-teal-900/40 text-center text-xs text-teal-300">
+          <div className="p-8 rounded-2xl bg-[#123341] border border-teal-900/40 text-center text-xs text-teal-300">
             No NGO applications submitted yet.
           </div>
         ) : (
           <div className="space-y-4">
             {applications.map((app) => (
-              <div key={app.id} className="p-5 rounded-2xl bg-[#181339] border border-teal-900/40 space-y-4 text-xs">
+              <div key={app.id} className="p-5 rounded-2xl bg-[#123341] border border-teal-900/40 space-y-4 text-xs">
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div>
                     <h2 className="text-base font-extrabold text-white">{app.ngo_name}</h2>
@@ -143,7 +143,7 @@ export default function PlatformApplicationsPage() {
                   ) : (
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
                       {app.documents.map((d: any) => (
-                        <div key={d.id} className="p-3 rounded-xl bg-[#14102E] border border-teal-900/50 flex items-center justify-between gap-2">
+                        <div key={d.id} className="p-3 rounded-xl bg-[#0E2530] border border-teal-900/50 flex items-center justify-between gap-2">
                           <div>
                             <p className="font-bold text-white flex items-center gap-1.5">
                               <FileCheck2 className="w-3.5 h-3.5 text-teal-400" />
@@ -182,13 +182,13 @@ export default function PlatformApplicationsPage() {
                         placeholder="Reviewer notes / rejection reason"
                         value={notesByApp[app.id] || ""}
                         onChange={(e) => setNotesByApp((p) => ({ ...p, [app.id]: e.target.value }))}
-                        className="bg-[#14102E] border border-teal-900 rounded-xl px-3 py-2 text-white"
+                        className="bg-[#0E2530] border border-teal-900 rounded-xl px-3 py-2 text-white"
                       />
                       <input
                         placeholder="Message if requesting additional info"
                         value={infoByApp[app.id] || ""}
                         onChange={(e) => setInfoByApp((p) => ({ ...p, [app.id]: e.target.value }))}
-                        className="bg-[#14102E] border border-teal-900 rounded-xl px-3 py-2 text-white"
+                        className="bg-[#0E2530] border border-teal-900 rounded-xl px-3 py-2 text-white"
                       />
                     </div>
                     <div className="flex flex-wrap gap-2">

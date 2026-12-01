@@ -2,8 +2,10 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
-import { ClipboardCheck, Ambulance, BedDouble, BookOpen } from "lucide-react";
-import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
+import { Ambulance, BedDouble, BookOpen, ClipboardCheck, UserCheck } from "lucide-react";
+import { CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { AnimatedCard, AnimatedCounter } from "@/components/motion/MotionPrimitives";
+import { DashboardSkeleton } from "@/components/ui/skeleton";
 import { useAuth } from "@/context/AuthContext";
 
 export function StaffDashboard() {
@@ -18,6 +20,8 @@ export function StaffDashboard() {
       .finally(() => setLoading(false));
   }, []);
 
+  if (loading) return <DashboardSkeleton />;
+
   const stats = dashboard?.stats || {};
   const tasks = dashboard?.pendingTasksList || [];
 
@@ -25,69 +29,116 @@ export function StaffDashboard() {
     <div className="space-y-4">
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-xl font-black text-[#172B3A]">{user?.displayName || "Operations Staff"}</h2>
-          <p className="text-xs text-[#556B7A] mt-0.5">{activeOrgName || "Operations"} • Daily Duties &amp; Logistics</p>
+          <h2 className="text-xl font-black text-[#102B3B] dark:text-[#EBF9FA]">
+            {user?.displayName || "Operations Staff"}
+          </h2>
+          <p className="text-xs text-[#4F6B7A] dark:text-[#8EB7C2] mt-0.5">
+            {activeOrgName || "Operations"} • Daily Duties &amp; Logistics
+          </p>
         </div>
-        <span className="text-[10px] font-bold text-[#123B4A] uppercase tracking-wider bg-[#E6F4F3] px-2.5 py-1 rounded-full">
+        <span className="text-[10px] font-extrabold text-[#006C78] dark:text-[#10BDB9] uppercase tracking-wider bg-[#DDF7F8] dark:bg-[#123341] px-3 py-1 rounded-full">
           Staff
         </span>
       </div>
 
       <div className="grid grid-cols-2 gap-3">
-        <Link href="/admissions" className="p-4 rounded-2xl bg-[#F5F3FF] border border-[#DDD6FE]">
-          <span className="text-[11px] font-medium text-[#556B7A] block">Pending Admissions</span>
-          <span className="text-2xl font-black text-[#172B3A]">{loading ? "…" : stats.pendingAdmissions ?? 0}</span>
+        <Link href="/admissions" className="block">
+          <AnimatedCard index={0} hoverLift className="p-4 flex items-center justify-between">
+            <div>
+              <span className="text-[11px] font-semibold text-[#4F6B7A] dark:text-[#8EB7C2] block">
+                Pending Admissions
+              </span>
+              <span className="text-2xl font-black text-[#102B3B] dark:text-[#EBF9FA]">
+                <AnimatedCounter value={Number(stats.pendingAdmissions ?? 0)} />
+              </span>
+            </div>
+            <div className="h-10 w-10 rounded-2xl bg-[#DDF7F8] dark:bg-[#123341] text-[#008C95] dark:text-[#10BDB9] flex items-center justify-center">
+              <UserCheck className="h-5 w-5" />
+            </div>
+          </AnimatedCard>
         </Link>
-        <Link href="/rescue-cases" className="p-4 rounded-2xl bg-[#FEF3C7] border border-[#FDE68A] flex items-center justify-between">
-          <div>
-            <span className="text-[11px] font-medium text-[#556B7A] block">Open Rescues</span>
-            <span className="text-2xl font-black text-[#172B3A]">{loading ? "…" : stats.rescueCases ?? 0}</span>
-          </div>
-          <Ambulance className="h-5 w-5 text-[#D97706]" />
+
+        <Link href="/rescue-cases" className="block">
+          <AnimatedCard index={1} hoverLift className="p-4 flex items-center justify-between">
+            <div>
+              <span className="text-[11px] font-semibold text-[#4F6B7A] dark:text-[#8EB7C2] block">
+                Open Rescues
+              </span>
+              <span className="text-2xl font-black text-[#102B3B] dark:text-[#EBF9FA]">
+                <AnimatedCounter value={Number(stats.rescueCases ?? 0)} />
+              </span>
+            </div>
+            <div className="h-10 w-10 rounded-2xl bg-[#FFB52E]/20 text-[#FFB52E] flex items-center justify-center">
+              <Ambulance className="h-5 w-5" />
+            </div>
+          </AnimatedCard>
         </Link>
-        <Link href="/facilities" className="p-4 rounded-2xl bg-[#E0F2FE] border border-[#BAE6FD] flex items-center justify-between">
-          <div>
-            <span className="text-[11px] font-medium text-[#556B7A] block">Available Beds</span>
-            <span className="text-2xl font-black text-[#172B3A]">{loading ? "…" : stats.availableBeds ?? 0}</span>
-          </div>
-          <BedDouble className="h-5 w-5 text-[#0284C7]" />
+
+        <Link href="/facilities" className="block">
+          <AnimatedCard index={2} hoverLift className="p-4 flex items-center justify-between">
+            <div>
+              <span className="text-[11px] font-semibold text-[#4F6B7A] dark:text-[#8EB7C2] block">
+                Available Beds
+              </span>
+              <span className="text-2xl font-black text-[#102B3B] dark:text-[#EBF9FA]">
+                <AnimatedCounter value={Number(stats.availableBeds ?? 0)} />
+              </span>
+            </div>
+            <div className="h-10 w-10 rounded-2xl bg-[#DDF7F8] dark:bg-[#123341] text-[#006C78] dark:text-[#10BDB9] flex items-center justify-center">
+              <BedDouble className="h-5 w-5" />
+            </div>
+          </AnimatedCard>
         </Link>
-        <Link href="/diary" className="p-4 rounded-2xl bg-[#DCFCE7] border border-[#BBF7D0] flex items-center justify-between">
-          <div>
-            <span className="text-[11px] font-medium text-[#556B7A] block">Daily Diary</span>
-            <span className="text-xs font-bold text-[#16A34A]">Log Meals / Shift →</span>
-          </div>
-          <BookOpen className="h-5 w-5 text-[#16A34A]" />
+
+        <Link href="/diary" className="block">
+          <AnimatedCard index={3} hoverLift className="p-4 flex items-center justify-between">
+            <div>
+              <span className="text-[11px] font-semibold text-[#4F6B7A] dark:text-[#8EB7C2] block">
+                Daily Diary
+              </span>
+              <span className="text-xs font-extrabold text-[#4DBD75]">Log Meals / Shift →</span>
+            </div>
+            <div className="h-10 w-10 rounded-2xl bg-[#4DBD75]/15 text-[#4DBD75] flex items-center justify-center">
+              <BookOpen className="h-5 w-5" />
+            </div>
+          </AnimatedCard>
         </Link>
       </div>
 
-      <Card>
+      <AnimatedCard index={4}>
         <CardHeader className="pb-2">
           <div className="flex items-center justify-between">
-            <CardTitle className="text-xs font-bold text-[#556B7A] uppercase tracking-wider flex items-center gap-1.5">
-              <ClipboardCheck className="h-4 w-4 text-[#123B4A]" /> Assigned Operational Tasks
+            <CardTitle className="text-xs font-extrabold text-[#4F6B7A] dark:text-[#8EB7C2] uppercase tracking-wider flex items-center gap-1.5">
+              <ClipboardCheck className="h-4 w-4 text-[#008C95] dark:text-[#10BDB9]" /> Assigned Tasks
             </CardTitle>
-            <Link href="/tasks" className="text-xs font-bold text-[#123B4A]">All Tasks</Link>
+            <Link href="/tasks" className="text-xs font-extrabold text-[#008C95] dark:text-[#10BDB9]">
+              All Tasks
+            </Link>
           </div>
         </CardHeader>
         <CardContent className="space-y-2 text-xs">
           {tasks.length === 0 ? (
-            <p className="text-[#556B7A]">No pending tasks assigned.</p>
+            <p className="text-[#4F6B7A] dark:text-[#8EB7C2]">No pending tasks assigned.</p>
           ) : (
             tasks.map((t: any) => (
-              <div key={t.id} className="p-3 rounded-2xl bg-[#F5F7FA] border border-[#DCE4EA] flex items-center justify-between">
+              <div
+                key={t.id}
+                className="p-3 rounded-2xl bg-[#F5FCFD] dark:bg-[#123341] border border-[#CBEAEC] dark:border-[#173B4B] flex items-center justify-between"
+              >
                 <div>
-                  <span className="font-bold text-[#172B3A] block">{t.title}</span>
-                  <span className="text-[11px] text-[#556B7A] uppercase">{t.priority} • {t.task_category || "general"}</span>
+                  <span className="font-extrabold text-[#102B3B] dark:text-[#EBF9FA] block">{t.title}</span>
+                  <span className="text-[11px] text-[#4F6B7A] dark:text-[#8EB7C2] uppercase">
+                    {t.priority} • {t.task_category || "general"}
+                  </span>
                 </div>
-                <span className="text-[10px] font-bold text-[#D97706] bg-[#FEF3C7] px-2.5 py-0.5 rounded-full uppercase">
+                <span className="text-[10px] font-bold text-[#9B6300] dark:text-[#FFD27D] bg-[#FFB52E]/20 px-2.5 py-0.5 rounded-full uppercase">
                   {t.status}
                 </span>
               </div>
             ))
           )}
         </CardContent>
-      </Card>
+      </AnimatedCard>
     </div>
   );
 }

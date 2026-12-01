@@ -1,12 +1,20 @@
 "use client";
 
-import React, { useState, useEffect, Suspense } from "react";
+import React, { Suspense, useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { ArrowLeft, CheckCircle2, RotateCw, ShieldCheck, KeyRound, Mail } from "lucide-react";
+import { ArrowLeft, ArrowRight, KeyRound, Mail, RotateCw, ShieldCheck } from "lucide-react";
 import { Logo } from "@/components/brand/Logo";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
+import {
+  BotanicalWavesBackdrop,
+  ResetSecurityShieldIllustration,
+} from "@/components/illustrations/HealthcareIllustrations";
+import {
+  AnimatedButton,
+  AnimatedCard,
+  AnimatedInput,
+  SuccessCheckmark,
+} from "@/components/motion/MotionPrimitives";
 
 function EmailVerificationContent() {
   const router = useRouter();
@@ -22,9 +30,7 @@ function EmailVerificationContent() {
 
   useEffect(() => {
     const urlToken = searchParams.get("token");
-    if (urlToken) {
-      setToken(urlToken);
-    }
+    if (urlToken) setToken(urlToken);
   }, [searchParams]);
 
   const handleVerify = async (e?: React.FormEvent) => {
@@ -69,9 +75,9 @@ function EmailVerificationContent() {
       }
       if (data.devVerificationToken) {
         setToken(data.devVerificationToken);
-        setInfoMessage("SMTP is not configured on this server. Your verification token has been filled below — tap Verify Email Address.");
+        setInfoMessage("Local dev preview: your verification token is pre-filled below.");
       } else {
-        setInfoMessage(data.message || "Verification link dispatched if account is eligible.");
+        setInfoMessage(data.message || "Verification link dispatched if eligible.");
       }
       setShowResend(false);
     } catch {
@@ -82,98 +88,91 @@ function EmailVerificationContent() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F5F7FA] flex flex-col justify-between px-6 py-6 max-w-md mx-auto select-none">
-      {/* Header */}
-      <div className="flex items-center justify-between">
+    <div className="relative min-h-screen bg-[#F5FCFD] dark:bg-[#081A23] flex flex-col justify-between px-5 py-6 overflow-x-hidden select-none">
+      <BotanicalWavesBackdrop />
+
+      <div className="relative z-10 max-w-md w-full mx-auto flex items-center justify-between">
         <Link
           href="/register"
-          className="flex h-10 w-10 items-center justify-center rounded-2xl bg-white border border-[#DCE4EA] text-[#172B3A] hover:bg-[#E6F4F3] transition-colors shadow-2xs"
+          className="flex h-10 w-10 items-center justify-center rounded-2xl bg-white dark:bg-[#0E2530] border border-[#CBEAEC] dark:border-[#173B4B] text-[#102B3B] dark:text-[#EBF9FA] shadow-card"
         >
           <ArrowLeft className="h-5 w-5" />
         </Link>
-        <span className="text-[11px] font-bold text-[#123B4A] uppercase tracking-wider bg-[#E6F4F3] px-3 py-1 rounded-full">
-          Verification
-        </span>
+        <Logo size="sm" showText={true} />
+        <div className="w-10" aria-hidden="true" />
       </div>
 
-      {/* Main Content */}
-      <div className="my-auto space-y-6 pt-2">
-        <div className="flex flex-col items-center text-center">
-          <Logo size="md" showText={false} className="mb-3" />
-          <h2 className="text-2xl font-black text-[#172B3A]">
+      <div className="relative z-10 max-w-md w-full mx-auto my-auto space-y-5 py-4 text-center">
+        <ResetSecurityShieldIllustration />
+
+        <div className="space-y-1">
+          <h1 className="text-2xl font-black text-[#102B3B] dark:text-[#EBF9FA]">
             Verify Your Email
-          </h2>
-          <p className="text-xs text-[#556B7A] mt-1.5 max-w-xs">
-            Enter the one-time verification token sent to your organizational email.
+          </h1>
+          <p className="text-xs text-[#4F6B7A] dark:text-[#8EB7C2] max-w-xs mx-auto">
+            Confirm your email address using the one-time verification token.
           </p>
         </div>
 
         {isVerified ? (
-          <div className="p-6 rounded-3xl bg-white border border-[#DCE4EA] shadow-card text-center space-y-4">
-            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#DCFCE7] text-[#16A34A] shadow-soft">
-              <CheckCircle2 className="h-7 w-7" />
-            </div>
-            <div>
-              <h3 className="text-base font-bold text-[#172B3A]">
+          <AnimatedCard className="p-6 text-center space-y-4">
+            <SuccessCheckmark size={58} />
+            <div className="space-y-1">
+              <h2 className="text-base font-extrabold text-[#102B3B] dark:text-[#EBF9FA]">
                 Email Verified Successfully!
-              </h3>
-              <p className="text-xs text-[#556B7A] mt-1 leading-relaxed">
-                Your email identity is confirmed. You can now sign in to your workspace.
+              </h2>
+              <p className="text-xs text-[#4F6B7A] dark:text-[#8EB7C2]">
+                Your identity is verified. Sign in to continue onboarding or access your workspace.
               </p>
             </div>
-
-            <div className="pt-2">
-              <Button
-                onClick={() => router.push("/login")}
-                className="w-full bg-gradient-to-r from-[#123B4A] to-[#168C83] hover:opacity-95 text-white h-11 rounded-2xl font-bold"
-              >
-                Sign In to Continue
-              </Button>
-            </div>
-          </div>
+            <AnimatedButton variant="gradient" size="lg" onClick={() => router.push("/login")} className="w-full">
+              <span>Sign In to Continue</span>
+              <ArrowRight className="h-4 w-4" />
+            </AnimatedButton>
+          </AnimatedCard>
         ) : (
-          <div className="p-6 rounded-3xl bg-white border border-[#DCE4EA] shadow-card space-y-4">
+          <AnimatedCard className="p-5 sm:p-6 space-y-4 text-left">
             {error && (
-              <div className="p-3 rounded-xl bg-[#FFE4E6] text-[#E11D48] text-xs font-semibold">
+              <div className="p-3 rounded-2xl bg-[#EF5350]/12 border border-[#EF5350]/40 text-[#C62828] dark:text-[#FF8A80] text-xs font-semibold">
                 {error}
               </div>
             )}
             {infoMessage && (
-              <div className="p-3 rounded-xl bg-[#DCFCE7] text-[#16A34A] text-xs font-semibold">
+              <div className="p-3 rounded-2xl bg-[#4DBD75]/15 border border-[#4DBD75]/40 text-[#227D44] dark:text-[#7CE0A0] text-xs font-semibold">
                 {infoMessage}
               </div>
             )}
 
-            <form onSubmit={handleVerify} className="space-y-4">
-              <div className="space-y-1.5">
-                <label className="text-xs font-bold text-[#172B3A] flex items-center gap-1.5">
-                  <KeyRound className="h-3.5 w-3.5 text-[#123B4A]" />
-                  <span>Verification Token</span>
-                </label>
-                <Input
-                  type="text"
-                  required
-                  value={token}
-                  onChange={(e) => setToken(e.target.value)}
-                  placeholder="Paste verification token"
-                  className="h-11 rounded-2xl border-[#DCE4EA] bg-[#F5F7FA] text-xs focus:ring-[#123B4A]"
-                />
-              </div>
+            <form onSubmit={handleVerify} className="space-y-3.5">
+              <AnimatedInput
+                id="verify-token"
+                label="Verification Token"
+                type="text"
+                required
+                value={token}
+                onChange={(e) => setToken(e.target.value)}
+                placeholder="Paste verification token"
+                icon={<KeyRound className="h-4 w-4" />}
+              />
 
-              <Button
+              <AnimatedButton
                 type="submit"
-                disabled={isVerifying || !token}
-                className="w-full bg-gradient-to-r from-[#123B4A] to-[#168C83] hover:opacity-95 text-white h-11 rounded-2xl font-bold text-sm shadow-soft transition-all"
+                variant="gradient"
+                size="lg"
+                loading={isVerifying}
+                disabled={!token}
+                className="w-full"
               >
-                {isVerifying ? "Verifying Token..." : "Confirm & Verify"}
-              </Button>
+                <span>{isVerifying ? "Verifying..." : "Confirm & Verify Email"}</span>
+                {!isVerifying && <ArrowRight className="h-4 w-4" />}
+              </AnimatedButton>
             </form>
 
-            <div className="text-center pt-1">
+            <div className="text-center">
               <button
                 type="button"
                 onClick={() => setShowResend(!showResend)}
-                className="text-xs font-bold text-[#123B4A] inline-flex items-center gap-1.5 hover:underline"
+                className="text-xs font-extrabold text-[#008C95] dark:text-[#10BDB9] inline-flex items-center gap-1.5 hover:underline"
               >
                 <RotateCw className="h-3.5 w-3.5" />
                 <span>Resend Verification Email</span>
@@ -181,42 +180,39 @@ function EmailVerificationContent() {
             </div>
 
             {showResend && (
-              <form onSubmit={handleResend} className="pt-3 border-t border-[#DCE4EA] space-y-2.5">
-                <div className="relative flex items-center">
-                  <Mail className="absolute left-3 h-3.5 w-3.5 text-[#556B7A]" />
-                  <Input
-                    type="email"
-                    required
-                    value={resendEmail}
-                    onChange={(e) => setResendEmail(e.target.value)}
-                    placeholder="Enter your registered email"
-                    className="h-10 pl-9 rounded-xl border-[#DCE4EA] bg-[#F5F7FA] text-xs"
-                  />
-                </div>
-                <Button
+              <form onSubmit={handleResend} className="pt-3 border-t border-[#CBEAEC] dark:border-[#173B4B] space-y-2.5">
+                <AnimatedInput
+                  type="email"
+                  required
+                  value={resendEmail}
+                  onChange={(e) => setResendEmail(e.target.value)}
+                  placeholder="Enter registered email"
+                  icon={<Mail className="h-4 w-4" />}
+                />
+                <AnimatedButton
                   type="submit"
-                  disabled={isResending || !resendEmail}
-                  className="w-full h-9 rounded-xl bg-[#E6F4F3] text-[#123B4A] hover:bg-[#DCE4EA] text-xs font-bold"
+                  variant="secondary"
+                  size="sm"
+                  loading={isResending}
+                  disabled={!resendEmail}
+                  className="w-full rounded-xl"
                 >
-                  {isResending ? "Sending..." : "Send Verification Link"}
-                </Button>
+                  Send Verification Link
+                </AnimatedButton>
               </form>
             )}
-          </div>
+          </AnimatedCard>
         )}
 
-        <div className="p-3.5 rounded-2xl bg-[#E6F4F3]/60 border border-[#DCE4EA] flex items-start gap-3">
-          <ShieldCheck className="h-4 w-4 text-[#123B4A] shrink-0 mt-0.5" />
-          <p className="text-[11px] text-[#556B7A] leading-tight">
-            Security policy: Accounts must possess a verified email address to sign in to NGO operational roles.
-          </p>
+        <div className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#4F6B7A] dark:text-[#8EB7C2]">
+          <ShieldCheck className="h-3.5 w-3.5 text-[#008C95] dark:text-[#10BDB9]" />
+          <span>Verified emails are required prior to signing in</span>
         </div>
       </div>
 
-      {/* Footer */}
-      <div className="text-center pt-4">
-        <Link href="/login" className="text-xs font-bold text-[#123B4A] hover:underline">
-          Return to Sign In
+      <div className="relative z-10 text-center pb-2">
+        <Link href="/login" className="text-xs font-extrabold text-[#008C95] dark:text-[#10BDB9] hover:underline">
+          Return to Log In
         </Link>
       </div>
     </div>
@@ -225,7 +221,7 @@ function EmailVerificationContent() {
 
 export default function EmailVerificationPage() {
   return (
-    <Suspense fallback={<div className="min-h-screen bg-[#F5F7FA]" />}>
+    <Suspense fallback={<div className="min-h-screen bg-[#F5FCFD] dark:bg-[#081A23]" />}>
       <EmailVerificationContent />
     </Suspense>
   );

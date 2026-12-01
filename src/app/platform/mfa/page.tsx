@@ -97,17 +97,17 @@ export default function PlatformMfaPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#110E26] text-white flex items-center justify-center">
-        <Loader2 className="w-8 h-8 animate-spin text-[#168C83]" />
+      <div className="min-h-screen bg-[#081A23] text-white flex items-center justify-center">
+        <Loader2 className="w-8 h-8 animate-spin text-[#10BDB9]" />
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-[#110E26] text-white flex flex-col justify-center items-center px-4 py-8">
-      <div className="max-w-md w-full bg-[#1B173B] border border-teal-900/50 rounded-3xl p-8 shadow-2xl shadow-teal-950/60 space-y-6">
+    <div className="min-h-screen bg-[#081A23] text-white flex flex-col justify-center items-center px-4 py-8">
+      <div className="max-w-md w-full bg-[#0E2530] border border-teal-900/50 rounded-3xl p-8 shadow-2xl shadow-teal-950/60 space-y-6">
         <div className="flex flex-col items-center text-center">
-          <div className="w-14 h-14 rounded-2xl bg-gradient-to-tr from-[#123B4A] to-[#168C83] flex items-center justify-center mb-3 shadow-lg shadow-teal-600/30">
+          <div className="w-14 h-14 rounded-2xl bg-gradient-to-tr from-[#008C95] to-[#10BDB9] flex items-center justify-center mb-3 shadow-lg shadow-teal-600/30">
             <ShieldCheck className="w-7 h-7" />
           </div>
           <h1 className="text-xl font-black tracking-tight">Platform Owner MFA</h1>
@@ -129,7 +129,7 @@ export default function PlatformMfaPage() {
 
         {recoveryCodes ? (
           <div className="space-y-4">
-            <div className="p-4 rounded-2xl bg-[#12232D] border border-teal-900/70 space-y-2">
+            <div className="p-4 rounded-2xl bg-[#0E2530] border border-teal-900/70 space-y-2">
               <div className="flex items-center gap-2 text-emerald-400 text-xs font-bold">
                 <CheckCircle2 className="w-4 h-4" />
                 <span>MFA Activated Successfully</span>
@@ -141,7 +141,7 @@ export default function PlatformMfaPage() {
                 {recoveryCodes.map((rc) => (
                   <code
                     key={rc}
-                    className="px-2.5 py-1.5 rounded-lg bg-[#1B173B] border border-teal-800/50 text-center text-xs font-mono text-teal-200"
+                    className="px-2.5 py-1.5 rounded-lg bg-[#0E2530] border border-teal-800/50 text-center text-xs font-mono text-teal-200"
                   >
                     {rc}
                   </code>
@@ -150,7 +150,7 @@ export default function PlatformMfaPage() {
             </div>
             <button
               onClick={() => router.push("/platform/dashboard")}
-              className="w-full py-3 rounded-xl bg-gradient-to-r from-[#123B4A] to-[#168C83] font-bold text-sm flex items-center justify-center gap-2"
+              className="w-full py-3 rounded-xl bg-gradient-to-r from-[#008C95] to-[#10BDB9] font-bold text-sm flex items-center justify-center gap-2"
             >
               <span>Continue to Platform Console</span>
               <ArrowRight className="w-4 h-4" />
@@ -158,13 +158,13 @@ export default function PlatformMfaPage() {
           </div>
         ) : !mfaEnabled && !qrDataUrl ? (
           <div className="space-y-4 text-center">
-            <div className="p-4 rounded-2xl bg-[#12232D] border border-teal-900/60 text-xs text-teal-200/80 leading-relaxed">
+            <div className="p-4 rounded-2xl bg-[#0E2530] border border-teal-900/60 text-xs text-teal-200/80 leading-relaxed">
               Platform Owner accounts require TOTP Multi-Factor Authentication before accessing tenant telemetry or billing controls.
             </div>
             <button
               onClick={handleStartEnrollment}
               disabled={submitting}
-              className="w-full py-3.5 rounded-xl bg-gradient-to-r from-[#123B4A] to-[#168C83] font-bold text-sm flex items-center justify-center gap-2"
+              className="w-full py-3.5 rounded-xl bg-gradient-to-r from-[#008C95] to-[#10BDB9] font-bold text-sm flex items-center justify-center gap-2"
             >
               {submitting ? <Loader2 className="w-4 h-4 animate-spin" /> : <QrCode className="w-4 h-4" />}
               <span>Generate Authenticator QR Code</span>
@@ -173,15 +173,15 @@ export default function PlatformMfaPage() {
         ) : (
           <form onSubmit={handleVerify} className="space-y-4">
             {qrDataUrl && (
-              <div className="p-4 rounded-2xl bg-white text-[#172B3A] flex flex-col items-center space-y-2">
+              <div className="p-4 rounded-2xl bg-white text-[#102B3B] flex flex-col items-center space-y-2">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={qrDataUrl} alt="MFA TOTP QR Code" className="w-44 h-44 rounded-lg" />
                 {manualSecret && (
                   <div className="text-center">
-                    <span className="text-[10px] font-bold uppercase text-[#556B7A] block">
+                    <span className="text-[10px] font-bold uppercase text-[#4F6B7A] block">
                       Manual Key
                     </span>
-                    <code className="text-[11px] font-mono text-[#123B4A] break-all">
+                    <code className="text-[11px] font-mono text-[#008C95] break-all">
                       {manualSecret}
                     </code>
                   </div>
@@ -201,7 +201,7 @@ export default function PlatformMfaPage() {
                     value={recoveryCode}
                     onChange={(e) => setRecoveryCode(e.target.value.toUpperCase())}
                     placeholder="XXXX-XXXX"
-                    className="w-full bg-[#12232D] border border-teal-900/80 rounded-xl pl-10 pr-4 py-3 text-sm font-mono tracking-wider text-white focus:outline-none focus:ring-2 focus:ring-[#168C83]"
+                    className="w-full bg-[#0E2530] border border-teal-900/80 rounded-xl pl-10 pr-4 py-3 text-sm font-mono tracking-wider text-white focus:outline-none focus:ring-2 focus:ring-[#10BDB9]"
                     required
                   />
                 ) : (
@@ -212,7 +212,7 @@ export default function PlatformMfaPage() {
                     value={code}
                     onChange={(e) => setCode(e.target.value.replace(/\D/g, ""))}
                     placeholder="000000"
-                    className="w-full bg-[#12232D] border border-teal-900/80 rounded-xl pl-10 pr-4 py-3 text-sm font-mono tracking-[0.35em] text-white focus:outline-none focus:ring-2 focus:ring-[#168C83]"
+                    className="w-full bg-[#0E2530] border border-teal-900/80 rounded-xl pl-10 pr-4 py-3 text-sm font-mono tracking-[0.35em] text-white focus:outline-none focus:ring-2 focus:ring-[#10BDB9]"
                     required
                   />
                 )}
@@ -222,7 +222,7 @@ export default function PlatformMfaPage() {
             <button
               type="submit"
               disabled={submitting}
-              className="w-full py-3.5 rounded-xl bg-gradient-to-r from-[#123B4A] to-[#168C83] font-bold text-sm flex items-center justify-center gap-2 disabled:opacity-50"
+              className="w-full py-3.5 rounded-xl bg-gradient-to-r from-[#008C95] to-[#10BDB9] font-bold text-sm flex items-center justify-center gap-2 disabled:opacity-50"
             >
               {submitting ? (
                 <>

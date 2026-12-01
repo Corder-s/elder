@@ -120,28 +120,28 @@ export default function ResidentsPage() {
       <div className="space-y-4">
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-2">
-            <Link href="/" className="h-9 w-9 rounded-xl bg-white border border-[#DCE4EA] flex items-center justify-center">
-              <ArrowLeft className="h-4 w-4 text-[#172B3A]" />
+            <Link href="/" className="h-9 w-9 rounded-xl bg-white border border-[#CBEAEC] flex items-center justify-center">
+              <ArrowLeft className="h-4 w-4 text-[#102B3B]" />
             </Link>
             <div>
-              <h1 className="text-lg font-black text-[#172B3A]">Residents Directory</h1>
-              <p className="text-[11px] text-[#556B7A]">{residents.length} tenant-scoped records</p>
+              <h1 className="text-lg font-black text-[#102B3B]">Residents Directory</h1>
+              <p className="text-[11px] text-[#4F6B7A]">{residents.length} tenant-scoped records</p>
             </div>
           </div>
           {canCreate && (
-            <Button onClick={openAddModal} size="sm" className="rounded-xl bg-[#123B4A] text-white text-xs font-bold">
+            <Button onClick={openAddModal} size="sm" className="rounded-xl bg-[#008C95] text-white text-xs font-bold">
               <Plus className="h-3.5 w-3.5 mr-1" /> Admit
             </Button>
           )}
         </div>
 
         <div className="relative">
-          <Search className="h-4 w-4 text-[#556B7A] absolute left-3.5 top-3.5" />
+          <Search className="h-4 w-4 text-[#4F6B7A] absolute left-3.5 top-3.5" />
           <input
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search by resident name or RES number..."
-            className="w-full h-11 rounded-2xl border border-[#DCE4EA] bg-white pl-10 pr-4 text-xs"
+            className="w-full h-11 rounded-2xl border border-[#CBEAEC] bg-white pl-10 pr-4 text-xs"
           />
         </div>
 
@@ -151,7 +151,7 @@ export default function ResidentsPage() {
               key={s.id}
               onClick={() => setStatusFilter(s.id)}
               className={`px-3 py-1.5 rounded-full text-[11px] font-bold whitespace-nowrap ${
-                statusFilter === s.id ? "bg-[#123B4A] text-white" : "bg-white border border-[#DCE4EA] text-[#556B7A]"
+                statusFilter === s.id ? "bg-[#008C95] text-white" : "bg-white border border-[#CBEAEC] text-[#4F6B7A]"
               }`}
             >
               {s.label}
@@ -162,14 +162,14 @@ export default function ResidentsPage() {
         {error && <div className="p-3 rounded-2xl bg-[#FFE4E6] text-[#E11D48] text-xs font-semibold">{error}</div>}
 
         {loading ? (
-          <div className="p-6 rounded-3xl bg-white border border-[#DCE4EA] text-center text-xs text-[#556B7A]">
+          <div className="p-6 rounded-3xl bg-white border border-[#CBEAEC] text-center text-xs text-[#4F6B7A]">
             Loading residents...
           </div>
         ) : residents.length === 0 ? (
-          <div className="p-8 rounded-3xl bg-white border border-[#DCE4EA] text-center space-y-2">
-            <Users className="h-8 w-8 text-[#123B4A] mx-auto opacity-60" />
-            <p className="text-xs font-bold text-[#172B3A]">No residents found</p>
-            <p className="text-[11px] text-[#556B7A]">Admit a resident directly or convert an approved rescue case.</p>
+          <div className="p-8 rounded-3xl bg-white border border-[#CBEAEC] text-center space-y-2">
+            <Users className="h-8 w-8 text-[#008C95] mx-auto opacity-60" />
+            <p className="text-xs font-bold text-[#102B3B]">No residents found</p>
+            <p className="text-[11px] text-[#4F6B7A]">Admit a resident directly or convert an approved rescue case.</p>
           </div>
         ) : (
           <div className="space-y-2.5">
@@ -177,21 +177,21 @@ export default function ResidentsPage() {
               <Link
                 key={r.id}
                 href={`/residents/${r.id}`}
-                className="block p-4 rounded-3xl bg-white border border-[#DCE4EA] shadow-card hover:border-[#123B4A] transition-colors"
+                className="block p-4 rounded-3xl bg-white border border-[#CBEAEC] shadow-card hover:border-[#008C95] transition-colors"
               >
                 <div className="flex items-center justify-between gap-3">
                   <div className="flex items-center gap-3 min-w-0">
-                    <div className="h-11 w-11 rounded-2xl bg-[#E6F4F3] text-[#123B4A] flex items-center justify-center font-black shrink-0">
+                    <div className="h-11 w-11 rounded-2xl bg-[#DDF7F8] text-[#008C95] flex items-center justify-center font-black shrink-0">
                       {(r.full_name || "R").charAt(0).toUpperCase()}
                     </div>
                     <div className="min-w-0">
-                      <p className="text-sm font-black text-[#172B3A] truncate">{r.full_name}</p>
-                      <p className="text-[11px] text-[#556B7A]">
+                      <p className="text-sm font-black text-[#102B3B] truncate">{r.full_name}</p>
+                      <p className="text-[11px] text-[#4F6B7A]">
                         {r.resident_number} • {r.gender}
                         {r.age_estimate ? ` • ${r.age_estimate}y` : ""}
                       </p>
-                      <p className="text-[10px] text-[#556B7A] flex items-center gap-1 mt-0.5">
-                        <BedDouble className="h-3 w-3 text-[#123B4A]" />
+                      <p className="text-[10px] text-[#4F6B7A] flex items-center gap-1 mt-0.5">
+                        <BedDouble className="h-3 w-3 text-[#008C95]" />
                         {r.room_number ? `Room ${r.room_number} • Bed ${r.bed_code || "-"}` : "Bed Unassigned"}
                       </p>
                     </div>
@@ -200,7 +200,7 @@ export default function ResidentsPage() {
                     <Badge variant="purple" className="text-[10px] uppercase">
                       {(r.resident_status || "active").replace(/_/g, " ")}
                     </Badge>
-                    <ChevronRight className="h-4 w-4 text-[#556B7A]" />
+                    <ChevronRight className="h-4 w-4 text-[#4F6B7A]" />
                   </div>
                 </div>
               </Link>
@@ -225,21 +225,21 @@ export default function ResidentsPage() {
                 </Button>
               </div>
             )}
-            <input required placeholder="Resident Full Name (or Unknown Identifier) *" value={form.fullName} onChange={(e) => setForm({ ...form, fullName: e.target.value })} className="w-full h-10 rounded-xl border border-[#DCE4EA] bg-[#F5F7FA] px-3" />
+            <input required placeholder="Resident Full Name (or Unknown Identifier) *" value={form.fullName} onChange={(e) => setForm({ ...form, fullName: e.target.value })} className="w-full h-10 rounded-xl border border-[#CBEAEC] bg-[#F5FCFD] px-3" />
             <div className="grid grid-cols-2 gap-2">
-              <select value={form.gender} onChange={(e) => setForm({ ...form, gender: e.target.value })} className="h-10 rounded-xl border border-[#DCE4EA] bg-[#F5F7FA] px-2.5">
+              <select value={form.gender} onChange={(e) => setForm({ ...form, gender: e.target.value })} className="h-10 rounded-xl border border-[#CBEAEC] bg-[#F5FCFD] px-2.5">
                 <option value="Male">Male</option>
                 <option value="Female">Female</option>
                 <option value="Other">Other</option>
               </select>
-              <input type="number" placeholder="Approx. Age" value={form.ageEstimate} onChange={(e) => setForm({ ...form, ageEstimate: e.target.value })} className="h-10 rounded-xl border border-[#DCE4EA] bg-[#F5F7FA] px-3" />
+              <input type="number" placeholder="Approx. Age" value={form.ageEstimate} onChange={(e) => setForm({ ...form, ageEstimate: e.target.value })} className="h-10 rounded-xl border border-[#CBEAEC] bg-[#F5FCFD] px-3" />
             </div>
-            <select value={form.identityStatus} onChange={(e) => setForm({ ...form, identityStatus: e.target.value })} className="w-full h-10 rounded-xl border border-[#DCE4EA] bg-[#F5F7FA] px-2.5">
+            <select value={form.identityStatus} onChange={(e) => setForm({ ...form, identityStatus: e.target.value })} className="w-full h-10 rounded-xl border border-[#CBEAEC] bg-[#F5FCFD] px-2.5">
               <option value="verified">Verified Identity</option>
               <option value="approximate">Approximate Identity</option>
               <option value="unknown">Incomplete / Unknown Identity</option>
             </select>
-            <select value={form.bedId} onChange={(e) => setForm({ ...form, bedId: e.target.value })} className="w-full h-10 rounded-xl border border-[#DCE4EA] bg-[#F5F7FA] px-2.5">
+            <select value={form.bedId} onChange={(e) => setForm({ ...form, bedId: e.target.value })} className="w-full h-10 rounded-xl border border-[#CBEAEC] bg-[#F5FCFD] px-2.5">
               <option value="">Assign Bed Later</option>
               {availableBeds.map((b) => (
                 <option key={b.id} value={b.id}>
@@ -247,9 +247,9 @@ export default function ResidentsPage() {
                 </option>
               ))}
             </select>
-            <input placeholder="Initial Condition / Diagnosis" value={form.primaryDiagnosis} onChange={(e) => setForm({ ...form, primaryDiagnosis: e.target.value })} className="w-full h-10 rounded-xl border border-[#DCE4EA] bg-[#F5F7FA] px-3" />
-            <input placeholder="Emergency Contact (optional)" value={form.emergencyContact} onChange={(e) => setForm({ ...form, emergencyContact: e.target.value })} className="w-full h-10 rounded-xl border border-[#DCE4EA] bg-[#F5F7FA] px-3" />
-            <Button onClick={() => handleDirectAdmission(false)} disabled={submitting || !form.fullName.trim()} className="w-full rounded-xl bg-[#123B4A] text-white font-bold text-xs">
+            <input placeholder="Initial Condition / Diagnosis" value={form.primaryDiagnosis} onChange={(e) => setForm({ ...form, primaryDiagnosis: e.target.value })} className="w-full h-10 rounded-xl border border-[#CBEAEC] bg-[#F5FCFD] px-3" />
+            <input placeholder="Emergency Contact (optional)" value={form.emergencyContact} onChange={(e) => setForm({ ...form, emergencyContact: e.target.value })} className="w-full h-10 rounded-xl border border-[#CBEAEC] bg-[#F5FCFD] px-3" />
+            <Button onClick={() => handleDirectAdmission(false)} disabled={submitting || !form.fullName.trim()} className="w-full rounded-xl bg-[#008C95] text-white font-bold text-xs">
               {submitting ? "Admitting..." : "Complete Direct Admission"}
             </Button>
           </div>

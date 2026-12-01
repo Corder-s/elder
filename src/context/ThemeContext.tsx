@@ -1,6 +1,7 @@
 "use client";
 
 import React, { createContext, useContext, useEffect, useState } from "react";
+import { MotionConfig } from "framer-motion";
 
 type ThemeMode = "light" | "dark";
 export type UiLanguage = "en" | "hi";
@@ -13,6 +14,7 @@ interface ThemeContextValue {
   setLanguage: (lang: UiLanguage) => void;
   reducedMotion: boolean;
   setReducedMotion: (v: boolean) => void;
+  isBackgrounded: boolean;
 }
 
 const ThemeContext = createContext<ThemeContextValue | undefined>(undefined);
@@ -21,6 +23,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const [theme, setThemeState] = useState<ThemeMode>("light");
   const [language, setLanguageState] = useState<UiLanguage>("en");
   const [reducedMotion, setReducedMotionState] = useState(false);
+  const [isBackgrounded, setIsBackgrounded] = useState(false);
 
   useEffect(() => {
     try {
@@ -42,6 +45,15 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     } catch {
       // Ignore storage unavailable errors
     }
+
+    const handleVisibility = () => {
+      const hidden = typeof document !== "undefined" && document.visibilityState === "hidden";
+      setIsBackgrounded(hidden);
+      document.documentElement.classList.toggle("app-backgrounded", hidden);
+    };
+
+    document.addEventListener("visibilitychange", handleVisibility);
+    return () => document.removeEventListener("visibilitychange", handleVisibility);
   }, []);
 
   const setTheme = (t: ThemeMode) => {
@@ -71,15 +83,28 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
 
   return (
     <ThemeContext.Provider
-      value={{ theme, setTheme, toggleTheme, language, setLanguage, reducedMotion, setReducedMotion }}
+      value={{
+        theme,
+        setTheme,
+        toggleTheme,
+        language,
+        setLanguage,
+        reducedMotion,
+        setReducedMotion,
+        isBackgrounded,
+      }}
     >
-      {children}
+      <MotionConfig reducedMotion={reducedMotion || isBackgrounded ? "always" : "user"}>
+        {children}
+      </MotionConfig>
     </ThemeContext.Provider>
   );
 }
 
 export function useTheme() {
   const ctx = useContext(ThemeContext);
-  if (!ctx) throw new Error("useTheme must be used inside ThemeProvider");
+  if (!ctx) {
+    throw new Error("useTheme must be used inside ThemeProvider");
+  }
   return ctx;
 }

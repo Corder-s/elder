@@ -173,19 +173,19 @@ export default function SettingsPage() {
   return (
     <AppShell>
       <div className="space-y-4">
-        <h1 className="text-lg font-extrabold text-[#172B3A] dark:text-slate-100">
+        <h1 className="text-lg font-extrabold text-[#102B3B] dark:text-slate-100">
           Settings & Security
         </h1>
         {/* Profile Header Card */}
-        <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-[#DCE4EA] dark:border-slate-800 shadow-card flex items-center gap-3.5">
-          <div className="h-14 w-14 rounded-2xl bg-[#123B4A] text-white flex items-center justify-center font-bold text-lg shadow-soft shrink-0">
+        <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-[#CBEAEC] dark:border-slate-800 shadow-card flex items-center gap-3.5">
+          <div className="h-14 w-14 rounded-2xl bg-[#008C95] text-white flex items-center justify-center font-bold text-lg shadow-soft shrink-0">
             {initials}
           </div>
           <div className="flex-1 min-w-0">
-            <h2 className="text-base font-bold text-[#172B3A] dark:text-slate-100 truncate">
+            <h2 className="text-base font-bold text-[#102B3B] dark:text-slate-100 truncate">
               {user?.displayName || "Authenticated User"}
             </h2>
-            <p className="text-xs text-[#556B7A] dark:text-slate-400 truncate">
+            <p className="text-xs text-[#4F6B7A] dark:text-slate-400 truncate">
               {user?.email || "Account active"}
             </p>
             <div className="flex flex-wrap items-center gap-1.5 mt-1.5">
@@ -205,167 +205,167 @@ export default function SettingsPage() {
 
         {/* Workspace & Organization Administration */}
         {(isPlatformAdmin || canReadOrgSettings || canReadBilling || canExportAudit) && (
-          <div className="rounded-2xl bg-white dark:bg-slate-900 border border-[#DCE4EA] dark:border-slate-800 shadow-card divide-y divide-[#DCE4EA] dark:divide-slate-800">
-            <div className="px-4 py-2.5 text-[11px] font-bold uppercase tracking-wider text-[#556B7A] dark:text-slate-400">
+          <div className="rounded-2xl bg-white dark:bg-slate-900 border border-[#CBEAEC] dark:border-slate-800 shadow-card divide-y divide-[#CBEAEC] dark:divide-slate-800">
+            <div className="px-4 py-2.5 text-[11px] font-bold uppercase tracking-wider text-[#4F6B7A] dark:text-slate-400">
               Workspace & Governance
             </div>
             {isPlatformAdmin && (
               <Link
                 href="/platform/settings"
-                className="flex items-center justify-between p-4 hover:bg-[#F5F7FA] dark:hover:bg-slate-800/50 transition-colors"
+                className="flex items-center justify-between p-4 hover:bg-[#F5FCFD] dark:hover:bg-slate-800/50 transition-colors"
               >
                 <div className="flex items-center gap-3">
-                  <ShieldCheck className="h-5 w-5 text-[#168C83]" />
+                  <ShieldCheck className="h-5 w-5 text-[#10BDB9]" />
                   <div>
-                    <p className="text-sm font-semibold text-[#172B3A] dark:text-slate-100">
+                    <p className="text-sm font-semibold text-[#102B3B] dark:text-slate-100">
                       Platform Owner Settings & Security
                     </p>
-                    <p className="text-xs text-[#556B7A] dark:text-slate-400">
+                    <p className="text-xs text-[#4F6B7A] dark:text-slate-400">
                       Plan pricing, AI limits, and platform-level security policies
                     </p>
                   </div>
                 </div>
-                <ChevronRight className="h-4 w-4 text-[#556B7A]" />
+                <ChevronRight className="h-4 w-4 text-[#4F6B7A]" />
               </Link>
             )}
             {!isPlatformAdmin && canReadOrgSettings && (
               <Link
                 href="/setup"
-                className="flex items-center justify-between p-4 hover:bg-[#F5F7FA] dark:hover:bg-slate-800/50 transition-colors"
+                className="flex items-center justify-between p-4 hover:bg-[#F5FCFD] dark:hover:bg-slate-800/50 transition-colors"
               >
                 <div className="flex items-center gap-3">
-                  <Building2 className="h-5 w-5 text-[#168C83]" />
+                  <Building2 className="h-5 w-5 text-[#10BDB9]" />
                   <div>
-                    <p className="text-sm font-semibold text-[#172B3A] dark:text-slate-100">
+                    <p className="text-sm font-semibold text-[#102B3B] dark:text-slate-100">
                       Organization & Branch Setup
                     </p>
-                    <p className="text-xs text-[#556B7A] dark:text-slate-400">
+                    <p className="text-xs text-[#4F6B7A] dark:text-slate-400">
                       Configure branches, NGO details, and onboarding checklist
                     </p>
                   </div>
                 </div>
-                <ChevronRight className="h-4 w-4 text-[#556B7A]" />
+                <ChevronRight className="h-4 w-4 text-[#4F6B7A]" />
               </Link>
             )}
             {!isPlatformAdmin && canReadBilling && (
               <Link
                 href="/settings/billing"
-                className="flex items-center justify-between p-4 hover:bg-[#F5F7FA] dark:hover:bg-slate-800/50 transition-colors"
+                className="flex items-center justify-between p-4 hover:bg-[#F5FCFD] dark:hover:bg-slate-800/50 transition-colors"
               >
                 <div className="flex items-center gap-3">
-                  <CreditCard className="h-5 w-5 text-[#168C83]" />
+                  <CreditCard className="h-5 w-5 text-[#10BDB9]" />
                   <div>
-                    <p className="text-sm font-semibold text-[#172B3A] dark:text-slate-100">
+                    <p className="text-sm font-semibold text-[#102B3B] dark:text-slate-100">
                       Subscription & Billing
                     </p>
-                    <p className="text-xs text-[#556B7A] dark:text-slate-400">
+                    <p className="text-xs text-[#4F6B7A] dark:text-slate-400">
                       Plan quotas, invoices, and payment history
                     </p>
                   </div>
                 </div>
-                <ChevronRight className="h-4 w-4 text-[#556B7A]" />
+                <ChevronRight className="h-4 w-4 text-[#4F6B7A]" />
               </Link>
             )}
             {!isPlatformAdmin && canExportAudit && (
               <Link
                 href="/settings/exports"
-                className="flex items-center justify-between p-4 hover:bg-[#F5F7FA] dark:hover:bg-slate-800/50 transition-colors"
+                className="flex items-center justify-between p-4 hover:bg-[#F5FCFD] dark:hover:bg-slate-800/50 transition-colors"
               >
                 <div className="flex items-center gap-3">
-                  <Download className="h-5 w-5 text-[#168C83]" />
+                  <Download className="h-5 w-5 text-[#10BDB9]" />
                   <div>
-                    <p className="text-sm font-semibold text-[#172B3A] dark:text-slate-100">
+                    <p className="text-sm font-semibold text-[#102B3B] dark:text-slate-100">
                       Data Exports & Audit Bundles
                     </p>
-                    <p className="text-xs text-[#556B7A] dark:text-slate-400">
+                    <p className="text-xs text-[#4F6B7A] dark:text-slate-400">
                       Download compliance records and resident datasets
                     </p>
                   </div>
                 </div>
-                <ChevronRight className="h-4 w-4 text-[#556B7A]" />
+                <ChevronRight className="h-4 w-4 text-[#4F6B7A]" />
               </Link>
             )}
           </div>
         )}
 
         {/* Personalization, Notifications & Security */}
-        <div className="rounded-2xl bg-white dark:bg-slate-900 border border-[#DCE4EA] dark:border-slate-800 shadow-card divide-y divide-[#DCE4EA] dark:divide-slate-800">
-          <div className="px-4 py-2.5 text-[11px] font-bold uppercase tracking-wider text-[#556B7A] dark:text-slate-400">
+        <div className="rounded-2xl bg-white dark:bg-slate-900 border border-[#CBEAEC] dark:border-slate-800 shadow-card divide-y divide-[#CBEAEC] dark:divide-slate-800">
+          <div className="px-4 py-2.5 text-[11px] font-bold uppercase tracking-wider text-[#4F6B7A] dark:text-slate-400">
             Personalization & Security
           </div>
 
           <button
             onClick={() => openSection("preferences")}
-            className="w-full flex items-center justify-between p-4 hover:bg-[#F5F7FA] dark:hover:bg-slate-800/50 transition-colors text-left"
+            className="w-full flex items-center justify-between p-4 hover:bg-[#F5FCFD] dark:hover:bg-slate-800/50 transition-colors text-left"
           >
             <div className="flex items-center gap-3">
               {theme === "dark" ? (
-                <Moon className="h-5 w-5 text-[#168C83]" />
+                <Moon className="h-5 w-5 text-[#10BDB9]" />
               ) : (
-                <Sun className="h-5 w-5 text-[#168C83]" />
+                <Sun className="h-5 w-5 text-[#10BDB9]" />
               )}
               <div>
-                <p className="text-sm font-semibold text-[#172B3A] dark:text-slate-100">
+                <p className="text-sm font-semibold text-[#102B3B] dark:text-slate-100">
                   Theme, Language & Accessibility
                 </p>
-                <p className="text-xs text-[#556B7A] dark:text-slate-400">
+                <p className="text-xs text-[#4F6B7A] dark:text-slate-400">
                   {theme === "dark" ? "Dark theme" : "Light theme"} •{" "}
                   {language === "hi" ? "हिन्दी (Hindi)" : "English"} •{" "}
                   {reducedMotion ? "Reduced motion" : "Standard motion"}
                 </p>
               </div>
             </div>
-            <ChevronRight className="h-4 w-4 text-[#556B7A]" />
+            <ChevronRight className="h-4 w-4 text-[#4F6B7A]" />
           </button>
 
           <button
             onClick={() => openSection("notifications")}
-            className="w-full flex items-center justify-between p-4 hover:bg-[#F5F7FA] dark:hover:bg-slate-800/50 transition-colors text-left"
+            className="w-full flex items-center justify-between p-4 hover:bg-[#F5FCFD] dark:hover:bg-slate-800/50 transition-colors text-left"
           >
             <div className="flex items-center gap-3">
-              <Bell className="h-5 w-5 text-[#168C83]" />
+              <Bell className="h-5 w-5 text-[#10BDB9]" />
               <div>
-                <p className="text-sm font-semibold text-[#172B3A] dark:text-slate-100">
+                <p className="text-sm font-semibold text-[#102B3B] dark:text-slate-100">
                   Notification Preferences
                 </p>
-                <p className="text-xs text-[#556B7A] dark:text-slate-400">
+                <p className="text-xs text-[#4F6B7A] dark:text-slate-400">
                   Medication due alerts, rescue escalations, daily summaries
                 </p>
               </div>
             </div>
-            <ChevronRight className="h-4 w-4 text-[#556B7A]" />
+            <ChevronRight className="h-4 w-4 text-[#4F6B7A]" />
           </button>
 
           <button
             onClick={() => openSection("sessions")}
-            className="w-full flex items-center justify-between p-4 hover:bg-[#F5F7FA] dark:hover:bg-slate-800/50 transition-colors text-left"
+            className="w-full flex items-center justify-between p-4 hover:bg-[#F5FCFD] dark:hover:bg-slate-800/50 transition-colors text-left"
           >
             <div className="flex items-center gap-3">
-              <Smartphone className="h-5 w-5 text-[#168C83]" />
+              <Smartphone className="h-5 w-5 text-[#10BDB9]" />
               <div>
-                <p className="text-sm font-semibold text-[#172B3A] dark:text-slate-100">
+                <p className="text-sm font-semibold text-[#102B3B] dark:text-slate-100">
                   Active Devices & Sessions
                 </p>
-                <p className="text-xs text-[#556B7A] dark:text-slate-400">
+                <p className="text-xs text-[#4F6B7A] dark:text-slate-400">
                   Inspect and revoke logged-in web and Android app sessions
                 </p>
               </div>
             </div>
-            <ChevronRight className="h-4 w-4 text-[#556B7A]" />
+            <ChevronRight className="h-4 w-4 text-[#4F6B7A]" />
           </button>
 
           {isPlatformAdmin ? (
             <Link
               href="/platform/mfa"
-              className="flex items-center justify-between p-4 hover:bg-[#F5F7FA] dark:hover:bg-slate-800/50 transition-colors"
+              className="flex items-center justify-between p-4 hover:bg-[#F5FCFD] dark:hover:bg-slate-800/50 transition-colors"
             >
               <div className="flex items-center gap-3">
-                <KeyRound className="h-5 w-5 text-[#168C83]" />
+                <KeyRound className="h-5 w-5 text-[#10BDB9]" />
                 <div>
-                  <p className="text-sm font-semibold text-[#172B3A] dark:text-slate-100">
+                  <p className="text-sm font-semibold text-[#102B3B] dark:text-slate-100">
                     Multi-Factor Authentication (MFA)
                   </p>
-                  <p className="text-xs text-[#556B7A] dark:text-slate-400">
+                  <p className="text-xs text-[#4F6B7A] dark:text-slate-400">
                     Manage TOTP authenticator and recovery codes
                   </p>
                 </div>
@@ -375,82 +375,82 @@ export default function SettingsPage() {
           ) : (
             <Link
               href="/forgot-password"
-              className="flex items-center justify-between p-4 hover:bg-[#F5F7FA] dark:hover:bg-slate-800/50 transition-colors"
+              className="flex items-center justify-between p-4 hover:bg-[#F5FCFD] dark:hover:bg-slate-800/50 transition-colors"
             >
               <div className="flex items-center gap-3">
-                <KeyRound className="h-5 w-5 text-[#168C83]" />
+                <KeyRound className="h-5 w-5 text-[#10BDB9]" />
                 <div>
-                  <p className="text-sm font-semibold text-[#172B3A] dark:text-slate-100">
+                  <p className="text-sm font-semibold text-[#102B3B] dark:text-slate-100">
                     Password & Account Recovery
                   </p>
-                  <p className="text-xs text-[#556B7A] dark:text-slate-400">
+                  <p className="text-xs text-[#4F6B7A] dark:text-slate-400">
                     Request a secure password reset email anytime
                   </p>
                 </div>
               </div>
-              <ChevronRight className="h-4 w-4 text-[#556B7A]" />
+              <ChevronRight className="h-4 w-4 text-[#4F6B7A]" />
             </Link>
           )}
         </div>
 
         {/* Privacy, Help & Diagnostics */}
-        <div className="rounded-2xl bg-white dark:bg-slate-900 border border-[#DCE4EA] dark:border-slate-800 shadow-card divide-y divide-[#DCE4EA] dark:divide-slate-800">
-          <div className="px-4 py-2.5 text-[11px] font-bold uppercase tracking-wider text-[#556B7A] dark:text-slate-400">
+        <div className="rounded-2xl bg-white dark:bg-slate-900 border border-[#CBEAEC] dark:border-slate-800 shadow-card divide-y divide-[#CBEAEC] dark:divide-slate-800">
+          <div className="px-4 py-2.5 text-[11px] font-bold uppercase tracking-wider text-[#4F6B7A] dark:text-slate-400">
             Compliance, Support & Diagnostics
           </div>
 
           <button
             onClick={() => openSection("privacy")}
-            className="w-full flex items-center justify-between p-4 hover:bg-[#F5F7FA] dark:hover:bg-slate-800/50 transition-colors text-left"
+            className="w-full flex items-center justify-between p-4 hover:bg-[#F5FCFD] dark:hover:bg-slate-800/50 transition-colors text-left"
           >
             <div className="flex items-center gap-3">
-              <ShieldCheck className="h-5 w-5 text-[#168C83]" />
+              <ShieldCheck className="h-5 w-5 text-[#10BDB9]" />
               <div>
-                <p className="text-sm font-semibold text-[#172B3A] dark:text-slate-100">
+                <p className="text-sm font-semibold text-[#102B3B] dark:text-slate-100">
                   Tenant Isolation & Data Privacy
                 </p>
-                <p className="text-xs text-[#556B7A] dark:text-slate-400">
+                <p className="text-xs text-[#4F6B7A] dark:text-slate-400">
                   Postgres RLS enforcement and clinical access separation
                 </p>
               </div>
             </div>
-            <ChevronRight className="h-4 w-4 text-[#556B7A]" />
+            <ChevronRight className="h-4 w-4 text-[#4F6B7A]" />
           </button>
 
           <button
             onClick={() => openSection("help")}
-            className="w-full flex items-center justify-between p-4 hover:bg-[#F5F7FA] dark:hover:bg-slate-800/50 transition-colors text-left"
+            className="w-full flex items-center justify-between p-4 hover:bg-[#F5FCFD] dark:hover:bg-slate-800/50 transition-colors text-left"
           >
             <div className="flex items-center gap-3">
-              <HelpCircle className="h-5 w-5 text-[#168C83]" />
+              <HelpCircle className="h-5 w-5 text-[#10BDB9]" />
               <div>
-                <p className="text-sm font-semibold text-[#172B3A] dark:text-slate-100">
+                <p className="text-sm font-semibold text-[#102B3B] dark:text-slate-100">
                   Help & Operational Support
                 </p>
-                <p className="text-xs text-[#556B7A] dark:text-slate-400">
+                <p className="text-xs text-[#4F6B7A] dark:text-slate-400">
                   Workflow guides, role permissions, and escalation support
                 </p>
               </div>
             </div>
-            <ChevronRight className="h-4 w-4 text-[#556B7A]" />
+            <ChevronRight className="h-4 w-4 text-[#4F6B7A]" />
           </button>
 
           <button
             onClick={() => openSection("about")}
-            className="w-full flex items-center justify-between p-4 hover:bg-[#F5F7FA] dark:hover:bg-slate-800/50 transition-colors text-left"
+            className="w-full flex items-center justify-between p-4 hover:bg-[#F5FCFD] dark:hover:bg-slate-800/50 transition-colors text-left"
           >
             <div className="flex items-center gap-3">
-              <Info className="h-5 w-5 text-[#168C83]" />
+              <Info className="h-5 w-5 text-[#10BDB9]" />
               <div>
-                <p className="text-sm font-semibold text-[#172B3A] dark:text-slate-100">
+                <p className="text-sm font-semibold text-[#102B3B] dark:text-slate-100">
                   About ElderCare OS & System Health
                 </p>
-                <p className="text-xs text-[#556B7A] dark:text-slate-400">
+                <p className="text-xs text-[#4F6B7A] dark:text-slate-400">
                   App version 2.0 • Live backend connectivity check
                 </p>
               </div>
             </div>
-            <ChevronRight className="h-4 w-4 text-[#556B7A]" />
+            <ChevronRight className="h-4 w-4 text-[#4F6B7A]" />
           </button>
         </div>
 
@@ -459,7 +459,7 @@ export default function SettingsPage() {
           <Button
             variant="outline"
             onClick={() => logout()}
-            className="w-full rounded-2xl border-[#DC3545]/30 text-[#DC3545] hover:bg-[#DC3545]/10"
+            className="w-full rounded-2xl border-[#EF5350]/30 text-[#EF5350] hover:bg-[#EF5350]/10"
           >
             <LogOut className="h-4 w-4 mr-2" />
             Sign Out This Device
@@ -484,7 +484,7 @@ export default function SettingsPage() {
       >
         <div className="space-y-4 text-xs">
           <div>
-            <label className="block font-bold text-[#172B3A] dark:text-slate-100 mb-2">
+            <label className="block font-bold text-[#102B3B] dark:text-slate-100 mb-2">
               Color Theme
             </label>
             <div className="grid grid-cols-2 gap-2">
@@ -496,8 +496,8 @@ export default function SettingsPage() {
                 }}
                 className={`p-3 rounded-xl border flex items-center gap-2 font-semibold transition-all ${
                   theme === "light"
-                    ? "border-[#168C83] bg-[#E6F4F3] text-[#123B4A]"
-                    : "border-[#DCE4EA] dark:border-slate-700 text-[#556B7A] dark:text-slate-300"
+                    ? "border-[#10BDB9] bg-[#DDF7F8] text-[#008C95]"
+                    : "border-[#CBEAEC] dark:border-slate-700 text-[#4F6B7A] dark:text-slate-300"
                 }`}
               >
                 <Sun className="h-4 w-4" /> Light Healthcare
@@ -510,8 +510,8 @@ export default function SettingsPage() {
                 }}
                 className={`p-3 rounded-xl border flex items-center gap-2 font-semibold transition-all ${
                   theme === "dark"
-                    ? "border-[#168C83] bg-[#168C83]/20 text-[#2DD4BF]"
-                    : "border-[#DCE4EA] dark:border-slate-700 text-[#556B7A] dark:text-slate-300"
+                    ? "border-[#10BDB9] bg-[#10BDB9]/20 text-[#2DD4BF]"
+                    : "border-[#CBEAEC] dark:border-slate-700 text-[#4F6B7A] dark:text-slate-300"
                 }`}
               >
                 <Moon className="h-4 w-4" /> Dark Mode
@@ -520,8 +520,8 @@ export default function SettingsPage() {
           </div>
 
           <div>
-            <label className="block font-bold text-[#172B3A] dark:text-slate-100 mb-2 flex items-center gap-1.5">
-              <Globe className="h-4 w-4 text-[#168C83]" /> Language Preference
+            <label className="block font-bold text-[#102B3B] dark:text-slate-100 mb-2 flex items-center gap-1.5">
+              <Globe className="h-4 w-4 text-[#10BDB9]" /> Language Preference
             </label>
             <div className="grid grid-cols-2 gap-2">
               <button
@@ -532,8 +532,8 @@ export default function SettingsPage() {
                 }}
                 className={`p-2.5 rounded-xl border font-semibold ${
                   language === "en"
-                    ? "border-[#168C83] bg-[#E6F4F3] text-[#123B4A] dark:bg-[#168C83]/20 dark:text-[#2DD4BF]"
-                    : "border-[#DCE4EA] dark:border-slate-700"
+                    ? "border-[#10BDB9] bg-[#DDF7F8] text-[#008C95] dark:bg-[#10BDB9]/20 dark:text-[#2DD4BF]"
+                    : "border-[#CBEAEC] dark:border-slate-700"
                 }`}
               >
                 English (US/IN)
@@ -546,8 +546,8 @@ export default function SettingsPage() {
                 }}
                 className={`p-2.5 rounded-xl border font-semibold ${
                   language === "hi"
-                    ? "border-[#168C83] bg-[#E6F4F3] text-[#123B4A] dark:bg-[#168C83]/20 dark:text-[#2DD4BF]"
-                    : "border-[#DCE4EA] dark:border-slate-700"
+                    ? "border-[#10BDB9] bg-[#DDF7F8] text-[#008C95] dark:bg-[#10BDB9]/20 dark:text-[#2DD4BF]"
+                    : "border-[#CBEAEC] dark:border-slate-700"
                 }`}
               >
                 हिन्दी (Hindi)
@@ -555,12 +555,12 @@ export default function SettingsPage() {
             </div>
           </div>
 
-          <label className="flex items-center justify-between p-3 rounded-xl border border-[#DCE4EA] dark:border-slate-800 cursor-pointer">
+          <label className="flex items-center justify-between p-3 rounded-xl border border-[#CBEAEC] dark:border-slate-800 cursor-pointer">
             <div>
-              <span className="font-bold block text-[#172B3A] dark:text-slate-100">
+              <span className="font-bold block text-[#102B3B] dark:text-slate-100">
                 Reduced Motion Accessibility
               </span>
-              <span className="text-[11px] text-[#556B7A] dark:text-slate-400">
+              <span className="text-[11px] text-[#4F6B7A] dark:text-slate-400">
                 Disables decorative transitions and animations
               </span>
             </div>
@@ -574,7 +574,7 @@ export default function SettingsPage() {
                   "info"
                 );
               }}
-              className="h-4 w-4 accent-[#168C83]"
+              className="h-4 w-4 accent-[#10BDB9]"
             />
           </label>
         </div>
@@ -609,13 +609,13 @@ export default function SettingsPage() {
           ).map((item) => (
             <label
               key={item.key}
-              className="flex items-center justify-between p-3 rounded-xl border border-[#DCE4EA] dark:border-slate-800 cursor-pointer"
+              className="flex items-center justify-between p-3 rounded-xl border border-[#CBEAEC] dark:border-slate-800 cursor-pointer"
             >
               <div className="pr-3">
-                <span className="font-bold block text-[#172B3A] dark:text-slate-100">
+                <span className="font-bold block text-[#102B3B] dark:text-slate-100">
                   {item.label}
                 </span>
-                <span className="text-[11px] text-[#556B7A] dark:text-slate-400">
+                <span className="text-[11px] text-[#4F6B7A] dark:text-slate-400">
                   {item.desc}
                 </span>
               </div>
@@ -625,7 +625,7 @@ export default function SettingsPage() {
                 onChange={(e) =>
                   handleSaveNotifPrefs({ ...notifPrefs, [item.key]: e.target.checked })
                 }
-                className="h-4 w-4 accent-[#168C83]"
+                className="h-4 w-4 accent-[#10BDB9]"
               />
             </label>
           ))}
@@ -641,24 +641,24 @@ export default function SettingsPage() {
       >
         <div className="space-y-3 text-xs">
           {loadingSessions ? (
-            <p className="text-[#556B7A] py-4 text-center">Loading active sessions...</p>
+            <p className="text-[#4F6B7A] py-4 text-center">Loading active sessions...</p>
           ) : sessions.length === 0 ? (
-            <p className="text-[#556B7A] py-4 text-center">No active session records found.</p>
+            <p className="text-[#4F6B7A] py-4 text-center">No active session records found.</p>
           ) : (
             <div className="space-y-2 max-h-72 overflow-y-auto pr-1">
               {sessions.map((s) => (
                 <div
                   key={s.id}
-                  className="p-3 rounded-xl border border-[#DCE4EA] dark:border-slate-800 flex items-center justify-between gap-2"
+                  className="p-3 rounded-xl border border-[#CBEAEC] dark:border-slate-800 flex items-center justify-between gap-2"
                 >
                   <div className="min-w-0">
                     <div className="flex items-center gap-1.5">
-                      <span className="font-bold text-[#172B3A] dark:text-slate-100 truncate">
+                      <span className="font-bold text-[#102B3B] dark:text-slate-100 truncate">
                         {s.device_label || "Web / Android Client"}
                       </span>
                       {s.isCurrent && <Badge variant="success">Current</Badge>}
                     </div>
-                    <p className="text-[11px] text-[#556B7A] dark:text-slate-400">
+                    <p className="text-[11px] text-[#4F6B7A] dark:text-slate-400">
                       IP: {s.ip_address || "masked"} • Active{" "}
                       {new Date(s.last_active_at).toLocaleString()}
                     </p>
@@ -666,7 +666,7 @@ export default function SettingsPage() {
                   {!s.isCurrent && (
                     <button
                       onClick={() => handleRevokeSession(s.id)}
-                      className="p-2 rounded-lg text-[#DC3545] hover:bg-[#DC3545]/10"
+                      className="p-2 rounded-lg text-[#EF5350] hover:bg-[#EF5350]/10"
                       title="Revoke session"
                     >
                       <Trash2 className="h-4 w-4" />
@@ -685,7 +685,7 @@ export default function SettingsPage() {
         onClose={() => setActiveSection(null)}
         title="Tenant Isolation & Data Privacy"
       >
-        <div className="space-y-2.5 text-xs text-[#556B7A] dark:text-slate-300 leading-relaxed">
+        <div className="space-y-2.5 text-xs text-[#4F6B7A] dark:text-slate-300 leading-relaxed">
           <p>
             Every NGO workspace operates inside strict PostgreSQL Row-Level Security (RLS) scoped
             to your active `organization_id` and verified server session.
@@ -707,15 +707,15 @@ export default function SettingsPage() {
         onClose={() => setActiveSection(null)}
         title="Help & Operational Guides"
       >
-        <div className="space-y-2.5 text-xs text-[#556B7A] dark:text-slate-300">
-          <div className="p-3 rounded-xl bg-[#F5F7FA] dark:bg-slate-800/60">
-            <p className="font-bold text-[#172B3A] dark:text-slate-100">Need role or branch access?</p>
+        <div className="space-y-2.5 text-xs text-[#4F6B7A] dark:text-slate-300">
+          <div className="p-3 rounded-xl bg-[#F5FCFD] dark:bg-slate-800/60">
+            <p className="font-bold text-[#102B3B] dark:text-slate-100">Need role or branch access?</p>
             <p className="mt-1">
               Ask your NGO Administrator to send a workspace invitation or assign your branch from Staff Management.
             </p>
           </div>
-          <div className="p-3 rounded-xl bg-[#F5F7FA] dark:bg-slate-800/60">
-            <p className="font-bold text-[#172B3A] dark:text-slate-100">AI Document Scanning & Forms</p>
+          <div className="p-3 rounded-xl bg-[#F5FCFD] dark:bg-slate-800/60">
+            <p className="font-bold text-[#102B3B] dark:text-slate-100">AI Document Scanning & Forms</p>
             <p className="mt-1">
               Every AI extraction and generated form creates a draft that requires human verification before writing to resident files.
             </p>
@@ -740,13 +740,13 @@ export default function SettingsPage() {
         title="About ElderCare OS"
       >
         <div className="space-y-3 text-xs">
-          <div className="p-3 rounded-xl border border-[#DCE4EA] dark:border-slate-800 flex items-center justify-between">
-            <span className="font-semibold text-[#172B3A] dark:text-slate-100">Platform Version</span>
+          <div className="p-3 rounded-xl border border-[#CBEAEC] dark:border-slate-800 flex items-center justify-between">
+            <span className="font-semibold text-[#102B3B] dark:text-slate-100">Platform Version</span>
             <Badge variant="default">ElderCare OS 2.0 (Stage 4G)</Badge>
           </div>
-          <div className="p-3 rounded-xl border border-[#DCE4EA] dark:border-slate-800 flex items-center justify-between">
-            <span className="font-semibold text-[#172B3A] dark:text-slate-100 flex items-center gap-1.5">
-              <Activity className="h-4 w-4 text-[#168C83]" /> Live Health Probe
+          <div className="p-3 rounded-xl border border-[#CBEAEC] dark:border-slate-800 flex items-center justify-between">
+            <span className="font-semibold text-[#102B3B] dark:text-slate-100 flex items-center gap-1.5">
+              <Activity className="h-4 w-4 text-[#10BDB9]" /> Live Health Probe
             </span>
             {healthInfo ? (
               <Badge variant={healthInfo.status === "ok" ? "success" : "warning"}>
@@ -754,10 +754,10 @@ export default function SettingsPage() {
                 {typeof healthInfo.latencyMs === "number" ? ` (${healthInfo.latencyMs}ms)` : ""}
               </Badge>
             ) : (
-              <span className="text-[#556B7A]">Checking...</span>
+              <span className="text-[#4F6B7A]">Checking...</span>
             )}
           </div>
-          <div className="flex items-center gap-2 text-[11px] text-[#168C83]">
+          <div className="flex items-center gap-2 text-[11px] text-[#10BDB9]">
             <CheckCircle2 className="h-4 w-4 shrink-0" />
             <span>Responsive Web PWA + Capacitor Android Ready</span>
           </div>

@@ -2,13 +2,13 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "ElderCare OS - Old Age Home Management",
+    name: "ElderCare OS — Care, Safety & NGO Operations",
     short_name: "ElderCare OS",
-    description: "A complete Old Age Home & Elderly Care Management System",
-    start_url: "/",
+    description: "Compassionate clinical, residential, and multi-tenant NGO management system",
+    start_url: "/welcome",
     display: "standalone",
-    background_color: "#F5F7FA",
-    theme_color: "#123B4A",
+    background_color: "#F5FCFD",
+    theme_color: "#008C95",
     orientation: "portrait",
     icons: [
       {

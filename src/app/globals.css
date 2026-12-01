@@ -4,37 +4,41 @@
 
 @layer base {
   :root {
-    --background: #F5F7FA;
-    --foreground: #172B3A;
+    --background: #F5FCFD;
+    --foreground: #102B3B;
     --card: #FFFFFF;
-    --card-foreground: #172B3A;
-    --border: #DCE4EA;
-    --input: #DCE4EA;
-    --ring: #168C83;
-    --primary: #123B4A;
+    --card-foreground: #102B3B;
+    --border: #CBEAEC;
+    --input: #CBEAEC;
+    --ring: #10BDB9;
+    --primary: #008C95;
     --primary-foreground: #FFFFFF;
-    --muted: #E6F4F3;
-    --muted-foreground: #516472;
-    --accent: #168C83;
+    --muted: #DDF7F8;
+    --muted-foreground: #4F6B7A;
+    --accent: #10BDB9;
     --accent-foreground: #FFFFFF;
-    --danger: #DC3545;
-    --radius: 0.875rem;
+    --success: #4DBD75;
+    --warning: #FFB52E;
+    --danger: #EF5350;
+    --radius: 1rem;
   }
 
   .dark {
-    --background: #0B1820;
-    --foreground: #F0F6F9;
-    --card: #12232D;
-    --card-foreground: #F0F6F9;
-    --border: #1F3946;
-    --input: #1F3946;
-    --ring: #22B8AD;
-    --primary: #168C83;
-    --primary-foreground: #FFFFFF;
-    --muted: #17303C;
-    --muted-foreground: #9BB4C2;
-    --accent: #168C83;
+    --background: #081A23;
+    --foreground: #EBF9FA;
+    --card: #0E2530;
+    --card-foreground: #EBF9FA;
+    --border: #173B4B;
+    --input: #173B4B;
+    --ring: #10BDB9;
+    --primary: #10BDB9;
+    --primary-foreground: #062128;
+    --muted: #123341;
+    --muted-foreground: #8EB7C2;
+    --accent: #008C95;
     --accent-foreground: #FFFFFF;
+    --success: #4DBD75;
+    --warning: #FFB52E;
     --danger: #F87171;
   }
 
@@ -51,7 +55,71 @@
   }
 }
 
-/* Reduced motion support (accessibility preference & OS media query) */
+/* Reference Teal CTA & Surface Utilities */
+.bg-teal-cta {
+  background: linear-gradient(135deg, #10BDB9 0%, #008C95 52%, #006C78 100%);
+}
+
+/* GPU-Accelerated Ambient Keyframes */
+@keyframes wave-drift {
+  0%, 100% {
+    transform: translate3d(0px, 0px, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-14px, 6px, 0) scale(1.03);
+  }
+}
+
+@keyframes leaf-sway {
+  0%, 100% {
+    transform: rotate(-2deg) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: rotate(3deg) translate3d(3px, -4px, 0);
+  }
+}
+
+@keyframes float-gentle {
+  0%, 100% {
+    transform: translate3d(0px, 0px, 0);
+  }
+  50% {
+    transform: translate3d(0px, -8px, 0);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.animate-wave-drift {
+  animation: wave-drift 10s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-leaf-sway {
+  animation: leaf-sway 6s ease-in-out infinite;
+  transform-origin: bottom center;
+  will-change: transform;
+}
+
+.animate-float-gentle {
+  animation: float-gentle 4.8s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Pause continuous ambient animations when app is backgrounded or reduced motion is active */
+.app-backgrounded *,
+.app-backgrounded *::before,
+.app-backgrounded *::after {
+  animation-play-state: paused !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
@@ -72,7 +140,7 @@
   min-width: 44px;
 }
 
-/* Healthcare Slate-Teal Scrollbar */
+/* ElderCare Turquoise-Teal Scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
@@ -81,9 +149,9 @@
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(18, 59, 74, 0.25);
+  background: rgba(0, 140, 149, 0.25);
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(22, 140, 131, 0.6);
+  background: rgba(16, 189, 185, 0.65);
 }

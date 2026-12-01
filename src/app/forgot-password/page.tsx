@@ -2,10 +2,19 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, Mail, CheckCircle2, ShieldCheck, ArrowRight } from "lucide-react";
+import { motion } from "framer-motion";
+import { ArrowLeft, ArrowRight, Mail, ShieldCheck } from "lucide-react";
 import { Logo } from "@/components/brand/Logo";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
+import {
+  BotanicalWavesBackdrop,
+  ForgotPasswordThoughtIllustration,
+} from "@/components/illustrations/HealthcareIllustrations";
+import {
+  AnimatedButton,
+  AnimatedInput,
+  SuccessCheckmark,
+} from "@/components/motion/MotionPrimitives";
+import { MOTION_EASING } from "@/lib/motion";
 
 export default function ForgotPasswordPage() {
   const [email, setEmail] = useState("");
@@ -27,7 +36,7 @@ export default function ForgotPasswordPage() {
       });
       const data = await res.json();
       if (!res.ok) {
-        setError(data.error || "Unable to send reset instructions.");
+        setError(data.error || "Unable to process password recovery request.");
         return;
       }
       if (data.devResetToken) {
@@ -35,130 +44,150 @@ export default function ForgotPasswordPage() {
       }
       setIsSubmitted(true);
     } catch {
-      setError("Network error while requesting password reset.");
+      setError("Network error while requesting password recovery.");
     } finally {
       setIsLoading(false);
     }
   };
 
   return (
-    <div className="min-h-screen bg-[#F5F7FA] flex flex-col justify-between px-6 py-6 max-w-md mx-auto select-none">
-      {/* Top Header */}
-      <div className="flex items-center justify-between">
+    <div className="relative min-h-screen bg-[#F5FCFD] dark:bg-[#081A23] flex flex-col justify-between px-5 py-6 overflow-x-hidden select-none">
+      <BotanicalWavesBackdrop />
+
+      {/* Top Navigation */}
+      <div className="relative z-10 w-full max-w-md mx-auto flex items-center justify-between">
         <Link
           href="/login"
-          className="flex h-10 w-10 items-center justify-center rounded-2xl bg-white border border-[#DCE4EA] text-[#172B3A] hover:bg-[#E6F4F3] transition-colors shadow-2xs"
+          aria-label="Back to login"
+          className="flex h-10 w-10 items-center justify-center rounded-2xl bg-white dark:bg-[#0E2530] border border-[#CBEAEC] dark:border-[#173B4B] text-[#102B3B] dark:text-[#EBF9FA] hover:bg-[#DDF7F8] transition-colors shadow-card"
         >
           <ArrowLeft className="h-5 w-5" />
         </Link>
-        <span className="text-[11px] font-bold text-[#123B4A] uppercase tracking-wider bg-[#E6F4F3] px-3 py-1 rounded-full">
-          Security
-        </span>
+        <Logo size="sm" showText={true} />
+        <div className="w-10" aria-hidden="true" />
       </div>
 
-      {/* Main Content Container */}
-      <div className="my-auto space-y-6 pt-2">
-        <div className="flex flex-col items-center text-center">
-          <Logo size="md" showText={false} className="mb-3" />
-          <h2 className="text-2xl font-black text-[#172B3A]">
-            Reset Password
-          </h2>
-          <p className="text-xs text-[#556B7A] mt-1.5 max-w-xs">
-            Enter your registered staff email address to receive password recovery instructions.
+      {/* Main Content */}
+      <motion.div
+        initial={{ opacity: 0, y: 12 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.4, ease: MOTION_EASING.smooth }}
+        className="relative z-10 w-full max-w-md mx-auto my-auto space-y-5 py-4 text-center"
+      >
+        <ForgotPasswordThoughtIllustration />
+
+        <div className="space-y-1.5">
+          <h1 className="text-2xl font-black text-[#102B3B] dark:text-[#EBF9FA]">
+            Forgot Password
+          </h1>
+          <p className="text-xs text-[#4F6B7A] dark:text-[#8EB7C2] max-w-xs mx-auto leading-relaxed">
+            No worries! Enter your registered email address and we&apos;ll send secure recovery instructions.
           </p>
         </div>
 
         {isSubmitted ? (
-          <div className="p-6 rounded-3xl bg-white border border-[#DCE4EA] shadow-card text-center space-y-4">
-            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#DCFCE7] text-[#16A34A] shadow-soft">
-              <CheckCircle2 className="h-7 w-7" />
-            </div>
-            <div>
-              <h3 className="text-base font-bold text-[#172B3A]">
-                Check Your Inbox
-              </h3>
-              <p className="text-xs text-[#556B7A] mt-1 leading-relaxed">
-                If an authorized account is linked with <strong className="text-[#172B3A] font-semibold">{email}</strong>, a secure reset token has been dispatched.
+          <motion.div
+            initial={{ opacity: 0, scale: 0.96 }}
+            animate={{ opacity: 1, scale: 1 }}
+            className="p-6 rounded-[28px] bg-white dark:bg-[#0E2530] border border-[#CBEAEC] dark:border-[#173B4B] shadow-soft space-y-4 text-center"
+          >
+            <SuccessCheckmark size={56} />
+            <div className="space-y-1">
+              <h2 className="text-base font-extrabold text-[#102B3B] dark:text-[#EBF9FA]">
+                Recovery Request Received
+              </h2>
+              <p className="text-xs text-[#4F6B7A] dark:text-[#8EB7C2] leading-relaxed">
+                If an active account exists for <strong>{email}</strong>, a one-time recovery link has been dispatched.
               </p>
             </div>
 
-            <div className="pt-2 space-y-2">
-              {devResetToken && (
-                <div className="p-3 rounded-2xl bg-[#E6F4F3] border border-[#DDD6FE] text-xs text-[#4C1D95] space-y-2 mb-2">
-                  <p className="font-semibold">
-                    SMTP email is not configured on this local server. Reset your password directly:
-                  </p>
-                  <Link href={`/reset-password?token=${encodeURIComponent(devResetToken)}`} className="block">
-                    <Button className="w-full bg-[#123B4A] text-white h-10 rounded-2xl font-bold text-xs">
-                      Reset Password Now →
-                    </Button>
-                  </Link>
-                </div>
-              )}
-              <Link href={devResetToken ? `/reset-password?token=${encodeURIComponent(devResetToken)}` : "/reset-password"}>
-                <Button className="w-full bg-gradient-to-r from-[#123B4A] to-[#168C83] hover:opacity-95 text-white h-11 rounded-2xl font-bold flex items-center justify-center gap-2">
-                  <span>Enter Reset Token</span>
+            {devResetToken && (
+              <div className="p-3 rounded-2xl bg-[#DDF7F8] dark:bg-[#123341] border border-[#10BDB9]/40 text-xs space-y-2">
+                <p className="font-semibold text-[#006C78] dark:text-[#10BDB9]">
+                  Local dev preview (no SMTP): continue directly to reset
+                </p>
+                <Link href={`/reset-password?token=${encodeURIComponent(devResetToken)}`} className="block">
+                  <AnimatedButton variant="gradient" size="sm" className="w-full rounded-xl">
+                    Continue to Reset Password →
+                  </AnimatedButton>
+                </Link>
+              </div>
+            )}
+
+            <div className="space-y-2 pt-1">
+              <Link
+                href={devResetToken ? `/reset-password?token=${encodeURIComponent(devResetToken)}` : "/reset-password"}
+                className="block"
+              >
+                <AnimatedButton variant="gradient" size="md" className="w-full rounded-2xl">
+                  <span>Enter Recovery Token</span>
                   <ArrowRight className="h-4 w-4" />
-                </Button>
+                </AnimatedButton>
               </Link>
               <Link href="/login" className="block">
-                <button
-                  type="button"
-                  className="w-full h-10 rounded-2xl border border-[#DCE4EA] bg-[#F5F7FA] text-xs font-bold text-[#556B7A] hover:text-[#172B3A]"
-                >
-                  Return to Sign In
-                </button>
+                <AnimatedButton variant="outline" size="sm" className="w-full rounded-2xl">
+                  Return to Log In
+                </AnimatedButton>
               </Link>
             </div>
-          </div>
+          </motion.div>
         ) : (
-          <form onSubmit={handleSubmit} className="p-6 rounded-3xl bg-white border border-[#DCE4EA] shadow-card space-y-4">
+          <form onSubmit={handleSubmit} className="space-y-4">
             {error && (
-              <div className="p-3 rounded-xl bg-[#FFE4E6] text-[#E11D48] text-xs font-semibold">
+              <div className="p-3 rounded-2xl bg-[#EF5350]/12 border border-[#EF5350]/40 text-xs font-semibold text-[#C62828] dark:text-[#FF8A80]">
                 {error}
               </div>
             )}
-            <div className="space-y-1.5">
-              <label className="text-xs font-bold text-[#172B3A] flex items-center gap-1.5">
-                <Mail className="h-3.5 w-3.5 text-[#123B4A]" />
-                <span>Registered Email</span>
-              </label>
-              <Input
-                type="email"
-                required
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="name@sriseva-ashram.org"
-                className="h-11 rounded-2xl border-[#DCE4EA] bg-[#F5F7FA] text-xs focus:ring-[#123B4A]"
-              />
-            </div>
 
-            <Button
+            <AnimatedInput
+              id="forgot-email"
+              type="email"
+              required
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder="Enter registered email"
+              icon={<Mail className="h-4 w-4" />}
+            />
+
+            <AnimatedButton
               type="submit"
-              disabled={isLoading || !email}
-              className="w-full bg-gradient-to-r from-[#123B4A] to-[#168C83] hover:opacity-95 text-white h-11 rounded-2xl font-bold text-sm shadow-soft transition-all"
+              variant="gradient"
+              size="lg"
+              loading={isLoading}
+              disabled={!email}
+              className="w-full"
             >
-              {isLoading ? "Sending Link..." : "Send Reset Link"}
-            </Button>
+              <span>{isLoading ? "Sending Recovery..." : "Send Recovery Link"}</span>
+              {!isLoading && <ArrowRight className="h-4 w-4" />}
+            </AnimatedButton>
+
+            {/* Animated Envelope Information Card Matching Screen 4 */}
+            <motion.div
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.15 }}
+              className="p-4 rounded-3xl bg-white/95 dark:bg-[#0E2530] border border-[#CBEAEC] dark:border-[#173B4B] shadow-card space-y-2"
+            >
+              <motion.div
+                animate={{ y: [0, -4, 0] }}
+                transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
+                className="mx-auto h-10 w-10 rounded-2xl bg-[#4DBD75]/15 text-[#4DBD75] flex items-center justify-center"
+              >
+                <Mail className="h-5 w-5" />
+              </motion.div>
+              <p className="text-xs font-semibold text-[#4F6B7A] dark:text-[#8EB7C2] max-w-xs mx-auto">
+                We&apos;ll send a secure, time-limited recovery link to your registered email address.
+              </p>
+            </motion.div>
           </form>
         )}
+      </motion.div>
 
-        <div className="p-3.5 rounded-2xl bg-[#E6F4F3]/60 border border-[#DCE4EA] flex items-start gap-3">
-          <ShieldCheck className="h-4 w-4 text-[#123B4A] shrink-0 mt-0.5" />
-          <p className="text-[11px] text-[#556B7A] leading-tight">
-            Accounts require active administrative status. For immediate access assistance, contact the Ashram Helpdesk.
-          </p>
+      <div className="relative z-10 text-center pb-2">
+        <div className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#4F6B7A] dark:text-[#8EB7C2]">
+          <ShieldCheck className="h-3.5 w-3.5 text-[#008C95] dark:text-[#10BDB9]" />
+          <span>Protected recovery flow • Account existence is never disclosed</span>
         </div>
-      </div>
-
-      {/* Footer */}
-      <div className="text-center pt-4">
-        <Link
-          href="/login"
-          className="text-xs font-bold text-[#123B4A] hover:underline"
-        >
-          Remember your password? Sign In
-        </Link>
       </div>
     </div>
   );

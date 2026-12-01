@@ -4,17 +4,24 @@ import React, { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
+  AlertTriangle,
   ArrowLeft,
+  ArrowRight,
   CheckCircle2,
   Clock,
-  AlertTriangle,
-  XCircle,
-  UploadCloud,
-  Sparkles,
   LogOut,
   RefreshCw,
+  Sparkles,
+  UploadCloud,
+  XCircle,
 } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { Logo } from "@/components/brand/Logo";
+import { BotanicalWavesBackdrop } from "@/components/illustrations/HealthcareIllustrations";
+import {
+  AnimatedButton,
+  AnimatedCard,
+  SkeletonLoader,
+} from "@/components/motion/MotionPrimitives";
 import { useAuth } from "@/context/AuthContext";
 
 export default function ApplicationStatusPage() {
@@ -106,156 +113,210 @@ export default function ApplicationStatusPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F5F7FA] px-4 py-6 max-w-xl mx-auto space-y-5">
-      <div className="flex items-center justify-between">
-        <Link href="/welcome" className="flex h-10 w-10 items-center justify-center rounded-2xl bg-white border border-[#DCE4EA] text-[#172B3A]">
-          <ArrowLeft className="h-5 w-5" />
-        </Link>
-        <div className="flex items-center gap-2">
-          <button onClick={loadApplications} className="p-2 rounded-xl bg-white border border-[#DCE4EA] text-[#123B4A]">
-            <RefreshCw className="h-4 w-4" />
-          </button>
-          <button onClick={() => logout()} className="p-2 rounded-xl bg-white border border-[#DCE4EA] text-[#E11D48]">
-            <LogOut className="h-4 w-4" />
-          </button>
-        </div>
-      </div>
+    <div className="relative min-h-screen bg-[#F5FCFD] dark:bg-[#081A23] px-4 py-6 overflow-x-hidden select-none">
+      <BotanicalWavesBackdrop />
 
-      <div>
-        <h1 className="text-xl font-black text-[#172B3A]">NGO Application Status</h1>
-        <p className="text-xs text-[#556B7A]">
-          Track verification review, upload requested documents, and activate your isolated NGO workspace once approved.
-        </p>
-      </div>
-
-      {error && <div className="p-3 rounded-2xl bg-[#FFE4E6] text-[#E11D48] text-xs font-semibold">{error}</div>}
-      {msg && <div className="p-3 rounded-2xl bg-[#DCFCE7] text-[#16A34A] text-xs font-semibold">{msg}</div>}
-
-      {loading ? (
-        <div className="p-6 rounded-3xl bg-white border border-[#DCE4EA] text-center text-xs text-[#556B7A]">
-          Loading applications...
-        </div>
-      ) : applications.length === 0 ? (
-        <div className="p-6 rounded-3xl bg-white border border-[#DCE4EA] text-center space-y-4">
-          <p className="text-xs text-[#556B7A]">You have not submitted an NGO onboarding application yet.</p>
-          <Link href="/ngo-application" className="block">
-            <Button className="w-full rounded-2xl bg-[#123B4A] text-white font-bold text-xs">
-              Register Your Existing NGO
-            </Button>
+      <div className="relative z-10 max-w-xl mx-auto space-y-5 pb-8">
+        <div className="flex items-center justify-between">
+          <Link
+            href="/welcome"
+            aria-label="Back to welcome"
+            className="flex h-10 w-10 items-center justify-center rounded-2xl bg-white dark:bg-[#0E2530] border border-[#CBEAEC] dark:border-[#173B4B] text-[#102B3B] dark:text-[#EBF9FA] shadow-card"
+          >
+            <ArrowLeft className="h-5 w-5" />
           </Link>
+          <Logo size="sm" showText={true} />
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={loadApplications}
+              aria-label="Refresh status"
+              className="h-10 w-10 rounded-2xl bg-white dark:bg-[#0E2530] border border-[#CBEAEC] dark:border-[#173B4B] text-[#008C95] dark:text-[#10BDB9] flex items-center justify-center shadow-card"
+            >
+              <RefreshCw className={`h-4 w-4 ${loading ? "animate-spin" : ""}`} />
+            </button>
+            <button
+              type="button"
+              onClick={() => logout()}
+              aria-label="Sign Out"
+              className="h-10 w-10 rounded-2xl bg-white dark:bg-[#0E2530] border border-[#CBEAEC] dark:border-[#173B4B] text-[#EF5350] flex items-center justify-center shadow-card"
+            >
+              <LogOut className="h-4 w-4" />
+            </button>
+          </div>
         </div>
-      ) : (
-        <div className="space-y-4">
-          {applications.map((app) => (
-            <div key={app.id} className="p-5 rounded-3xl bg-white border border-[#DCE4EA] shadow-card space-y-4 text-xs">
-              <div className="flex items-start justify-between gap-3">
-                <div>
-                  <h2 className="text-base font-black text-[#172B3A]">{app.ngo_name}</h2>
-                  <p className="text-[11px] text-[#556B7A]">
-                    Slug: <code>{app.ngo_slug}</code> • Reg: {app.registration_number}
-                  </p>
-                </div>
-                <span
-                  className={`px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider ${
-                    app.status === "approved" || app.status === "provisioned"
-                      ? "bg-[#DCFCE7] text-[#16A34A]"
-                      : app.status === "rejected"
-                      ? "bg-[#FFE4E6] text-[#E11D48]"
-                      : "bg-[#FEF3C7] text-[#D97706]"
-                  }`}
-                >
-                  {app.status.replace(/_/g, " ")}
-                </span>
-              </div>
 
-              {app.review_notes && (
-                <div className="p-3 rounded-2xl bg-[#F5F7FA] border border-[#DCE4EA]">
-                  <p className="font-bold text-[#172B3A]">Reviewer Notes:</p>
-                  <p className="text-[#556B7A]">{app.review_notes}</p>
-                </div>
-              )}
-
-              {app.status === "info_requested" && (
-                <div className="p-3.5 rounded-2xl bg-[#FEF3C7]/60 border border-[#FDE68A] space-y-2">
-                  <div className="flex items-center gap-1.5 font-bold text-[#92400E]">
-                    <AlertTriangle className="h-4 w-4" />
-                    <span>Additional Information Requested</span>
-                  </div>
-                  <p className="text-[#78350F]">{app.requested_info_message || "Please upload updated verification proof."}</p>
-                  <label className="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-white border border-[#F59E0B] font-bold text-[#92400E] cursor-pointer">
-                    <UploadCloud className="h-4 w-4" />
-                    <span>{uploadingId === app.id ? "Uploading..." : "Upload Additional Document"}</span>
-                    <input type="file" accept=".pdf,.jpg,.jpeg,.png" className="hidden" onChange={(e) => handleAdditionalUpload(app.id, e)} />
-                  </label>
-                </div>
-              )}
-
-              {app.status === "rejected" && (
-                <div className="p-3 rounded-2xl bg-[#FFE4E6]/60 text-[#9F1239] flex items-center gap-2">
-                  <XCircle className="h-4 w-4 shrink-0" />
-                  <span>This application was rejected. Review the notes above or submit a new application with valid documentation.</span>
-                </div>
-              )}
-
-              {(app.status === "submitted" || app.status === "under_review") && (
-                <div className="p-3 rounded-2xl bg-[#E6F4F3]/60 text-[#4C1D95] flex items-center gap-2">
-                  <Clock className="h-4 w-4 shrink-0" />
-                  <span>Under review by Platform Governance. You will be able to select a trial/plan once verified.</span>
-                </div>
-              )}
-
-              {app.status === "approved" && (
-                <div className="p-4 rounded-2xl bg-[#ECFDF5] border border-[#A7F3D0] space-y-3">
-                  <div className="flex items-center gap-2 font-bold text-[#065F46]">
-                    <Sparkles className="h-4 w-4" />
-                    <span>Application Approved! Select Your Trial or Subscription Plan</span>
-                  </div>
-                  <select
-                    value={selectedPlan}
-                    onChange={(e) => setSelectedPlan(e.target.value)}
-                    className="w-full h-10 rounded-xl border border-[#A7F3D0] bg-white px-3 font-semibold text-[#172B3A]"
-                  >
-                    {plans.length > 0 ? (
-                      plans.map((p) => (
-                        <option key={p.slug} value={p.slug}>
-                          {p.name} — ₹{p.price_monthly_inr}/mo (14-Day Free Trial, up to {p.resident_limit} residents)
-                        </option>
-                      ))
-                    ) : (
-                      <option value="starter">Starter Plan (14-Day Free Trial)</option>
-                    )}
-                  </select>
-                  <Button
-                    disabled={provisioningId === app.id}
-                    onClick={() => handleProvision(app.id)}
-                    className="w-full h-11 rounded-2xl bg-[#16A34A] hover:bg-[#15803D] text-white font-bold text-xs"
-                  >
-                    {provisioningId === app.id
-                      ? "Provisioning Isolated Workspace..."
-                      : "Activate Trial & Enter Setup Wizard →"}
-                  </Button>
-                </div>
-              )}
-
-              {app.status === "provisioned" && (
-                <div className="p-4 rounded-2xl bg-[#E6F4F3] border border-[#DDD6FE] space-y-2.5">
-                  <div className="flex items-center gap-2 font-bold text-[#0E2E3A]">
-                    <CheckCircle2 className="h-4 w-4" />
-                    <span>Workspace Provisioned!</span>
-                  </div>
-                  <Button
-                    disabled={provisioningId === app.id}
-                    onClick={() => handleProvision(app.id)}
-                    className="w-full h-10 rounded-2xl bg-[#123B4A] text-white font-bold text-xs"
-                  >
-                    Enter NGO Workspace Setup →
-                  </Button>
-                </div>
-              )}
-            </div>
-          ))}
+        <div className="space-y-1">
+          <h1 className="text-xl font-black text-[#102B3B] dark:text-[#EBF9FA]">
+            NGO Application Status
+          </h1>
+          <p className="text-xs text-[#4F6B7A] dark:text-[#8EB7C2]">
+            Track governance review, upload requested documents, and provision your isolated NGO workspace once approved.
+          </p>
         </div>
-      )}
+
+        {error && (
+          <div className="p-3.5 rounded-2xl bg-[#EF5350]/12 border border-[#EF5350]/40 text-[#C62828] dark:text-[#FF8A80] text-xs font-semibold">
+            {error}
+          </div>
+        )}
+        {msg && (
+          <div className="p-3.5 rounded-2xl bg-[#4DBD75]/15 border border-[#4DBD75]/40 text-[#227D44] dark:text-[#7CE0A0] text-xs font-semibold">
+            {msg}
+          </div>
+        )}
+
+        {loading ? (
+          <div className="space-y-3">
+            <SkeletonLoader className="h-32 w-full rounded-3xl" />
+            <SkeletonLoader className="h-24 w-full rounded-3xl" />
+          </div>
+        ) : applications.length === 0 ? (
+          <AnimatedCard className="p-6 text-center space-y-4">
+            <p className="text-xs text-[#4F6B7A] dark:text-[#8EB7C2]">
+              You have not submitted an NGO onboarding application yet.
+            </p>
+            <Link href="/ngo-application" className="block">
+              <AnimatedButton variant="gradient" size="lg" className="w-full text-xs">
+                <span>Register Your Existing NGO</span>
+                <ArrowRight className="h-4 w-4" />
+              </AnimatedButton>
+            </Link>
+          </AnimatedCard>
+        ) : (
+          <div className="space-y-4">
+            {applications.map((app, idx) => (
+              <AnimatedCard key={app.id} index={idx} className="p-5 space-y-4 text-xs">
+                <div className="flex items-start justify-between gap-3">
+                  <div>
+                    <h2 className="text-base font-black text-[#102B3B] dark:text-[#EBF9FA]">
+                      {app.ngo_name}
+                    </h2>
+                    <p className="text-[11px] text-[#4F6B7A] dark:text-[#8EB7C2]">
+                      Slug: <code>{app.ngo_slug}</code> • Reg: {app.registration_number}
+                    </p>
+                  </div>
+                  <span
+                    className={`px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider shrink-0 ${
+                      app.status === "approved" || app.status === "provisioned"
+                        ? "bg-[#4DBD75]/15 text-[#227D44] dark:text-[#7CE0A0]"
+                        : app.status === "rejected"
+                        ? "bg-[#EF5350]/15 text-[#C62828] dark:text-[#FF8A80]"
+                        : "bg-[#FFB52E]/20 text-[#9B6300] dark:text-[#FFD27D]"
+                    }`}
+                  >
+                    {app.status.replace(/_/g, " ")}
+                  </span>
+                </div>
+
+                {app.review_notes && (
+                  <div className="p-3 rounded-2xl bg-[#F5FCFD] dark:bg-[#123341] border border-[#CBEAEC] dark:border-[#173B4B]">
+                    <p className="font-bold text-[#102B3B] dark:text-[#EBF9FA]">Reviewer Notes:</p>
+                    <p className="text-[#4F6B7A] dark:text-[#8EB7C2] mt-0.5">{app.review_notes}</p>
+                  </div>
+                )}
+
+                {app.status === "info_requested" && (
+                  <div className="p-3.5 rounded-2xl bg-[#FFB52E]/15 border border-[#FFB52E]/40 space-y-2">
+                    <div className="flex items-center gap-1.5 font-extrabold text-[#9B6300] dark:text-[#FFD27D]">
+                      <AlertTriangle className="h-4 w-4" />
+                      <span>Additional Information Requested</span>
+                    </div>
+                    <p className="text-[#78350F] dark:text-[#FFD27D]/90">
+                      {app.requested_info_message || "Please upload updated verification proof."}
+                    </p>
+                    <label className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white dark:bg-[#0E2530] border border-[#FFB52E] font-bold text-[#9B6300] dark:text-[#FFD27D] cursor-pointer">
+                      <UploadCloud className="h-4 w-4" />
+                      <span>{uploadingId === app.id ? "Uploading..." : "Upload Additional Document"}</span>
+                      <input
+                        type="file"
+                        accept=".pdf,.jpg,.jpeg,.png"
+                        className="hidden"
+                        onChange={(e) => handleAdditionalUpload(app.id, e)}
+                      />
+                    </label>
+                  </div>
+                )}
+
+                {app.status === "rejected" && (
+                  <div className="p-3 rounded-2xl bg-[#EF5350]/12 text-[#C62828] dark:text-[#FF8A80] flex items-center gap-2">
+                    <XCircle className="h-4 w-4 shrink-0" />
+                    <span>
+                      This application was rejected. Review the notes above or submit a new application with valid documentation.
+                    </span>
+                  </div>
+                )}
+
+                {(app.status === "submitted" || app.status === "under_review") && (
+                  <div className="p-3 rounded-2xl bg-[#DDF7F8] dark:bg-[#123341] text-[#006C78] dark:text-[#10BDB9] flex items-center gap-2 font-semibold">
+                    <Clock className="h-4 w-4 shrink-0" />
+                    <span>
+                      Under review by Platform Governance. Plan selection unlocks automatically once approved.
+                    </span>
+                  </div>
+                )}
+
+                {app.status === "approved" && (
+                  <div className="p-4 rounded-2xl bg-[#4DBD75]/12 border border-[#4DBD75]/40 space-y-3">
+                    <div className="flex items-center gap-2 font-extrabold text-[#227D44] dark:text-[#7CE0A0]">
+                      <Sparkles className="h-4 w-4" />
+                      <span>Application Approved! Select Your Trial or Subscription Plan</span>
+                    </div>
+                    <select
+                      value={selectedPlan}
+                      onChange={(e) => setSelectedPlan(e.target.value)}
+                      className="w-full h-11 rounded-2xl border border-[#4DBD75]/40 bg-white dark:bg-[#0E2530] px-3.5 font-bold text-[#102B3B] dark:text-[#EBF9FA]"
+                    >
+                      {plans.length > 0 ? (
+                        plans.map((p) => (
+                          <option key={p.slug} value={p.slug}>
+                            {p.name} — ₹{p.price_monthly_inr}/mo (14-Day Free Trial, up to {p.resident_limit} residents)
+                          </option>
+                        ))
+                      ) : (
+                        <option value="starter">Starter Plan (14-Day Free Trial)</option>
+                      )}
+                    </select>
+                    <AnimatedButton
+                      variant="gradient"
+                      size="lg"
+                      loading={provisioningId === app.id}
+                      onClick={() => handleProvision(app.id)}
+                      className="w-full text-xs"
+                    >
+                      <span>
+                        {provisioningId === app.id
+                          ? "Provisioning Isolated Workspace..."
+                          : "Activate Trial & Enter Setup Wizard"}
+                      </span>
+                      {provisioningId !== app.id && <ArrowRight className="h-4 w-4" />}
+                    </AnimatedButton>
+                  </div>
+                )}
+
+                {app.status === "provisioned" && (
+                  <div className="p-4 rounded-2xl bg-[#DDF7F8] dark:bg-[#123341] border border-[#10BDB9]/40 space-y-2.5">
+                    <div className="flex items-center gap-2 font-extrabold text-[#006C78] dark:text-[#10BDB9]">
+                      <CheckCircle2 className="h-4 w-4" />
+                      <span>Workspace Provisioned!</span>
+                    </div>
+                    <AnimatedButton
+                      variant="gradient"
+                      size="md"
+                      loading={provisioningId === app.id}
+                      onClick={() => handleProvision(app.id)}
+                      className="w-full rounded-2xl text-xs"
+                    >
+                      <span>Enter NGO Workspace Setup</span>
+                      <ArrowRight className="h-4 w-4" />
+                    </AnimatedButton>
+                  </div>
+                )}
+              </AnimatedCard>
+            ))}
+          </div>
+        )}
+      </div>
     </div>
   );
 }

@@ -1,11 +1,20 @@
 "use client";
 
-import React, { useEffect, useState, Suspense } from "react";
+import React, { Suspense, useEffect, useState } from "react";
 import Link from "next/link";
-import { useSearchParams, useRouter } from "next/navigation";
-import { KeyRound, CheckCircle2, ArrowLeft, Building2 } from "lucide-react";
+import { useRouter, useSearchParams } from "next/navigation";
+import { ArrowLeft, ArrowRight, Building2, KeyRound, Lock, Phone, User } from "lucide-react";
 import { Logo } from "@/components/brand/Logo";
-import { Button } from "@/components/ui/button";
+import {
+  BotanicalWavesBackdrop,
+  NgoCareWorkspaceIllustration,
+} from "@/components/illustrations/HealthcareIllustrations";
+import {
+  AnimatedButton,
+  AnimatedCard,
+  AnimatedInput,
+  SuccessCheckmark,
+} from "@/components/motion/MotionPrimitives";
 
 function AcceptInvitationContent() {
   const searchParams = useSearchParams();
@@ -75,112 +84,138 @@ function AcceptInvitationContent() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F5F7FA] px-6 py-8 max-w-md mx-auto flex flex-col justify-between">
-      <div className="flex items-center justify-between">
-        <Link href="/login" className="flex h-10 w-10 items-center justify-center rounded-2xl bg-white border border-[#DCE4EA] text-[#172B3A]">
+    <div className="relative min-h-screen bg-[#F5FCFD] dark:bg-[#081A23] px-5 py-6 flex flex-col justify-between overflow-x-hidden select-none">
+      <BotanicalWavesBackdrop />
+
+      <div className="relative z-10 max-w-md w-full mx-auto flex items-center justify-between">
+        <Link
+          href="/login"
+          className="flex h-10 w-10 items-center justify-center rounded-2xl bg-white dark:bg-[#0E2530] border border-[#CBEAEC] dark:border-[#173B4B] text-[#102B3B] dark:text-[#EBF9FA] shadow-card"
+        >
           <ArrowLeft className="h-5 w-5" />
         </Link>
-        <span className="text-[11px] font-bold text-[#123B4A] uppercase tracking-wider bg-[#E6F4F3] px-3 py-1 rounded-full">
-          Invitation Onboarding
-        </span>
+        <Logo size="sm" showText={true} />
+        <div className="w-10" aria-hidden="true" />
       </div>
 
-      <div className="my-auto space-y-5 py-6">
-        <div className="text-center flex flex-col items-center">
-          <Logo size="md" showText={false} className="mb-3" />
-          <h1 className="text-2xl font-black text-[#172B3A]">Accept Organization Invitation</h1>
-          <p className="text-xs text-[#556B7A] mt-1">
-            Join your assigned NGO workspace with your one-time invitation token.
+      <div className="relative z-10 max-w-md w-full mx-auto my-auto space-y-5 py-5">
+        <div className="text-center space-y-1.5">
+          <NgoCareWorkspaceIllustration />
+          <h1 className="text-2xl font-black text-[#102B3B] dark:text-[#EBF9FA]">
+            Join Existing NGO
+          </h1>
+          <p className="text-xs text-[#4F6B7A] dark:text-[#8EB7C2]">
+            Accept your workspace invitation token to activate your assigned role.
           </p>
         </div>
 
         {successMsg ? (
-          <div className="p-6 rounded-3xl bg-white border border-[#DCE4EA] shadow-card text-center space-y-4">
-            <div className="mx-auto h-14 w-14 rounded-2xl bg-[#DCFCE7] text-[#16A34A] flex items-center justify-center">
-              <CheckCircle2 className="h-7 w-7" />
-            </div>
-            <p className="text-xs font-semibold text-[#172B3A]">{successMsg}</p>
-            <Button onClick={() => router.push("/login")} className="w-full rounded-2xl bg-[#123B4A] text-white font-bold text-xs">
-              Proceed to Sign In
-            </Button>
-          </div>
+          <AnimatedCard className="p-6 text-center space-y-4">
+            <SuccessCheckmark size={58} />
+            <p className="text-xs font-semibold text-[#102B3B] dark:text-[#EBF9FA] leading-relaxed">
+              {successMsg}
+            </p>
+            <AnimatedButton variant="gradient" size="lg" onClick={() => router.push("/login")} className="w-full">
+              <span>Proceed to Log In</span>
+              <ArrowRight className="h-4 w-4" />
+            </AnimatedButton>
+          </AnimatedCard>
         ) : (
-          <form onSubmit={handleAccept} className="p-6 rounded-3xl bg-white border border-[#DCE4EA] shadow-card space-y-4">
-            {error && <div className="p-3 rounded-xl bg-[#FFE4E6] text-[#E11D48] text-xs font-semibold">{error}</div>}
+          <AnimatedCard className="p-5 sm:p-6">
+            <form onSubmit={handleAccept} className="space-y-3.5">
+              {error && (
+                <div className="p-3 rounded-2xl bg-[#EF5350]/12 border border-[#EF5350]/40 text-[#C62828] dark:text-[#FF8A80] text-xs font-semibold">
+                  {error}
+                </div>
+              )}
 
-            <div className="space-y-1.5">
-              <label className="text-xs font-bold text-[#172B3A] flex items-center gap-1.5">
-                <KeyRound className="h-3.5 w-3.5 text-[#123B4A]" />
-                <span>Invitation Token</span>
-              </label>
-              <div className="flex gap-2">
-                <input
+              <div className="flex gap-2 items-end">
+                <AnimatedInput
+                  label="Invitation Token"
                   required
                   value={token}
                   onChange={(e) => setToken(e.target.value)}
                   placeholder="Paste invitation token"
-                  className="flex-1 h-11 rounded-2xl border border-[#DCE4EA] bg-[#F5F7FA] px-3 text-xs font-mono"
+                  icon={<KeyRound className="h-4 w-4" />}
                 />
-                <Button type="button" variant="outline" onClick={() => loadTokenPreview(token)} disabled={loadingInfo} className="rounded-2xl text-xs font-bold">
-                  {loadingInfo ? "..." : "Verify"}
-                </Button>
+                <AnimatedButton
+                  type="button"
+                  variant="secondary"
+                  size="md"
+                  loading={loadingInfo}
+                  onClick={() => loadTokenPreview(token)}
+                  className="shrink-0 h-12 rounded-2xl px-4 text-xs"
+                >
+                  Check
+                </AnimatedButton>
               </div>
-            </div>
 
-            {inviteInfo && (
-              <div className="p-3.5 rounded-2xl bg-[#E6F4F3]/60 border border-[#DDD6FE] text-xs space-y-1">
-                <div className="flex items-center gap-1.5 font-bold text-[#4C1D95]">
-                  <Building2 className="h-3.5 w-3.5" />
-                  <span>{inviteInfo.organizationName}</span>
+              {inviteInfo && (
+                <div className="p-3.5 rounded-2xl bg-[#DDF7F8] dark:bg-[#123341] border border-[#10BDB9]/40 text-xs space-y-1">
+                  <div className="flex items-center gap-1.5 font-extrabold text-[#006C78] dark:text-[#10BDB9]">
+                    <Building2 className="h-4 w-4" />
+                    <span>{inviteInfo.organizationName}</span>
+                  </div>
+                  <p className="text-[#4F6B7A] dark:text-[#8EB7C2]">
+                    Email: <strong className="text-[#102B3B] dark:text-white">{inviteInfo.email}</strong>
+                  </p>
+                  <p className="text-[#4F6B7A] dark:text-[#8EB7C2]">
+                    Role: <strong className="text-[#102B3B] dark:text-white">{inviteInfo.roleName}</strong>
+                  </p>
+                  {inviteInfo.branchName && (
+                    <p className="text-[#4F6B7A] dark:text-[#8EB7C2]">
+                      Branch: <strong className="text-[#102B3B] dark:text-white">{inviteInfo.branchName}</strong>
+                    </p>
+                  )}
                 </div>
-                <p className="text-[#556B7A]">Email: <strong>{inviteInfo.email}</strong></p>
-                <p className="text-[#556B7A]">Assigned Role: <strong>{inviteInfo.roleName}</strong></p>
-                {inviteInfo.branchName && <p className="text-[#556B7A]">Branch: <strong>{inviteInfo.branchName}</strong></p>}
-              </div>
-            )}
+              )}
 
-            {(!inviteInfo || inviteInfo.requiresPasswordSetup) && (
-              <>
-                <input
-                  required={!inviteInfo || inviteInfo.requiresPasswordSetup}
-                  value={fullName}
-                  onChange={(e) => setFullName(e.target.value)}
-                  placeholder="Full Name"
-                  className="w-full h-11 rounded-2xl border border-[#DCE4EA] bg-[#F5F7FA] px-3 text-xs"
-                />
-                <input
-                  type="tel"
-                  value={phone}
-                  onChange={(e) => setPhone(e.target.value)}
-                  placeholder="Phone Number (optional)"
-                  className="w-full h-11 rounded-2xl border border-[#DCE4EA] bg-[#F5F7FA] px-3 text-xs"
-                />
-                <input
-                  type="password"
-                  required={!inviteInfo || inviteInfo.requiresPasswordSetup}
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  placeholder="Set Strong Password (min 8 chars)"
-                  className="w-full h-11 rounded-2xl border border-[#DCE4EA] bg-[#F5F7FA] px-3 text-xs"
-                />
-              </>
-            )}
+              {(!inviteInfo || inviteInfo.requiresPasswordSetup) && (
+                <>
+                  <AnimatedInput
+                    required={!inviteInfo || inviteInfo.requiresPasswordSetup}
+                    value={fullName}
+                    onChange={(e) => setFullName(e.target.value)}
+                    placeholder="Full Name"
+                    icon={<User className="h-4 w-4" />}
+                  />
+                  <AnimatedInput
+                    type="tel"
+                    value={phone}
+                    onChange={(e) => setPhone(e.target.value)}
+                    placeholder="Phone Number (optional)"
+                    icon={<Phone className="h-4 w-4" />}
+                  />
+                  <AnimatedInput
+                    togglePassword
+                    required={!inviteInfo || inviteInfo.requiresPasswordSetup}
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    placeholder="Set Strong Password (min 8 chars)"
+                    icon={<Lock className="h-4 w-4" />}
+                  />
+                </>
+              )}
 
-            <Button type="submit" disabled={submitting} className="w-full h-11 rounded-2xl bg-[#123B4A] text-white font-bold text-xs">
-              {submitting ? "Activating Membership..." : "Accept Invitation & Join Organization"}
-            </Button>
-          </form>
+              <AnimatedButton type="submit" variant="gradient" size="lg" loading={submitting} className="w-full text-xs">
+                <span>{submitting ? "Activating Membership..." : "Accept Invitation & Join NGO"}</span>
+                {!submitting && <ArrowRight className="h-4 w-4" />}
+              </AnimatedButton>
+            </form>
+          </AnimatedCard>
         )}
       </div>
 
-      <div className="text-center text-[10px] text-[#556B7A]">ElderCare OS • Secure Invitation Onboarding</div>
+      <div className="relative z-10 text-center text-[11px] font-semibold text-[#4F6B7A] dark:text-[#8EB7C2]">
+        ElderCare OS • Server-Verified Workspace Invitations
+      </div>
     </div>
   );
 }
 
 export default function AcceptInvitationPage() {
   return (
-    <Suspense fallback={<div className="min-h-screen bg-[#F5F7FA] flex items-center justify-center text-xs text-[#556B7A]">Loading invitation...</div>}>
+    <Suspense fallback={<div className="min-h-screen bg-[#F5FCFD] dark:bg-[#081A23]" />}>
       <AcceptInvitationContent />
     </Suspense>
   );

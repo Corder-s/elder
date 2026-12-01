@@ -1,12 +1,22 @@
 "use client";
 
-import React, { useState, useEffect, Suspense } from "react";
+import React, { Suspense, useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { ArrowLeft, Lock, Eye, EyeOff, CheckCircle2, KeyRound } from "lucide-react";
+import { motion } from "framer-motion";
+import { ArrowLeft, ArrowRight, KeyRound, Lock, RefreshCw, ShieldCheck } from "lucide-react";
 import { Logo } from "@/components/brand/Logo";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
+import {
+  BotanicalWavesBackdrop,
+  ResetSecurityShieldIllustration,
+} from "@/components/illustrations/HealthcareIllustrations";
+import {
+  AnimatedButton,
+  AnimatedInput,
+  AnimatedProgress,
+  SuccessCheckmark,
+} from "@/components/motion/MotionPrimitives";
+import { MOTION_EASING } from "@/lib/motion";
 
 function ResetPasswordForm() {
   const router = useRouter();
@@ -14,22 +24,36 @@ function ResetPasswordForm() {
   const [token, setToken] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
-  const [showPassword, setShowPassword] = useState(false);
+  const [countdown, setCountdown] = useState(56);
   const [isSuccess, setIsSuccess] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState("");
 
   useEffect(() => {
     const urlToken = searchParams.get("token");
-    if (urlToken) {
-      setToken(urlToken);
-    }
+    if (urlToken) setToken(urlToken);
   }, [searchParams]);
+
+  useEffect(() => {
+    if (countdown <= 0) return;
+    const t = setTimeout(() => setCountdown((c) => c - 1), 1000);
+    return () => clearTimeout(t);
+  }, [countdown]);
+
+  const strength =
+    (password.length >= 8 ? 25 : 0) +
+    (/[A-Z]/.test(password) ? 25 : 0) +
+    (/[0-9]/.test(password) ? 25 : 0) +
+    (/[^A-Za-z0-9]/.test(password) ? 25 : 0);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError("");
 
+    if (!token.trim()) {
+      setError("Verification token is required.");
+      return;
+    }
     if (password !== confirmPassword) {
       setError("Passwords do not match.");
       return;
@@ -44,7 +68,7 @@ function ResetPasswordForm() {
       const res = await fetch("/api/auth/reset-password", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ token, newPassword: password }),
+        body: JSON.stringify({ token: token.trim(), newPassword: password }),
       });
       const data = await res.json();
       if (!res.ok) {
@@ -60,132 +84,151 @@ function ResetPasswordForm() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F5F7FA] flex flex-col justify-between px-6 py-6 max-w-md mx-auto select-none">
-      {/* Header */}
-      <div className="flex items-center justify-between">
+    <div className="relative min-h-screen bg-[#F5FCFD] dark:bg-[#081A23] flex flex-col justify-between px-5 py-6 overflow-x-hidden select-none">
+      <BotanicalWavesBackdrop />
+
+      {/* Top Navigation */}
+      <div className="relative z-10 w-full max-w-md mx-auto flex items-center justify-between">
         <Link
           href="/forgot-password"
-          className="flex h-10 w-10 items-center justify-center rounded-2xl bg-white border border-[#DCE4EA] text-[#172B3A] hover:bg-[#E6F4F3] transition-colors shadow-2xs"
+          aria-label="Back to forgot password"
+          className="flex h-10 w-10 items-center justify-center rounded-2xl bg-white dark:bg-[#0E2530] border border-[#CBEAEC] dark:border-[#173B4B] text-[#102B3B] dark:text-[#EBF9FA] hover:bg-[#DDF7F8] transition-colors shadow-card"
         >
           <ArrowLeft className="h-5 w-5" />
         </Link>
-        <span className="text-[11px] font-bold text-[#123B4A] uppercase tracking-wider bg-[#E6F4F3] px-3 py-1 rounded-full">
-          New Credentials
-        </span>
+        <Logo size="sm" showText={true} />
+        <div className="w-10" aria-hidden="true" />
       </div>
 
       {/* Main Content */}
-      <div className="my-auto space-y-6 pt-2">
-        <div className="flex flex-col items-center text-center">
-          <Logo size="md" showText={false} className="mb-3" />
-          <h2 className="text-2xl font-black text-[#172B3A]">
-            Set New Password
-          </h2>
-          <p className="text-xs text-[#556B7A] mt-1.5 max-w-xs">
-            Create a strong new password to regain access to ElderCare OS.
+      <motion.div
+        initial={{ opacity: 0, y: 12 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.4, ease: MOTION_EASING.smooth }}
+        className="relative z-10 w-full max-w-md mx-auto my-auto space-y-4 py-4 text-center"
+      >
+        <ResetSecurityShieldIllustration />
+
+        <div className="space-y-1">
+          <h1 className="text-2xl font-black text-[#102B3B] dark:text-[#EBF9FA]">
+            Reset Password
+          </h1>
+          <p className="text-xs text-[#4F6B7A] dark:text-[#8EB7C2] max-w-xs mx-auto">
+            Enter your one-time recovery token and set a strong new password.
           </p>
         </div>
 
         {isSuccess ? (
-          <div className="p-6 rounded-3xl bg-white border border-[#DCE4EA] shadow-card text-center space-y-4">
-            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#DCFCE7] text-[#16A34A] shadow-soft">
-              <CheckCircle2 className="h-7 w-7" />
-            </div>
-            <div>
-              <h3 className="text-base font-bold text-[#172B3A]">
+          <motion.div
+            initial={{ opacity: 0, scale: 0.96 }}
+            animate={{ opacity: 1, scale: 1 }}
+            className="p-6 rounded-[28px] bg-white dark:bg-[#0E2530] border border-[#CBEAEC] dark:border-[#173B4B] shadow-soft space-y-4"
+          >
+            <SuccessCheckmark size={60} />
+            <div className="space-y-1">
+              <h2 className="text-base font-extrabold text-[#102B3B] dark:text-[#EBF9FA]">
                 Password Updated!
-              </h3>
-              <p className="text-xs text-[#556B7A] mt-1 leading-relaxed">
-                Your password has been reset securely and all previous sessions were signed out.
+              </h2>
+              <p className="text-xs text-[#4F6B7A] dark:text-[#8EB7C2] leading-relaxed">
+                Your credentials were updated and previous active sessions were securely revoked.
               </p>
             </div>
-
-            <div className="pt-2">
-              <Button
-                onClick={() => router.push("/login")}
-                className="w-full bg-gradient-to-r from-[#123B4A] to-[#168C83] hover:opacity-95 text-white h-11 rounded-2xl font-bold"
-              >
-                Sign In Now
-              </Button>
-            </div>
-          </div>
+            <AnimatedButton
+              variant="gradient"
+              size="lg"
+              onClick={() => router.push("/login")}
+              className="w-full"
+            >
+              <span>Return to Log In</span>
+              <ArrowRight className="h-4 w-4" />
+            </AnimatedButton>
+          </motion.div>
         ) : (
-          <form onSubmit={handleSubmit} className="p-6 rounded-3xl bg-white border border-[#DCE4EA] shadow-card space-y-4">
+          <form onSubmit={handleSubmit} className="space-y-3.5 text-left">
             {error && (
-              <div className="p-3 rounded-xl bg-[#FFE4E6] text-[#E11D48] text-xs font-semibold">
+              <div className="p-3 rounded-2xl bg-[#EF5350]/12 border border-[#EF5350]/40 text-xs font-semibold text-[#C62828] dark:text-[#FF8A80]">
                 {error}
               </div>
             )}
 
-            <div className="space-y-1.5">
-              <label className="text-xs font-bold text-[#172B3A] flex items-center gap-1.5">
-                <KeyRound className="h-3.5 w-3.5 text-[#123B4A]" />
-                <span>Reset Token</span>
-              </label>
-              <Input
-                type="text"
-                required
-                value={token}
-                onChange={(e) => setToken(e.target.value)}
-                placeholder="Paste your one-time reset token"
-                className="h-11 rounded-2xl border-[#DCE4EA] bg-[#F5F7FA] text-xs focus:ring-[#123B4A]"
-              />
-            </div>
+            <AnimatedInput
+              id="reset-token"
+              type="text"
+              required
+              value={token}
+              onChange={(e) => setToken(e.target.value)}
+              placeholder="Paste recovery token from email"
+              icon={<KeyRound className="h-4 w-4" />}
+            />
 
-            <div className="space-y-1.5">
-              <label className="text-xs font-bold text-[#172B3A] flex items-center gap-1.5">
-                <Lock className="h-3.5 w-3.5 text-[#123B4A]" />
-                <span>New Password</span>
-              </label>
-              <div className="relative">
-                <Input
-                  type={showPassword ? "text" : "password"}
-                  required
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  placeholder="Min 8 chars, upper, lower, digit & symbol"
-                  className="h-11 rounded-2xl border-[#DCE4EA] bg-[#F5F7FA] text-xs pr-10 focus:ring-[#123B4A]"
-                />
-                <button
-                  type="button"
-                  onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[#556B7A] hover:text-[#172B3A]"
+            <div className="text-center text-xs">
+              <span className="text-[#4F6B7A] dark:text-[#8EB7C2]">Didn&apos;t receive a token? </span>
+              {countdown > 0 ? (
+                <span className="font-bold text-[#008C95] dark:text-[#10BDB9]">
+                  Resend available in ({countdown}s)
+                </span>
+              ) : (
+                <Link
+                  href="/forgot-password"
+                  className="inline-flex items-center gap-1 font-extrabold text-[#008C95] dark:text-[#10BDB9] hover:underline"
                 >
-                  {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
-                </button>
+                  <RefreshCw className="h-3 w-3" /> Request New Link
+                </Link>
+              )}
+            </div>
+
+            <AnimatedInput
+              id="reset-new-pw"
+              togglePassword
+              required
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              placeholder="New Password"
+              icon={<Lock className="h-4 w-4" />}
+            />
+
+            {password.length > 0 && (
+              <div className="px-1 space-y-1">
+                <AnimatedProgress value={strength} max={100} className="h-1.5" />
+                <p className="text-[10px] font-bold text-[#4F6B7A] dark:text-[#8EB7C2]">
+                  Password strength: {strength}%
+                </p>
               </div>
-            </div>
+            )}
 
-            <div className="space-y-1.5">
-              <label className="text-xs font-bold text-[#172B3A] flex items-center gap-1.5">
-                <Lock className="h-3.5 w-3.5 text-[#123B4A]" />
-                <span>Confirm New Password</span>
-              </label>
-              <Input
-                type={showPassword ? "text" : "password"}
-                required
-                value={confirmPassword}
-                onChange={(e) => setConfirmPassword(e.target.value)}
-                placeholder="Re-enter new password"
-                className="h-11 rounded-2xl border-[#DCE4EA] bg-[#F5F7FA] text-xs focus:ring-[#123B4A]"
-              />
-            </div>
+            <AnimatedInput
+              id="reset-confirm-pw"
+              togglePassword
+              required
+              value={confirmPassword}
+              onChange={(e) => setConfirmPassword(e.target.value)}
+              placeholder="Confirm New Password"
+              error={
+                confirmPassword.length > 0 && confirmPassword !== password
+                  ? "Passwords do not match"
+                  : null
+              }
+              icon={<ShieldCheck className="h-4 w-4" />}
+            />
 
-            <Button
+            <AnimatedButton
               type="submit"
-              disabled={isLoading || !token || !password || !confirmPassword}
-              className="w-full bg-gradient-to-r from-[#123B4A] to-[#168C83] hover:opacity-95 text-white h-11 rounded-2xl font-bold text-sm shadow-soft transition-all"
+              variant="gradient"
+              size="lg"
+              loading={isLoading}
+              disabled={!token || !password || !confirmPassword}
+              className="w-full mt-1"
             >
-              {isLoading ? "Updating Credentials..." : "Reset Password"}
-            </Button>
+              <span>{isLoading ? "Updating..." : "Reset Password"}</span>
+              {!isLoading && <ArrowRight className="h-4 w-4" />}
+            </AnimatedButton>
           </form>
         )}
-      </div>
+      </motion.div>
 
-      {/* Footer */}
-      <div className="text-center pt-4">
-        <Link href="/login" className="text-xs font-bold text-[#123B4A] hover:underline">
-          Back to Sign In
+      <div className="relative z-10 text-center pb-2">
+        <Link href="/login" className="text-xs font-extrabold text-[#008C95] dark:text-[#10BDB9] hover:underline">
+          Back to Log In
         </Link>
       </div>
     </div>
@@ -194,7 +237,7 @@ function ResetPasswordForm() {
 
 export default function ResetPasswordPage() {
   return (
-    <Suspense fallback={<div className="min-h-screen bg-[#F5F7FA]" />}>
+    <Suspense fallback={<div className="min-h-screen bg-[#F5FCFD] dark:bg-[#081A23]" />}>
       <ResetPasswordForm />
     </Suspense>
   );

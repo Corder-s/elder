@@ -49,11 +49,11 @@ export default function PlatformDashboardPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#0D0B1E] text-white flex flex-col">
+    <div className="min-h-screen bg-[#081A23] text-white flex flex-col">
       {/* Top Console Bar */}
-      <header className="border-b border-teal-900/40 bg-[#14102E]/80 backdrop-blur-md px-6 py-4 flex items-center justify-between sticky top-0 z-30">
+      <header className="border-b border-teal-900/40 bg-[#0E2530]/80 backdrop-blur-md px-6 py-4 flex items-center justify-between sticky top-0 z-30">
         <div className="flex items-center gap-3">
-          <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-[#123B4A] to-[#168C83] flex items-center justify-center text-white shadow-md shadow-teal-600/30">
+          <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-[#008C95] to-[#10BDB9] flex items-center justify-center text-white shadow-md shadow-teal-600/30">
             <Shield className="w-5 h-5" />
           </div>
           <div>
@@ -65,7 +65,7 @@ export default function PlatformDashboardPage() {
         </div>
 
         <nav className="flex flex-wrap items-center gap-3 text-xs font-semibold">
-          <Link href="/platform/dashboard" className="text-[#168C83] bg-teal-950/60 px-3 py-1.5 rounded-lg border border-teal-800/40">
+          <Link href="/platform/dashboard" className="text-[#10BDB9] bg-teal-950/60 px-3 py-1.5 rounded-lg border border-teal-800/40">
             Overview
           </Link>
           <Link href="/platform/applications" className="text-teal-200 bg-teal-900/50 px-3 py-1.5 rounded-lg border border-teal-700/50 hover:text-white transition-colors">
@@ -122,7 +122,7 @@ export default function PlatformDashboardPage() {
 
         {/* Metric Cards Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <div className="bg-[#181339] border border-teal-900/40 rounded-2xl p-5">
+          <div className="bg-[#123341] border border-teal-900/40 rounded-2xl p-5">
             <div className="flex items-center justify-between text-teal-400 mb-2">
               <span className="text-xs font-bold uppercase tracking-wider">Total NGOs</span>
               <Building2 className="w-4 h-4" />
@@ -137,7 +137,7 @@ export default function PlatformDashboardPage() {
             </div>
           </div>
 
-          <div className="bg-[#181339] border border-teal-900/40 rounded-2xl p-5">
+          <div className="bg-[#123341] border border-teal-900/40 rounded-2xl p-5">
             <div className="flex items-center justify-between text-teal-400 mb-2">
               <span className="text-xs font-bold uppercase tracking-wider">Monthly Recurring (MRR)</span>
               <DollarSign className="w-4 h-4" />
@@ -150,7 +150,7 @@ export default function PlatformDashboardPage() {
             </div>
           </div>
 
-          <div className="bg-[#181339] border border-teal-900/40 rounded-2xl p-5">
+          <div className="bg-[#123341] border border-teal-900/40 rounded-2xl p-5">
             <div className="flex items-center justify-between text-teal-400 mb-2">
               <span className="text-xs font-bold uppercase tracking-wider">Total Residents Under Care</span>
               <Users className="w-4 h-4" />
@@ -163,7 +163,7 @@ export default function PlatformDashboardPage() {
             </div>
           </div>
 
-          <div className="bg-[#181339] border border-teal-900/40 rounded-2xl p-5">
+          <div className="bg-[#123341] border border-teal-900/40 rounded-2xl p-5">
             <div className="flex items-center justify-between text-teal-400 mb-2">
               <span className="text-xs font-bold uppercase tracking-wider">Security Engine</span>
               <Server className="w-4 h-4" />
@@ -180,7 +180,7 @@ export default function PlatformDashboardPage() {
 
         {/* Quick Links & Platform Rules */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div className="bg-[#181339] border border-teal-900/40 rounded-2xl p-6 space-y-4">
+          <div className="bg-[#123341] border border-teal-900/40 rounded-2xl p-6 space-y-4">
             <h3 className="font-bold text-base text-white flex items-center gap-2">
               <CheckCircle2 className="w-4 h-4 text-amber-400" /> NGO Applications Queue
             </h3>
@@ -197,9 +197,9 @@ export default function PlatformDashboardPage() {
             </div>
           </div>
 
-          <div className="bg-[#181339] border border-teal-900/40 rounded-2xl p-6 space-y-4">
+          <div className="bg-[#123341] border border-teal-900/40 rounded-2xl p-6 space-y-4">
             <h3 className="font-bold text-base text-white flex items-center gap-2">
-              <Layers className="w-4 h-4 text-[#168C83]" /> Customer Workspaces
+              <Layers className="w-4 h-4 text-[#10BDB9]" /> Customer Workspaces
             </h3>
             <p className="text-xs text-teal-300/70">
               Monitor provisioned customer workspaces, subscription statuses, storage quotas, and compliance status.
@@ -207,14 +207,14 @@ export default function PlatformDashboardPage() {
             <div className="pt-2">
               <Link
                 href="/platform/organizations"
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#123B4A] hover:bg-[#0E2E3A] text-xs font-bold text-white transition-all shadow-md shadow-teal-900/40"
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#008C95] hover:bg-[#006C78] text-xs font-bold text-white transition-all shadow-md shadow-teal-900/40"
               >
                 View Customer Workspaces <ArrowUpRight className="w-3.5 h-3.5" />
               </Link>
             </div>
           </div>
 
-          <div className="bg-[#181339] border border-teal-900/40 rounded-2xl p-6 space-y-4">
+          <div className="bg-[#123341] border border-teal-900/40 rounded-2xl p-6 space-y-4">
             <h3 className="font-bold text-base text-white flex items-center gap-2">
               <Shield className="w-4 h-4 text-emerald-400" /> Medical Privacy Boundary
             </h3>

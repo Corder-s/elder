@@ -72,7 +72,7 @@ export default function PlatformPlansPage() {
 
         <form
           onSubmit={createPlan}
-          className="p-4 rounded-2xl bg-[#181339] border border-teal-900/40 grid grid-cols-1 md:grid-cols-5 gap-3 items-end"
+          className="p-4 rounded-2xl bg-[#123341] border border-teal-900/40 grid grid-cols-1 md:grid-cols-5 gap-3 items-end"
         >
           <div>
             <label className="text-[11px] text-teal-300 block mb-1">Plan Name</label>
@@ -80,7 +80,7 @@ export default function PlatformPlansPage() {
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="Growth"
-              className="w-full px-3 py-2 rounded-xl bg-[#0D0B1E] border border-teal-900/50 text-xs text-white"
+              className="w-full px-3 py-2 rounded-xl bg-[#081A23] border border-teal-900/50 text-xs text-white"
               required
             />
           </div>
@@ -90,7 +90,7 @@ export default function PlatformPlansPage() {
               value={slug}
               onChange={(e) => setSlug(e.target.value)}
               placeholder="growth"
-              className="w-full px-3 py-2 rounded-xl bg-[#0D0B1E] border border-teal-900/50 text-xs text-white"
+              className="w-full px-3 py-2 rounded-xl bg-[#081A23] border border-teal-900/50 text-xs text-white"
               required
             />
           </div>
@@ -100,7 +100,7 @@ export default function PlatformPlansPage() {
               type="number"
               value={priceMonthlyInr}
               onChange={(e) => setPriceMonthlyInr(e.target.value)}
-              className="w-full px-3 py-2 rounded-xl bg-[#0D0B1E] border border-teal-900/50 text-xs text-white"
+              className="w-full px-3 py-2 rounded-xl bg-[#081A23] border border-teal-900/50 text-xs text-white"
             />
           </div>
           <div>
@@ -109,7 +109,7 @@ export default function PlatformPlansPage() {
               type="number"
               value={residentLimit}
               onChange={(e) => setResidentLimit(e.target.value)}
-              className="w-full px-3 py-2 rounded-xl bg-[#0D0B1E] border border-teal-900/50 text-xs text-white"
+              className="w-full px-3 py-2 rounded-xl bg-[#081A23] border border-teal-900/50 text-xs text-white"
             />
           </div>
           <Button type="submit" className="bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold">
@@ -119,7 +119,7 @@ export default function PlatformPlansPage() {
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           {plans.map((p) => (
-            <div key={p.id} className="p-5 rounded-2xl bg-[#181339] border border-teal-900/40 space-y-3">
+            <div key={p.id} className="p-5 rounded-2xl bg-[#123341] border border-teal-900/40 space-y-3">
               <div className="flex items-start justify-between">
                 <div>
                   <h3 className="text-base font-bold text-white">{p.name}</h3>

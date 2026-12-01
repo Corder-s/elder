@@ -77,16 +77,16 @@ export default function VisitorsPage() {
       <div className="space-y-4">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <Link href="/" className="flex h-9 w-9 items-center justify-center rounded-xl bg-white border border-[#DCE4EA] text-[#172B3A]">
+            <Link href="/" className="flex h-9 w-9 items-center justify-center rounded-xl bg-white border border-[#CBEAEC] text-[#102B3B]">
               <ArrowLeft className="h-4 w-4" />
             </Link>
             <div>
-              <h1 className="text-lg font-black text-[#172B3A]">Visitor Register</h1>
-              <p className="text-[11px] text-[#556B7A]">Live check-in &amp; masked ID verification</p>
+              <h1 className="text-lg font-black text-[#102B3B]">Visitor Register</h1>
+              <p className="text-[11px] text-[#4F6B7A]">Live check-in &amp; masked ID verification</p>
             </div>
           </div>
           {hasPermission("visitor:log") && (
-            <Button size="sm" onClick={() => setIsAddModalOpen(true)} className="bg-[#123B4A] text-white text-xs h-9 rounded-xl font-bold px-3 flex items-center gap-1">
+            <Button size="sm" onClick={() => setIsAddModalOpen(true)} className="bg-[#008C95] text-white text-xs h-9 rounded-xl font-bold px-3 flex items-center gap-1">
               <Plus className="h-4 w-4" /> Check In
             </Button>
           )}
@@ -103,28 +103,28 @@ export default function VisitorsPage() {
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
           placeholder="Search visitor name or phone..."
-          icon={<Search className="h-4 w-4 text-[#556B7A]" />}
-          className="h-11 rounded-2xl bg-white border-[#DCE4EA] text-xs"
+          icon={<Search className="h-4 w-4 text-[#4F6B7A]" />}
+          className="h-11 rounded-2xl bg-white border-[#CBEAEC] text-xs"
         />
 
         {loading ? (
-          <div className="p-6 rounded-3xl bg-white border border-[#DCE4EA] text-center text-xs text-[#556B7A]">Loading visits...</div>
+          <div className="p-6 rounded-3xl bg-white border border-[#CBEAEC] text-center text-xs text-[#4F6B7A]">Loading visits...</div>
         ) : visits.length === 0 ? (
-          <div className="p-6 rounded-3xl bg-white border border-[#DCE4EA] text-center text-xs text-[#556B7A]">No visitor logs recorded yet.</div>
+          <div className="p-6 rounded-3xl bg-white border border-[#CBEAEC] text-center text-xs text-[#4F6B7A]">No visitor logs recorded yet.</div>
         ) : (
           <div className="space-y-2.5">
             {visits.map((v) => (
-              <div key={v.id} className="p-4 rounded-3xl bg-white border border-[#DCE4EA] shadow-card flex items-center justify-between gap-2">
+              <div key={v.id} className="p-4 rounded-3xl bg-white border border-[#CBEAEC] shadow-card flex items-center justify-between gap-2">
                 <div className="flex items-center gap-3">
-                  <div className="h-10 w-10 rounded-2xl bg-[#E6F4F3] text-[#123B4A] flex items-center justify-center">
+                  <div className="h-10 w-10 rounded-2xl bg-[#DDF7F8] text-[#008C95] flex items-center justify-center">
                     <Users className="h-5 w-5" />
                   </div>
                   <div>
-                    <p className="text-xs font-black text-[#172B3A]">{v.visitor_name} ({v.relationship || "Guest"})</p>
-                    <p className="text-[10px] text-[#556B7A]">
+                    <p className="text-xs font-black text-[#102B3B]">{v.visitor_name} ({v.relationship || "Guest"})</p>
+                    <p className="text-[10px] text-[#4F6B7A]">
                       Resident: {v.resident_name || "General Desk"} • {v.purpose}
                     </p>
-                    <p className="text-[10px] text-[#556B7A] flex items-center gap-1">
+                    <p className="text-[10px] text-[#4F6B7A] flex items-center gap-1">
                       <LogIn className="h-3 w-3 text-[#16A34A]" /> {new Date(v.checked_in_at).toLocaleString()}
                     </p>
                   </div>
@@ -148,14 +148,14 @@ export default function VisitorsPage() {
             <Input required placeholder="Visitor Full Name" value={form.fullName} onChange={(e) => setForm({ ...form, fullName: e.target.value })} />
             <Input required placeholder="Mobile Number" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} />
             <Input placeholder="Relationship (e.g. Son, Daughter)" value={form.relationship} onChange={(e) => setForm({ ...form, relationship: e.target.value })} />
-            <select value={form.residentId} onChange={(e) => setForm({ ...form, residentId: e.target.value })} className="w-full h-10 rounded-xl border border-[#DCE4EA] bg-[#F5F7FA] px-3 text-xs">
+            <select value={form.residentId} onChange={(e) => setForm({ ...form, residentId: e.target.value })} className="w-full h-10 rounded-xl border border-[#CBEAEC] bg-[#F5FCFD] px-3 text-xs">
               <option value="">General Office / No specific resident</option>
               {residents.map((r) => (
                 <option key={r.id} value={r.id}>{r.full_name} ({r.resident_number})</option>
               ))}
             </select>
             <Input required placeholder="Purpose of Visit" value={form.purpose} onChange={(e) => setForm({ ...form, purpose: e.target.value })} />
-            <Button type="submit" className="w-full h-11 rounded-2xl bg-[#123B4A] text-white font-bold text-xs">Confirm Check-In</Button>
+            <Button type="submit" className="w-full h-11 rounded-2xl bg-[#008C95] text-white font-bold text-xs">Confirm Check-In</Button>
           </form>
         </Modal>
       </div>

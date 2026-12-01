@@ -71,8 +71,8 @@ export default function PlatformOrganizationsPage() {
   );
 
   return (
-    <div className="min-h-screen bg-[#0D0B1E] text-white flex flex-col">
-      <header className="border-b border-teal-900/40 bg-[#14102E]/80 backdrop-blur-md px-6 py-4 flex items-center justify-between sticky top-0 z-30">
+    <div className="min-h-screen bg-[#081A23] text-white flex flex-col">
+      <header className="border-b border-teal-900/40 bg-[#0E2530]/80 backdrop-blur-md px-6 py-4 flex items-center justify-between sticky top-0 z-30">
         <div className="flex items-center gap-3">
           <Link href="/platform/overview" className="p-1.5 rounded-lg hover:bg-teal-900/40 text-teal-300">
             <ArrowLeft className="w-5 h-5" />
@@ -109,15 +109,15 @@ export default function PlatformOrganizationsPage() {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search customer workspace name or slug..."
-            className="w-full bg-[#181339] border border-teal-900/60 rounded-xl pl-10 pr-4 py-2.5 text-xs text-white focus:outline-none focus:ring-2 focus:ring-[#168C83]"
+            className="w-full bg-[#123341] border border-teal-900/60 rounded-xl pl-10 pr-4 py-2.5 text-xs text-white focus:outline-none focus:ring-2 focus:ring-[#10BDB9]"
           />
         </div>
 
-        <div className="bg-[#181339] border border-teal-900/40 rounded-2xl overflow-hidden">
+        <div className="bg-[#123341] border border-teal-900/40 rounded-2xl overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse text-xs">
               <thead>
-                <tr className="border-b border-teal-900/40 bg-[#14102E] text-teal-300/80 uppercase tracking-wider font-bold">
+                <tr className="border-b border-teal-900/40 bg-[#0E2530] text-teal-300/80 uppercase tracking-wider font-bold">
                   <th className="py-3.5 px-4">Customer Workspace</th>
                   <th className="py-3.5 px-4">Setup Status</th>
                   <th className="py-3.5 px-4">Aggregate Counts &amp; Storage</th>
@@ -144,7 +144,7 @@ export default function PlatformOrganizationsPage() {
                     <tr key={org.id} className="hover:bg-teal-950/20 transition-colors">
                       <td className="py-3.5 px-4">
                         <div className="flex items-center gap-2 font-bold text-white">
-                          <Building2 className="w-4 h-4 text-[#168C83]" />
+                          <Building2 className="w-4 h-4 text-[#10BDB9]" />
                           <span>{org.name}</span>
                         </div>
                         <code className="text-[10px] text-teal-300/80 font-mono">
@@ -212,7 +212,7 @@ export default function PlatformOrganizationsPage() {
 
       {inspectOrg && (
         <div className="fixed inset-0 z-50 bg-black/70 flex items-center justify-center p-4">
-          <div className="bg-[#181339] border border-teal-800/60 rounded-2xl max-w-lg w-full p-6 space-y-4 text-xs">
+          <div className="bg-[#123341] border border-teal-800/60 rounded-2xl max-w-lg w-full p-6 space-y-4 text-xs">
             <div className="flex items-center justify-between">
               <h2 className="text-base font-extrabold">{inspectOrg.name} — Governance Telemetry</h2>
               <button onClick={() => setInspectOrg(null)} className="text-teal-300">
@@ -223,7 +223,7 @@ export default function PlatformOrganizationsPage() {
               <p className="text-teal-300">Loading telemetry...</p>
             ) : (
               <>
-                <div className="p-3 rounded-xl bg-[#14102E] border border-teal-900/50 space-y-1">
+                <div className="p-3 rounded-xl bg-[#0E2530] border border-teal-900/50 space-y-1">
                   <p>Active Members: <strong>{inspectData.summary?.active_members ?? 0}</strong></p>
                   <p>Branches: <strong>{inspectData.summary?.branches_count ?? 0}</strong></p>
                   <p>Storage: <strong>{Math.round(Number(inspectData.summary?.storage_bytes || 0) / 1024)} KB</strong></p>
@@ -232,7 +232,7 @@ export default function PlatformOrganizationsPage() {
                   <h3 className="font-bold text-teal-300 mb-2">Platform Audit Events</h3>
                   <div className="space-y-1 max-h-48 overflow-y-auto">
                     {(inspectData.platformAuditLogs || []).map((a: any) => (
-                      <div key={a.id} className="p-2 rounded-lg bg-[#14102E] text-[11px] flex justify-between">
+                      <div key={a.id} className="p-2 rounded-lg bg-[#0E2530] text-[11px] flex justify-between">
                         <span>{a.action} ({a.resource_type})</span>
                         <span className="text-teal-400">{new Date(a.created_at).toLocaleString()}</span>
                       </div>

@@ -43,7 +43,7 @@ export default function PlatformSettingsPage() {
 
   return (
     <PlatformShell title="Platform Billing Settings" subtitle="Trial windows, grace periods & Razorpay test mode">
-      <form onSubmit={save} className="max-w-xl p-6 rounded-2xl bg-[#181339] border border-teal-900/40 space-y-4">
+      <form onSubmit={save} className="max-w-xl p-6 rounded-2xl bg-[#123341] border border-teal-900/40 space-y-4">
         {msg && (
           <div className="p-3 rounded-xl bg-teal-950/60 border border-teal-700/40 text-xs text-teal-100">
             {msg}
@@ -55,7 +55,7 @@ export default function PlatformSettingsPage() {
             type="number"
             value={trialDays}
             onChange={(e) => setTrialDays(e.target.value)}
-            className="w-full px-3 py-2 rounded-xl bg-[#0D0B1E] border border-teal-900/50 text-xs text-white"
+            className="w-full px-3 py-2 rounded-xl bg-[#081A23] border border-teal-900/50 text-xs text-white"
           />
         </div>
         <div>
@@ -64,7 +64,7 @@ export default function PlatformSettingsPage() {
             type="number"
             value={graceDays}
             onChange={(e) => setGraceDays(e.target.value)}
-            className="w-full px-3 py-2 rounded-xl bg-[#0D0B1E] border border-teal-900/50 text-xs text-white"
+            className="w-full px-3 py-2 rounded-xl bg-[#081A23] border border-teal-900/50 text-xs text-white"
           />
         </div>
         <div>
@@ -73,7 +73,7 @@ export default function PlatformSettingsPage() {
             type="number"
             value={pastDueDays}
             onChange={(e) => setPastDueDays(e.target.value)}
-            className="w-full px-3 py-2 rounded-xl bg-[#0D0B1E] border border-teal-900/50 text-xs text-white"
+            className="w-full px-3 py-2 rounded-xl bg-[#081A23] border border-teal-900/50 text-xs text-white"
           />
         </div>
         <div>
@@ -82,7 +82,7 @@ export default function PlatformSettingsPage() {
             type="email"
             value={supportEmail}
             onChange={(e) => setSupportEmail(e.target.value)}
-            className="w-full px-3 py-2 rounded-xl bg-[#0D0B1E] border border-teal-900/50 text-xs text-white"
+            className="w-full px-3 py-2 rounded-xl bg-[#081A23] border border-teal-900/50 text-xs text-white"
           />
         </div>
         <Button type="submit" className="bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold">

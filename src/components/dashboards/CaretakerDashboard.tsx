@@ -2,8 +2,10 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
-import { HeartPulse, ClipboardCheck, Pill, AlertCircle, BookOpen } from "lucide-react";
-import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
+import { AlertCircle, BookOpen, ClipboardCheck, HeartPulse, Pill } from "lucide-react";
+import { CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { AnimatedCard, AnimatedCounter } from "@/components/motion/MotionPrimitives";
+import { DashboardSkeleton } from "@/components/ui/skeleton";
 import { useAuth } from "@/context/AuthContext";
 
 export function CaretakerDashboard() {
@@ -24,83 +26,125 @@ export function CaretakerDashboard() {
       .finally(() => setLoading(false));
   }, []);
 
+  if (loading) return <DashboardSkeleton />;
+
   const stats = dashboard?.stats || {};
 
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-xl font-black text-[#172B3A]">{user?.displayName || "Nurse / Caretaker"}</h2>
-          <p className="text-xs text-[#556B7A] mt-0.5">{activeOrgName || "Nursing Care"} • Daily Care &amp; Vitals</p>
+          <h2 className="text-xl font-black text-[#102B3B] dark:text-[#EBF9FA]">
+            {user?.displayName || "Nurse / Caretaker"}
+          </h2>
+          <p className="text-xs text-[#4F6B7A] dark:text-[#8EB7C2] mt-0.5">
+            {activeOrgName || "Nursing Care"} • Daily Care &amp; Vitals
+          </p>
         </div>
-        <span className="text-[10px] font-bold text-[#123B4A] uppercase tracking-wider bg-[#E6F4F3] px-2.5 py-1 rounded-full">
+        <span className="text-[10px] font-extrabold text-[#006C78] dark:text-[#10BDB9] uppercase tracking-wider bg-[#DDF7F8] dark:bg-[#123341] px-3 py-1 rounded-full">
           Nurse
         </span>
       </div>
 
       <div className="grid grid-cols-2 gap-3">
-        <Link href="/residents" className="p-4 rounded-2xl bg-[#DCFCE7]/60 border border-[#BBF7D0] flex items-center justify-between">
-          <div>
-            <span className="text-[11px] font-medium text-[#556B7A] block">Assigned Residents</span>
-            <span className="text-2xl font-black text-[#172B3A]">{loading ? "…" : stats.activeResidents ?? 0}</span>
-          </div>
-          <HeartPulse className="h-5 w-5 text-[#16A34A]" />
+        <Link href="/residents" className="block">
+          <AnimatedCard index={0} hoverLift className="p-4 flex items-center justify-between">
+            <div>
+              <span className="text-[11px] font-semibold text-[#4F6B7A] dark:text-[#8EB7C2] block">
+                Assigned Residents
+              </span>
+              <span className="text-2xl font-black text-[#102B3B] dark:text-[#EBF9FA]">
+                <AnimatedCounter value={Number(stats.activeResidents ?? 0)} />
+              </span>
+            </div>
+            <div className="h-10 w-10 rounded-2xl bg-[#4DBD75]/15 text-[#4DBD75] flex items-center justify-center">
+              <HeartPulse className="h-5 w-5" />
+            </div>
+          </AnimatedCard>
         </Link>
 
-        <Link href="/medicines" className="p-4 rounded-2xl bg-[#FFE4E6]/60 border border-[#FECDD3] flex items-center justify-between">
-          <div>
-            <span className="text-[11px] font-medium text-[#556B7A] block">Pending Medicines</span>
-            <span className="text-2xl font-black text-[#172B3A]">{loading ? "…" : stats.pendingMedications ?? 0}</span>
-          </div>
-          <Pill className="h-5 w-5 text-[#E11D48]" />
+        <Link href="/medicines" className="block">
+          <AnimatedCard index={1} hoverLift className="p-4 flex items-center justify-between">
+            <div>
+              <span className="text-[11px] font-semibold text-[#4F6B7A] dark:text-[#8EB7C2] block">
+                Pending Medicines
+              </span>
+              <span className="text-2xl font-black text-[#102B3B] dark:text-[#EBF9FA]">
+                <AnimatedCounter value={Number(stats.pendingMedications ?? 0)} />
+              </span>
+            </div>
+            <div className="h-10 w-10 rounded-2xl bg-[#EF5350]/15 text-[#EF5350] flex items-center justify-center">
+              <Pill className="h-5 w-5" />
+            </div>
+          </AnimatedCard>
         </Link>
 
-        <Link href="/tasks" className="p-4 rounded-2xl bg-[#FEF3C7]/60 border border-[#FDE68A] flex items-center justify-between">
-          <div>
-            <span className="text-[11px] font-medium text-[#556B7A] block">Open Care Tasks</span>
-            <span className="text-2xl font-black text-[#172B3A]">{loading ? "…" : stats.pendingTasks ?? 0}</span>
-          </div>
-          <ClipboardCheck className="h-5 w-5 text-[#D97706]" />
+        <Link href="/tasks" className="block">
+          <AnimatedCard index={2} hoverLift className="p-4 flex items-center justify-between">
+            <div>
+              <span className="text-[11px] font-semibold text-[#4F6B7A] dark:text-[#8EB7C2] block">
+                Open Care Tasks
+              </span>
+              <span className="text-2xl font-black text-[#102B3B] dark:text-[#EBF9FA]">
+                <AnimatedCounter value={Number(stats.pendingTasks ?? 0)} />
+              </span>
+            </div>
+            <div className="h-10 w-10 rounded-2xl bg-[#FFB52E]/20 text-[#FFB52E] flex items-center justify-center">
+              <ClipboardCheck className="h-5 w-5" />
+            </div>
+          </AnimatedCard>
         </Link>
 
-        <Link href="/diary" className="p-4 rounded-2xl bg-[#E6F4F3]/60 border border-[#E9D5FF] flex items-center justify-between">
-          <div>
-            <span className="text-[11px] font-medium text-[#556B7A] block">Shift Handover</span>
-            <span className="text-sm font-black text-[#123B4A]">Open Diary →</span>
-          </div>
-          <BookOpen className="h-5 w-5 text-[#123B4A]" />
+        <Link href="/diary" className="block">
+          <AnimatedCard index={3} hoverLift className="p-4 flex items-center justify-between">
+            <div>
+              <span className="text-[11px] font-semibold text-[#4F6B7A] dark:text-[#8EB7C2] block">
+                Shift Handover
+              </span>
+              <span className="text-sm font-black text-[#008C95] dark:text-[#10BDB9]">Open Diary →</span>
+            </div>
+            <div className="h-10 w-10 rounded-2xl bg-[#DDF7F8] dark:bg-[#123341] text-[#008C95] dark:text-[#10BDB9] flex items-center justify-center">
+              <BookOpen className="h-5 w-5" />
+            </div>
+          </AnimatedCard>
         </Link>
       </div>
 
-      <Card>
+      <AnimatedCard index={4}>
         <CardHeader className="pb-2">
           <div className="flex items-center justify-between">
-            <CardTitle className="text-xs font-bold text-[#556B7A] uppercase tracking-wider">
+            <CardTitle className="text-xs font-extrabold text-[#4F6B7A] dark:text-[#8EB7C2] uppercase tracking-wider">
               Due Medication Schedules
             </CardTitle>
-            <Link href="/medicines" className="text-xs font-bold text-[#123B4A]">View All</Link>
+            <Link href="/medicines" className="text-xs font-extrabold text-[#008C95] dark:text-[#10BDB9]">
+              View All
+            </Link>
           </div>
         </CardHeader>
         <CardContent className="space-y-2 text-xs">
           {schedules.length === 0 ? (
-            <p className="text-[#556B7A]">All scheduled doses are up to date.</p>
+            <p className="text-[#4F6B7A] dark:text-[#8EB7C2]">All scheduled doses are up to date.</p>
           ) : (
             schedules.slice(0, 6).map((s) => (
               <Link
                 key={s.id}
                 href={`/residents/${s.resident_id}`}
-                className="flex items-center justify-between p-3 rounded-2xl bg-[#F5F7FA] border border-[#DCE4EA]"
+                className="flex items-center justify-between p-3 rounded-2xl bg-[#F5FCFD] dark:bg-[#123341] border border-[#CBEAEC] dark:border-[#173B4B]"
               >
                 <div>
-                  <p className="font-bold text-[#172B3A]">{s.resident_name} — {s.medicine_name} ({s.dosage})</p>
-                  <p className="text-[11px] text-[#556B7A]">{new Date(s.scheduled_for).toLocaleString()}</p>
+                  <p className="font-extrabold text-[#102B3B] dark:text-[#EBF9FA]">
+                    {s.resident_name} — {s.medicine_name} ({s.dosage})
+                  </p>
+                  <p className="text-[11px] text-[#4F6B7A] dark:text-[#8EB7C2]">
+                    {new Date(s.scheduled_for).toLocaleString()}
+                  </p>
                 </div>
-                <AlertCircle className="h-4 w-4 text-[#D97706]" />
+                <AlertCircle className="h-4 w-4 text-[#FFB52E]" />
               </Link>
             ))
           )}
         </CardContent>
-      </Card>
+      </AnimatedCard>
     </div>
   );
 }

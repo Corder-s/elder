@@ -220,19 +220,19 @@ export default function DocumentsPage() {
           <div className="flex items-center gap-2">
             <Link
               href="/"
-              className="flex h-9 w-9 items-center justify-center rounded-xl bg-white border border-[#DCE4EA] text-[#172B3A] shadow-2xs"
+              className="flex h-9 w-9 items-center justify-center rounded-xl bg-white border border-[#CBEAEC] text-[#102B3B] shadow-2xs"
             >
               <ArrowLeft className="h-4 w-4" />
             </Link>
             <div>
-              <h1 className="text-lg font-black text-[#172B3A]">Document Vault</h1>
-              <p className="text-[11px] text-[#556B7A]">Private encrypted tenant storage</p>
+              <h1 className="text-lg font-black text-[#102B3B]">Document Vault</h1>
+              <p className="text-[11px] text-[#4F6B7A]">Private encrypted tenant storage</p>
             </div>
           </div>
           <div className="flex items-center gap-1.5">
             <Link
               href="/documents/intelligence"
-              className="px-2.5 py-2 rounded-xl bg-[#E6F4F3] text-[#123B4A] text-[11px] font-bold"
+              className="px-2.5 py-2 rounded-xl bg-[#DDF7F8] text-[#008C95] text-[11px] font-bold"
             >
               AI Review
             </Link>
@@ -240,7 +240,7 @@ export default function DocumentsPage() {
               size="sm"
               type="button"
               onClick={() => setIsScannerOpen(true)}
-              className="bg-[#F5F7FA] border border-[#DCE4EA] text-[#123B4A] text-[11px] h-9 rounded-xl font-bold px-2.5 flex items-center gap-1"
+              className="bg-[#F5FCFD] border border-[#CBEAEC] text-[#008C95] text-[11px] h-9 rounded-xl font-bold px-2.5 flex items-center gap-1"
             >
               <ScanLine className="h-3.5 w-3.5" />
               <span>Scan</span>
@@ -252,7 +252,7 @@ export default function DocumentsPage() {
                 setUploadProgress(0);
                 setIsUploadOpen(true);
               }}
-              className="bg-gradient-to-r from-[#123B4A] to-[#168C83] text-white text-xs h-9 rounded-xl font-bold px-3 shadow-soft flex items-center gap-1.5"
+              className="bg-gradient-to-r from-[#008C95] to-[#10BDB9] text-white text-xs h-9 rounded-xl font-bold px-3 shadow-soft flex items-center gap-1.5"
             >
               <UploadCloud className="h-4 w-4" />
               <span>Upload</span>
@@ -265,8 +265,8 @@ export default function DocumentsPage() {
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search document title or filename..."
-            icon={<Search className="h-4 w-4 text-[#556B7A]" />}
-            className="h-11 rounded-2xl bg-white border-[#DCE4EA] text-xs"
+            icon={<Search className="h-4 w-4 text-[#4F6B7A]" />}
+            className="h-11 rounded-2xl bg-white border-[#CBEAEC] text-xs"
           />
           <div className="flex gap-2 overflow-x-auto pb-1">
             {["all", "aadhaar", "medical", "agreement", "rescue", "general"].map((cat) => (
@@ -275,8 +275,8 @@ export default function DocumentsPage() {
                 onClick={() => setCategoryFilter(cat)}
                 className={`px-3 py-1.5 rounded-xl text-[11px] font-bold capitalize whitespace-nowrap ${
                   categoryFilter === cat
-                    ? "bg-[#123B4A] text-white"
-                    : "bg-white border border-[#DCE4EA] text-[#556B7A]"
+                    ? "bg-[#008C95] text-white"
+                    : "bg-white border border-[#CBEAEC] text-[#4F6B7A]"
                 }`}
               >
                 {cat}
@@ -285,7 +285,7 @@ export default function DocumentsPage() {
             <select
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value)}
-              className="px-2.5 py-1.5 rounded-xl bg-white border border-[#DCE4EA] text-[11px] font-bold text-[#172B3A]"
+              className="px-2.5 py-1.5 rounded-xl bg-white border border-[#CBEAEC] text-[11px] font-bold text-[#102B3B]"
             >
               <option value="all">All Active</option>
               <option value="available">Available</option>
@@ -303,11 +303,11 @@ export default function DocumentsPage() {
         )}
 
         {loading ? (
-          <div className="p-6 rounded-3xl bg-white border border-[#DCE4EA] text-center text-xs text-[#556B7A]">
+          <div className="p-6 rounded-3xl bg-white border border-[#CBEAEC] text-center text-xs text-[#4F6B7A]">
             Loading documents from vault...
           </div>
         ) : documents.length === 0 ? (
-          <div className="p-6 rounded-3xl bg-white border border-[#DCE4EA] text-center text-xs text-[#556B7A]">
+          <div className="p-6 rounded-3xl bg-white border border-[#CBEAEC] text-center text-xs text-[#4F6B7A]">
             No documents found matching your filters.
           </div>
         ) : (
@@ -315,23 +315,23 @@ export default function DocumentsPage() {
             {documents.map((doc) => (
               <div
                 key={doc.id}
-                className="p-4 rounded-3xl bg-white border border-[#DCE4EA] shadow-card space-y-3"
+                className="p-4 rounded-3xl bg-white border border-[#CBEAEC] shadow-card space-y-3"
               >
                 <div className="flex items-start justify-between gap-2">
                   <div className="flex items-center gap-3">
-                    <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#E6F4F3] text-[#123B4A] font-black text-sm shrink-0">
+                    <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#DDF7F8] text-[#008C95] font-black text-sm shrink-0">
                       <FileText className="h-5 w-5" />
                     </div>
                     <div>
                       <div className="flex items-center gap-1.5">
-                        <h3 className="text-sm font-black text-[#172B3A]">{doc.title}</h3>
+                        <h3 className="text-sm font-black text-[#102B3B]">{doc.title}</h3>
                         {doc.isConfidential && <Lock className="h-3.5 w-3.5 text-amber-600" />}
                       </div>
-                      <p className="text-[11px] text-[#556B7A] capitalize">
+                      <p className="text-[11px] text-[#4F6B7A] capitalize">
                         {doc.documentType} • {(doc.fileSizeBytes / 1024).toFixed(1)} KB
                         {doc.residentName ? ` • ${doc.residentName}` : ""}
                       </p>
-                      <p className="text-[10px] text-[#556B7A]">
+                      <p className="text-[10px] text-[#4F6B7A]">
                         Uploaded {new Date(doc.createdAt).toLocaleDateString("en-IN")}
                         {doc.uploaderName ? ` by ${doc.uploaderName}` : ""}
                       </p>
@@ -342,8 +342,8 @@ export default function DocumentsPage() {
                   </Badge>
                 </div>
 
-                <div className="flex items-center justify-between pt-2 border-t border-[#DCE4EA]/60 text-xs">
-                  <span className="text-[11px] text-[#556B7A] flex items-center gap-1">
+                <div className="flex items-center justify-between pt-2 border-t border-[#CBEAEC]/60 text-xs">
+                  <span className="text-[11px] text-[#4F6B7A] flex items-center gap-1">
                     {doc.documentStatus === "available" ? (
                       <>
                         <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600" />
@@ -362,13 +362,13 @@ export default function DocumentsPage() {
                       <>
                         <button
                           onClick={() => handleSecureDownload(doc, true)}
-                          className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-[#F5F7FA] border border-[#DCE4EA] text-[11px] font-bold text-[#172B3A]"
+                          className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-[#F5FCFD] border border-[#CBEAEC] text-[11px] font-bold text-[#102B3B]"
                         >
                           <Eye className="h-3.5 w-3.5" /> Preview
                         </button>
                         <button
                           onClick={() => handleSecureDownload(doc, false)}
-                          className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-[#E6F4F3] text-[11px] font-bold text-[#123B4A]"
+                          className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-[#DDF7F8] text-[11px] font-bold text-[#008C95]"
                         >
                           <DownloadCloud className="h-3.5 w-3.5" /> Download
                         </button>
@@ -397,7 +397,7 @@ export default function DocumentsPage() {
               </div>
             )}
             <div>
-              <label className="font-bold text-[#172B3A] block mb-1">Document Title</label>
+              <label className="font-bold text-[#102B3B] block mb-1">Document Title</label>
               <Input
                 value={uploadTitle}
                 onChange={(e) => setUploadTitle(e.target.value)}
@@ -407,11 +407,11 @@ export default function DocumentsPage() {
             </div>
             <div className="grid grid-cols-2 gap-2">
               <div>
-                <label className="font-bold text-[#172B3A] block mb-1">Category</label>
+                <label className="font-bold text-[#102B3B] block mb-1">Category</label>
                 <select
                   value={uploadCategory}
                   onChange={(e) => setUploadCategory(e.target.value)}
-                  className="w-full h-10 px-3 rounded-xl border border-[#DCE4EA] bg-white"
+                  className="w-full h-10 px-3 rounded-xl border border-[#CBEAEC] bg-white"
                 >
                   <option value="general">General</option>
                   <option value="aadhaar">Aadhaar / ID</option>
@@ -421,11 +421,11 @@ export default function DocumentsPage() {
                 </select>
               </div>
               <div>
-                <label className="font-bold text-[#172B3A] block mb-1">Resident (Optional)</label>
+                <label className="font-bold text-[#102B3B] block mb-1">Resident (Optional)</label>
                 <select
                   value={uploadResidentId}
                   onChange={(e) => setUploadResidentId(e.target.value)}
-                  className="w-full h-10 px-3 rounded-xl border border-[#DCE4EA] bg-white"
+                  className="w-full h-10 px-3 rounded-xl border border-[#CBEAEC] bg-white"
                 >
                   <option value="">None / Org-wide</option>
                   {residents.map((r) => (
@@ -437,7 +437,7 @@ export default function DocumentsPage() {
               </div>
             </div>
             <div>
-              <label className="font-bold text-[#172B3A] block mb-1">
+              <label className="font-bold text-[#102B3B] block mb-1">
                 File (PDF, JPEG, PNG, WebP)
               </label>
               <input
@@ -448,7 +448,7 @@ export default function DocumentsPage() {
                 required
               />
             </div>
-            <label className="flex items-center gap-2 font-semibold text-[#172B3A]">
+            <label className="flex items-center gap-2 font-semibold text-[#102B3B]">
               <input
                 type="checkbox"
                 checked={uploadConfidential}
@@ -458,19 +458,19 @@ export default function DocumentsPage() {
             </label>
             {uploading && (
               <div className="space-y-1">
-                <div className="h-2 rounded-full bg-[#E6F4F3] overflow-hidden">
+                <div className="h-2 rounded-full bg-[#DDF7F8] overflow-hidden">
                   <div
-                    className="h-full bg-[#123B4A] transition-all"
+                    className="h-full bg-[#008C95] transition-all"
                     style={{ width: `${uploadProgress}%` }}
                   />
                 </div>
-                <p className="text-[11px] text-[#556B7A]">Uploading & verifying... {uploadProgress}%</p>
+                <p className="text-[11px] text-[#4F6B7A]">Uploading & verifying... {uploadProgress}%</p>
               </div>
             )}
             <Button
               type="submit"
               disabled={uploading}
-              className="w-full bg-[#123B4A] hover:bg-[#0E2E3A] text-white font-bold rounded-xl"
+              className="w-full bg-[#008C95] hover:bg-[#006C78] text-white font-bold rounded-xl"
             >
               {uploading ? "Uploading..." : "Upload Securely"}
             </Button>
@@ -488,20 +488,20 @@ export default function DocumentsPage() {
                 <img
                   src={previewDoc.url}
                   alt={previewDoc.fileName}
-                  className="max-h-96 w-full object-contain rounded-xl border border-[#DCE4EA]"
+                  className="max-h-96 w-full object-contain rounded-xl border border-[#CBEAEC]"
                 />
               ) : (
                 <iframe
                   src={previewDoc.url}
                   title={previewDoc.fileName}
-                  className="w-full h-96 rounded-xl border border-[#DCE4EA]"
+                  className="w-full h-96 rounded-xl border border-[#CBEAEC]"
                 />
               )}
               <a
                 href={previewDoc.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-xs font-bold text-[#123B4A]"
+                className="inline-flex items-center gap-1.5 text-xs font-bold text-[#008C95]"
               >
                 <DownloadCloud className="h-4 w-4" /> Open / Download Original
               </a>

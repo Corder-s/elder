@@ -189,15 +189,15 @@ export function MobileDrawer({ isOpen, onClose }: MobileDrawerProps) {
   return (
     <>
       <div
-        className="fixed inset-0 z-50 bg-[#172B3A]/60 backdrop-blur-xs transition-opacity"
+        className="fixed inset-0 z-50 bg-[#102B3B]/50 backdrop-blur-xs transition-opacity"
         onClick={onClose}
       />
 
       {/* Left-side Drawer Navigation */}
-      <div className="fixed top-0 bottom-0 left-0 z-50 w-full max-w-xs bg-[#4C1D95] shadow-2xl flex flex-col justify-between overflow-hidden animate-in slide-in-from-left duration-250">
-        <div className="p-5 pt-7 pb-8 bg-gradient-to-r from-[#4C1D95] to-[#123B4A] text-white">
+      <div className="fixed top-0 bottom-0 left-0 z-50 w-full max-w-xs bg-[#006C78] shadow-2xl flex flex-col justify-between overflow-hidden">
+        <div className="p-5 pt-7 pb-8 bg-teal-cta text-white">
           <div className="flex items-center justify-between mb-4">
-            <span className="text-[10px] font-bold text-white/80 uppercase tracking-wider bg-white/15 px-2.5 py-0.5 rounded-full">
+            <span className="text-[10px] font-bold text-white/90 uppercase tracking-wider bg-white/15 px-2.5 py-0.5 rounded-full">
               ElderCare OS
             </span>
             <button
@@ -217,7 +217,7 @@ export function MobileDrawer({ isOpen, onClose }: MobileDrawerProps) {
               <h4 className="text-base font-black text-white truncate">
                 {user?.displayName || "Authenticated User"}
               </h4>
-              <p className="text-xs text-[#E9D5FF] font-medium truncate">
+              <p className="text-xs text-[#DDF7F8] font-medium truncate">
                 {roleTitleMap[currentRole] || currentRole}
               </p>
             </div>
@@ -225,17 +225,17 @@ export function MobileDrawer({ isOpen, onClose }: MobileDrawerProps) {
 
           {memberships.length > 1 && (
             <div className="mt-4 pt-3 border-t border-white/15">
-              <div className="flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-[#E9D5FF] mb-1.5">
+              <div className="flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-[#DDF7F8] mb-1.5">
                 <Building2 className="h-3 w-3" />
                 <span>Active Workspace</span>
               </div>
               <select
                 value={activeOrgId || ""}
                 onChange={(e) => switchWorkspace(e.target.value)}
-                className="w-full h-8 rounded-xl border border-white/20 bg-white/15 text-white px-2.5 text-xs font-semibold focus:outline-none focus:bg-[#3B1376]"
+                className="w-full h-9 rounded-xl border border-white/25 bg-white/15 text-white px-2.5 text-xs font-semibold focus:outline-none focus:bg-[#006C78]"
               >
                 {memberships.map((m) => (
-                  <option key={m.organizationId} value={m.organizationId} className="text-[#172B3A] bg-white">
+                  <option key={m.organizationId} value={m.organizationId} className="text-[#102B3B] bg-white">
                     {m.organizationName} ({m.roleName})
                   </option>
                 ))}
@@ -244,7 +244,7 @@ export function MobileDrawer({ isOpen, onClose }: MobileDrawerProps) {
           )}
         </div>
 
-        <div className="flex-1 bg-white rounded-t-[32px] -mt-5 pt-5 pb-2 px-3 overflow-y-auto space-y-1 shadow-2xl">
+        <div className="flex-1 bg-white dark:bg-[#0E2530] rounded-t-[28px] -mt-5 pt-5 pb-2 px-3 overflow-y-auto space-y-1 shadow-2xl">
           {visibleModules.map((item) => {
             const Icon = item.icon;
             const isActive = item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
@@ -256,24 +256,24 @@ export function MobileDrawer({ isOpen, onClose }: MobileDrawerProps) {
                 onClick={onClose}
                 className={`flex items-center justify-between px-3.5 py-2.5 rounded-2xl text-xs transition-all ${
                   isActive
-                    ? "bg-[#E6F4F3] text-[#123B4A] font-black shadow-2xs"
-                    : "text-[#172B3A] font-semibold hover:bg-[#F5F7FA] hover:text-[#123B4A]"
+                    ? "bg-[#DDF7F8] text-[#006C78] dark:bg-[#123341] dark:text-[#10BDB9] font-black shadow-2xs"
+                    : "text-[#102B3B] dark:text-[#EBF9FA] font-semibold hover:bg-[#F5FCFD] dark:hover:bg-[#123341]/60 hover:text-[#008C95]"
                 }`}
               >
                 <div className="flex items-center gap-3">
-                  <Icon className={`h-4.5 w-4.5 shrink-0 ${isActive ? "text-[#123B4A]" : "text-[#556B7A]"}`} />
+                  <Icon className={`h-4.5 w-4.5 shrink-0 ${isActive ? "text-[#008C95] dark:text-[#10BDB9]" : "text-[#4F6B7A] dark:text-[#8EB7C2]"}`} />
                   <span className="text-[12px]">{item.title}</span>
                 </div>
-                <ChevronRight className={`h-4 w-4 ${isActive ? "text-[#123B4A]" : "text-[#556B7A]/50"}`} />
+                <ChevronRight className={`h-4 w-4 ${isActive ? "text-[#008C95] dark:text-[#10BDB9]" : "text-[#4F6B7A]/50"}`} />
               </Link>
             );
           })}
         </div>
 
-        <div className="p-4 bg-white border-t border-[#DCE4EA]">
+        <div className="p-4 bg-white dark:bg-[#0E2530] border-t border-[#CBEAEC] dark:border-[#173B4B]">
           <button
             onClick={() => setShowLogoutModal(true)}
-            className="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-2xl text-xs font-bold text-[#E11D48] bg-[#FFE4E6] hover:bg-[#FECDD3] transition-colors"
+            className="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-2xl text-xs font-bold text-[#EF5350] bg-[#EF5350]/12 hover:bg-[#EF5350]/20 transition-colors"
           >
             <LogOut className="h-4 w-4" />
             <span>Sign Out</span>

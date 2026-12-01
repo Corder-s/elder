@@ -57,7 +57,7 @@ export default function PlatformSubscriptionsPage() {
                 className={`px-3 py-1.5 rounded-xl text-xs font-bold capitalize ${
                   statusFilter === st
                     ? "bg-teal-600 text-white"
-                    : "bg-[#181339] text-teal-200 border border-teal-900/40"
+                    : "bg-[#123341] text-teal-200 border border-teal-900/40"
                 }`}
               >
                 {st ? st.replace("_", " ") : "All"}
@@ -73,7 +73,7 @@ export default function PlatformSubscriptionsPage() {
         )}
 
         {loading ? (
-          <div className="p-6 rounded-2xl bg-[#181339] border border-teal-900/40 text-xs text-teal-300">
+          <div className="p-6 rounded-2xl bg-[#123341] border border-teal-900/40 text-xs text-teal-300">
             Loading subscriptions...
           </div>
         ) : (
@@ -81,7 +81,7 @@ export default function PlatformSubscriptionsPage() {
             {subs.map((s) => (
               <div
                 key={s.id}
-                className="p-4 rounded-2xl bg-[#181339] border border-teal-900/40 flex flex-col md:flex-row md:items-center justify-between gap-4"
+                className="p-4 rounded-2xl bg-[#123341] border border-teal-900/40 flex flex-col md:flex-row md:items-center justify-between gap-4"
               >
                 <div>
                   <div className="flex items-center gap-2">
